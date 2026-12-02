@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[Nombre de la marca] · Automatización con IA, web y diseño</title>
+<meta name="description" content="Asistentes con IA, automatizaciones, contenido y web en un solo plan mensual para empresas y emprendimientos de Latinoamérica.">
+<meta name="theme-color" content="#2B4DFF">
+<meta property="og:type" content="website">
+<meta property="og:title" content="[Nombre de la marca] · Automatización con IA, web y diseño">
+<meta property="og:description" content="Asistentes con IA, automatizaciones, contenido y web en un solo plan mensual.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232B4DFF'/%3E%3Cpath d='M9 17l5 5 9-12' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>
+/* Layout: una columna editorial; el hero muestra un flujo automatizado; planes por nivel en tres columnas; cotización guiada que recomienda plan o llamada. */
+:root {
+  --bg: #F3F5F9; --surface: #FFFFFF; --ink: #0F1B33; --muted: #56627A; --line: #D6DCE7;
+  --accent: #2B4DFF; --accent-ink: #FFFFFF; --signal: #F2A20C; --soft: #E6EBFF;
+  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0B1222; --surface: #131C31; --ink: #E8ECF5; --muted: #9AA6BF; --line: #263250; --accent: #7C93FF; --accent-ink: #0B1222; --signal: #FFB935; --soft: #1A2647; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #0B1222; --surface: #131C31; --ink: #E8ECF5; --muted: #9AA6BF; --line: #263250; --accent: #7C93FF; --accent-ink: #0B1222; --signal: #FFB935; --soft: #1A2647; color-scheme: dark; }
+
+:root:not(.en) [lang="en"], :root.en [lang="es"] { display: none !important; }
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+section[id], header[id] { scroll-margin-top: 16px; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 17px; line-height: 1.6; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--f-display); line-height: 1.05; margin: 0; text-wrap: balance; letter-spacing: -0.02em; }
+p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; border-radius: 4px; }
+.eyebrow { font-family: var(--f-mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.skip { position: absolute; left: -9999px; top: 8px; background: var(--ink); color: var(--bg); padding: 8px 14px; border-radius: 8px; z-index: 10; }
+.skip:focus { left: 8px; }
+
+.draft { background: var(--soft); border-bottom: 1px solid var(--line); font-size: 0.88rem; }
+.draft .wrap { padding-block: 10px; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.draft b { font-family: var(--f-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; background: var(--signal); color: #1A1300; padding: 2px 8px; border-radius: 3px; }
+
+nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 20px; flex-wrap: wrap; }
+.logo { font-family: var(--f-mono); font-size: 0.95rem; text-decoration: none; border: 1.5px dashed var(--muted); color: var(--muted); padding: 6px 12px; border-radius: 6px; }
+.navr { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 20px; flex-wrap: wrap; font-size: 0.95rem; }
+nav ul a { text-decoration: none; color: var(--muted); }
+nav ul a:hover { color: var(--ink); }
+.langs { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--surface); }
+.langs button { font: 500 0.8rem var(--f-mono); border: 0; background: transparent; color: var(--muted); padding: 5px 11px; border-radius: 999px; cursor: pointer; }
+.langs button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+
+.btn { display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: var(--accent-ink); text-decoration: none; padding: 13px 22px; border-radius: 999px; border: 0; font: 600 1rem var(--f-body); cursor: pointer; }
+.btn:hover { filter: brightness(1.08); }
+.btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line); }
+
+.hero .wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; padding-block: 40px 80px; }
+.hero .wrap > div { min-width: 0; }
+.hero h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 800; margin-top: 14px; }
+.hero h1 em { font-style: normal; color: var(--accent); }
+.hero .lede { font-size: 1.18rem; color: var(--muted); max-width: 36ch; margin-top: 22px; }
+.ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px; }
+
+.flow { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 22px; font-family: var(--f-mono); font-size: 0.85rem; }
+.flow-head { display: flex; justify-content: space-between; color: var(--muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; padding-bottom: 14px; border-bottom: 1px dashed var(--line); margin-bottom: 14px; }
+.flow-head .live { color: var(--accent); }
+.step { display: grid; grid-template-columns: 34px 1fr auto; gap: 12px; align-items: center; padding: 10px 0; position: relative; }
+.step + .step::before { content: ""; position: absolute; left: 16px; top: -10px; height: 20px; border-left: 2px dotted var(--line); }
+.dot { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--soft); color: var(--accent); }
+.step small { display: block; color: var(--muted); font-size: 0.75rem; }
+.ms { color: var(--accent); font-size: 0.75rem; font-variant-numeric: tabular-nums; }
+.step.on .dot { background: var(--accent); color: var(--accent-ink); }
+.flow-foot { margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--line); display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; color: var(--muted); font-size: 0.78rem; }
+.flow-foot strong { color: var(--ink); font-weight: 500; }
+
+section.block { padding-block: 88px; border-top: 1px solid var(--line); }
+.sec-head { display: grid; grid-template-columns: 1fr 1.3fr; gap: 40px; align-items: end; margin-bottom: 48px; }
+.sec-head > * { min-width: 0; }
+.sec-head h2 { font-size: clamp(2rem, 4.2vw, 3.1rem); font-weight: 700; margin-top: 10px; }
+.sec-head p { color: var(--muted); max-width: 52ch; }
+
+.services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.svc { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.svc h3 { font-size: 1.45rem; font-weight: 700; }
+.svc p { color: var(--muted); }
+.svc .tag { font-family: var(--f-mono); font-size: 0.75rem; color: var(--accent); }
+ul.ticks { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 0.95rem; }
+ul.ticks li { padding-left: 20px; position: relative; }
+ul.ticks li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 8px; height: 8px; border-radius: 2px; background: var(--accent); }
+
+/* Planes */
+.plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch; }
+.plan { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.plan.featured { border: 2px solid var(--accent); }
+.plan .who { font-size: 0.92rem; color: var(--muted); }
+.plan h3 { font-size: 2rem; font-weight: 800; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pill { font: 500 0.7rem var(--f-mono); letter-spacing: 0.06em; text-transform: uppercase; background: var(--accent); color: var(--accent-ink); padding: 3px 8px; border-radius: 999px; }
+.price { font-family: var(--f-mono); font-size: 0.85rem; color: var(--ink); background: var(--soft); border-radius: 8px; padding: 10px 12px; }
+.plan dl { margin: 0; display: grid; gap: 12px; }
+.plan dt { font: 500 0.72rem var(--f-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+.plan dd { margin: 2px 0 0; font-size: 0.95rem; }
+.plan .btn { margin-top: auto; justify-content: center; }
+.plan-notes { margin-top: 28px; display: flex; gap: 12px 28px; flex-wrap: wrap; color: var(--muted); font-size: 0.92rem; }
+.plan-notes span::before { content: "✓ "; color: var(--accent); }
+.addons { margin-top: 40px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 24px 28px; display: grid; grid-template-columns: 220px 1fr; gap: 20px; }
+.addons > * { min-width: 0; }
+.addons h3 { font-size: 1.2rem; }
+.addons ul { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; }
+
+.process { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); counter-reset: p; }
+.process li { padding: 0 24px 0 0; min-width: 0; }
+.process li::before { counter-increment: p; content: "0" counter(p); font-family: var(--f-mono); font-size: 0.85rem; color: var(--accent); display: block; padding-bottom: 14px; margin-bottom: 18px; border-bottom: 2px solid var(--line); }
+.process li:first-child::before { border-bottom-color: var(--accent); }
+.process h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 8px; }
+.process p { color: var(--muted); font-size: 0.97rem; }
+.dur { display: inline-block; margin-top: 12px; font-family: var(--f-mono); font-size: 0.75rem; background: var(--soft); padding: 3px 8px; border-radius: 4px; }
+
+.cases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px 20px; }
+.case { border-top: 3px solid var(--ink); padding-top: 20px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.case .label { align-self: flex-start; font: 0.7rem var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; border: 1px dashed var(--muted); color: var(--muted); padding: 2px 8px; border-radius: 3px; }
+.case h3 { font-size: 1.25rem; font-weight: 700; }
+.case p { color: var(--muted); font-size: 0.97rem; }
+.metric { display: flex; align-items: baseline; gap: 10px; margin-top: auto; padding-top: 10px; }
+.metric b { font-family: var(--f-display); font-size: 2.4rem; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; line-height: 1; }
+.metric span { font-size: 0.88rem; color: var(--muted); }
+
+.team { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.person { display: grid; grid-template-columns: 72px 1fr; gap: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 26px; }
+.person > div { min-width: 0; }
+.avatar { width: 72px; height: 72px; border-radius: 50%; background: var(--soft); color: var(--accent); display: grid; place-items: center; font: 800 1.5rem var(--f-display); }
+.person h3 { font-size: 1.35rem; }
+.person .role { font: 0.78rem var(--f-mono); color: var(--accent); margin: 4px 0 10px; }
+.person p { color: var(--muted); font-size: 0.97rem; }
+
+/* Formularios */
+form { display: grid; gap: 16px; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+label, fieldset { display: grid; gap: 6px; font-size: 0.88rem; min-width: 0; }
+fieldset { border: 0; padding: 0; margin: 0; }
+legend { font-size: 0.88rem; padding: 0; margin-bottom: 8px; }
+input, select, textarea { font: inherit; font-size: 1rem; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); width: 100%; }
+input[aria-invalid="true"] { border-color: var(--signal); }textarea { min-height: 110px; resize: vertical; }
+.checks { display: flex; flex-wrap: wrap; gap: 8px; }
+.chk { position: relative; display: inline-flex; }
+.chk input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.chk span { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; font-size: 0.92rem; }
+.chk input:checked + span { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.chk input:focus-visible + span { outline: 3px solid var(--signal); outline-offset: 2px; }
+
+.quote .wrap.grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 56px; }
+.quote .wrap.grid > * { min-width: 0; }
+.quote .aside { display: grid; gap: 18px; align-content: start; }
+.quote .aside h2 { font-size: clamp(2rem, 4.2vw, 3.1rem); font-weight: 700; }
+.quote .aside p { color: var(--muted); }
+.qform { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 28px; }
+.result { border-radius: 12px; padding: 18px 20px; background: var(--soft); display: grid; gap: 8px; }
+.result h3 { font-size: 1.3rem; }
+.result .btn { justify-self: start; }
+
+.contact { background: var(--ink); color: var(--bg); }
+.contact .wrap { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; padding-block: 80px; }
+.contact .wrap > * { min-width: 0; }
+.contact h2 { font-size: clamp(2.1rem, 4.4vw, 3.2rem); font-weight: 800; margin-top: 12px; }
+.contact .eyebrow { color: color-mix(in srgb, var(--bg) 60%, var(--ink)); }
+.contact p.sub { margin-top: 18px; color: color-mix(in srgb, var(--bg) 75%, var(--ink)); max-width: 40ch; }
+.contact .direct { margin-top: 28px; font-family: var(--f-mono); font-size: 0.9rem; display: grid; gap: 6px; }
+.contact input, .contact textarea { border-color: color-mix(in srgb, var(--bg) 25%, var(--ink)); background: color-mix(in srgb, var(--bg) 8%, var(--ink)); color: var(--bg); }
+.contact .btn { background: var(--signal); color: #1A1300; justify-self: start; }
+.note { font-size: 0.88rem; min-height: 1.4em; }
+.contact .note { color: var(--signal); }
+.qform .note { color: var(--accent); }
+
+footer .wrap { padding-block: 28px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; color: var(--muted); font-size: 0.88rem; }
+
+@media (max-width: 900px) {
+  .hero .wrap, .sec-head, .contact .wrap, .quote .wrap.grid, .addons { grid-template-columns: 1fr; }
+  .hero .wrap { gap: 40px; padding-block: 24px 64px; }
+  .services, .cases, .plans, .team { grid-template-columns: 1fr; }
+  .process { grid-template-columns: 1fr 1fr; row-gap: 36px; }
+  section.block { padding-block: 64px; }
+}
+@media (max-width: 560px) {
+  .process, .row, .row3, .addons ul { grid-template-columns: 1fr; }
+  .person { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#servicios"><span lang="es">Saltar al contenido</span><span lang="en">Skip to content</span></a>
+
+<div class="draft"><div class="wrap"><b>Borrador</b>
+  <span lang="es">El nombre de la marca está por definir y los precios no se muestran todavía.</span>
+  <span lang="en">Brand name to be defined and prices are not shown yet.</span>
+</div></div>
+
+<nav aria-label="Principal / Main"><div class="wrap">
+  <a class="logo" href="#inicio"><span lang="es">[ Nombre de la marca ]</span><span lang="en">[ Brand name ]</span></a>
+  <div class="navr">
+    <ul>
+      <li><a href="#servicios"><span lang="es">Servicios</span><span lang="en">Services</span></a></li>
+      <li><a href="#planes"><span lang="es">Planes</span><span lang="en">Plans</span></a></li>
+      <li><a href="#nosotros"><span lang="es">Nosotros</span><span lang="en">About</span></a></li>
+      <li><a href="#cotizar"><span lang="es">Cotizar</span><span lang="en">Get a quote</span></a></li>
+    </ul>
+    <div class="langs" role="group" aria-label="Idioma / Language">
+      <button type="button" id="btn-es" aria-pressed="true">ES</button>
+      <button type="button" id="btn-en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</div></nav>
+
+<header class="hero" id="inicio"><div class="wrap">
+  <div>
+    <p class="eyebrow"><span lang="es">Automatización con IA · Web · Diseño</span><span lang="en">AI automation · Web · Design</span></p>
+    <h1><span lang="es">Tu negocio, <em>funcionando solo</em> mientras tú creces.</span><span lang="en">Your business <em>runs itself</em> while you grow.</span></h1>
+    <p class="lede"><span lang="es">Asistentes con IA, automatizaciones, contenido y web en un solo plan mensual. Para empresas y emprendimientos de Latinoamérica que quieren dejar de hacer a mano lo que una máquina hace mejor.</span><span lang="en">AI assistants, automations, content and web in one monthly plan. For companies and founders who want to stop doing by hand what a machine does better.</span></p>
+    <div class="ctas">
+      <a class="btn" href="#planes"><span lang="es">Ver planes</span><span lang="en">See plans</span></a>
+      <a class="btn ghost" href="#cotizar"><span lang="es">Cotizar algo específico</span><span lang="en">Quote something specific</span></a>
+    </div>
+  </div>
+  <div class="flow" id="flow" role="img" aria-label="Ejemplo de un flujo automatizado">
+    <div class="flow-head"><span><span lang="es">flujo: nuevo-cliente</span><span lang="en">flow: new-lead</span></span><span class="live">● <span lang="es">activo</span><span lang="en">live</span></span></div>
+    <div class="step"><div class="dot">↘</div><div><span lang="es">Llega un mensaje por WhatsApp</span><span lang="en">A WhatsApp message comes in</span><small><span lang="es">“¿Cuánto cuesta el servicio?”</span><span lang="en">“How much is the service?”</span></small></div><div class="ms">0 s</div></div>
+    <div class="step"><div class="dot">✦</div><div><span lang="es">El asistente con IA responde</span><span lang="en">The AI assistant replies</span><small><span lang="es">con precios y preguntas clave</span><span lang="en">with prices and key questions</span></small></div><div class="ms">3 s</div></div>
+    <div class="step"><div class="dot">⇄</div><div><span lang="es">Se crea el contacto en el CRM</span><span lang="en">Contact created in the CRM</span><small><span lang="es">con interés y presupuesto</span><span lang="en">with interest and budget</span></small></div><div class="ms">4 s</div></div>
+    <div class="step on"><div class="dot">✓</div><div><span lang="es">Cita agendada y aviso al equipo</span><span lang="en">Meeting booked, team notified</span><small><span lang="es">sin que nadie toque nada</span><span lang="en">without anyone lifting a finger</span></small></div><div class="ms">9 s</div></div>
+    <div class="flow-foot"><span><span lang="es">Antes:</span><span lang="en">Before:</span> <strong><span lang="es">~1 día</span><span lang="en">~1 day</span></strong></span><span><span lang="es">Ahora:</span><span lang="en">Now:</span> <strong><span lang="es">9 segundos</span><span lang="en">9 seconds</span></strong></span></div>
+  </div>
+</div></header>
+
+<main>
+<section class="block" id="servicios"><div class="wrap">
+  <div class="sec-head">
+    <div><p class="eyebrow"><span lang="es">Servicios</span><span lang="en">Services</span></p><h2><span lang="es">Lo que hacemos por tu negocio</span><span lang="en">What we do for your business</span></h2></div>
+    <p><span lang="es">Todo viene agrupado en planes mensuales. Si necesitas algo puntual, también lo cotizamos por separado.</span><span lang="en">Everything comes bundled into monthly plans. If you need a one-off project, we quote it separately.</span></p>
+  </div>
+  <div class="services">
+    <article class="svc">
+      <span class="tag">/ <span lang="es">automatización e IA</span><span lang="en">automation &amp; AI</span></span>
+      <h3><span lang="es">Procesos que corren solos</span><span lang="en">Processes that run themselves</span></h3>
+      <ul class="ticks">
+        <li><span lang="es">Chatbots y asistentes con IA en WhatsApp y web</span><span lang="en">AI chatbots and assistants on WhatsApp and web</span></li>
+        <li><span lang="es">Seguimiento de clientes, recordatorios y CRM</span><span lang="en">Lead follow-up, reminders and CRM</span></li>
+        <li><span lang="es">Facturas y recordatorios de cobro</span><span lang="en">Invoices and payment reminders</span></li>
+      </ul>
+    </article>
+    <article class="svc">
+      <span class="tag">/ web</span>
+      <h3><span lang="es">Una página que carga rápido y vende</span><span lang="en">A site that loads fast and sells</span></h3>
+      <ul class="ticks">
+        <li><span lang="es">Optimización de velocidad y SEO</span><span lang="en">Speed and SEO optimization</span></li>
+        <li><span lang="es">Contenido que entienden Google y las IA</span><span lang="en">Content that Google and AI tools understand</span></li>
+        <li><span lang="es">Landing pages y sitios nuevos</span><span lang="en">Landing pages and new sites</span></li>
+      </ul>
+    </article>
+    <article class="svc">
+      <span class="tag">/ <span lang="es">diseño y contenido</span><span lang="en">design &amp; content</span></span>
+      <h3><span lang="es">Una imagen que se entiende a la primera</span><span lang="en">A brand people get at first glance</span></h3>
+      <ul class="ticks">
+        <li><span lang="es">Piezas para redes cada mes</span><span lang="en">Social media content every month</span></li>
+        <li><span lang="es">Identidad de marca</span><span lang="en">Brand identity</span></li>
+        <li><span lang="es">Diseño UX/UI de apps y plataformas</span><span lang="en">UX/UI design for apps and platforms</span></li>
+      </ul>
+    </article>
+  </div>
+</div></section>
+
+<section class="block" id="planes"><div class="wrap">
+  <div class="sec-head">
+    <div><p class="eyebrow"><span lang="es">Planes</span><span lang="en">Plans</span></p><h2><span lang="es">Un plan según el tamaño de tu negocio</span><span lang="en">A plan sized to your business</span></h2></div>
+    <p><span lang="es">Pagas una implementación al inicio y luego una mensualidad que cubre operación, ajustes y soporte. Precios en dólares.</span><span lang="en">You pay a one-time setup, then a monthly fee that covers operation, tweaks and support. Prices in USD.</span></p>
+  </div>
+  <div class="plans">
+    <article class="plan">
+      <div><h3><span lang="es">Inicia</span><span lang="en">Start</span></h3><p class="who"><span lang="es">Emprendedores y negocios de 1 a 5 personas</span><span lang="en">Founders and teams of 1 to 5</span></p></div>
+      <p class="price"><span lang="es">Implementación + mensualidad · precio en cotización</span><span lang="en">Setup + monthly fee · price on request</span></p>
+      <dl>
+        <div><dt><span lang="es">Asistente con IA</span><span lang="en">AI assistant</span></dt><dd><span lang="es">Chatbot de preguntas frecuentes en 1 canal</span><span lang="en">FAQ chatbot on 1 channel</span></dd></div>
+        <div><dt><span lang="es">Automatizaciones</span><span lang="en">Automations</span></dt><dd><span lang="es">1 flujo, por ejemplo formulario a hoja de cálculo con aviso</span><span lang="en">1 flow, e.g. form to spreadsheet with an alert</span></dd></div>
+        <div><dt><span lang="es">Contenido</span><span lang="en">Content</span></dt><dd><span lang="es">4 piezas para redes al mes</span><span lang="en">4 social posts a month</span></dd></div>
+        <div><dt>Web</dt><dd><span lang="es">Ajustes menores a tu sitio</span><span lang="en">Minor updates to your site</span></dd></div>
+        <div><dt><span lang="es">Soporte</span><span lang="en">Support</span></dt><dd><span lang="es">Por correo, en 48 horas</span><span lang="en">By email, within 48 hours</span></dd></div>
+      </dl>
+      <a class="btn ghost" href="#cotizar" data-plan="inicia"><span lang="es">Quiero Inicia</span><span lang="en">I want Start</span></a>
+    </article>
+    <article class="plan featured">
+      <div><h3><span lang="es">Crece</span><span lang="en">Grow</span> <span class="pill"><span lang="es">Recomendado</span><span lang="en">Popular</span></span></h3><p class="who"><span lang="es">Pymes de 5 a 20 personas</span><span lang="en">Small businesses of 5 to 20</span></p></div>
+      <p class="price"><span lang="es">Implementación + mensualidad · precio en cotización</span><span lang="en">Setup + monthly fee · price on request</span></p>
+      <dl>
+        <div><dt><span lang="es">Asistente con IA</span><span lang="en">AI assistant</span></dt><dd><span lang="es">Conoce tu negocio, agenda citas y captura clientes en 2 canales</span><span lang="en">Knows your business, books meetings and captures leads on 2 channels</span></dd></div>
+        <div><dt><span lang="es">Automatizaciones</span><span lang="en">Automations</span></dt><dd><span lang="es">Hasta 4 flujos: seguimiento, recordatorios y CRM</span><span lang="en">Up to 4 flows: follow-up, reminders and CRM</span></dd></div>
+        <div><dt><span lang="es">Facturación</span><span lang="en">Billing</span></dt><dd><span lang="es">Facturas y recordatorios de pago automáticos</span><span lang="en">Automatic invoices and payment reminders</span></dd></div>
+        <div><dt><span lang="es">Contenido</span><span lang="en">Content</span></dt><dd><span lang="es">12 piezas al mes y calendario</span><span lang="en">12 posts a month plus a calendar</span></dd></div>
+        <div><dt>Web</dt><dd><span lang="es">Optimización mensual de velocidad y SEO</span><span lang="en">Monthly speed and SEO optimization</span></dd></div>
+        <div><dt><span lang="es">Soporte</span><span lang="en">Support</span></dt><dd><span lang="es">Por WhatsApp, en 24 horas · reunión mensual</span><span lang="en">On WhatsApp, within 24 hours · monthly meeting</span></dd></div>
+      </dl>
+      <a class="btn" href="#cotizar" data-plan="crece"><span lang="es">Quiero Crece</span><span lang="en">I want Grow</span></a>
+    </article>
+    <article class="plan">
+      <div><h3><span lang="es">Escala</span><span lang="en">Scale</span></h3><p class="who"><span lang="es">Empresas de 20 a 50 personas</span><span lang="en">Companies of 20 to 50</span></p></div>
+      <p class="price"><span lang="es">Implementación + mensualidad · precio en cotización</span><span lang="en">Setup + monthly fee · price on request</span></p>
+      <dl>
+        <div><dt><span lang="es">Asistente con IA</span><span lang="en">AI assistant</span></dt><dd><span lang="es">Agente multicanal conectado a tu CRM, con paso a una persona</span><span lang="en">Multichannel agent connected to your CRM, with human handoff</span></dd></div>
+        <div><dt><span lang="es">Automatizaciones</span><span lang="en">Automations</span></dt><dd><span lang="es">Flujos a la medida, hasta 10 horas de desarrollo al mes</span><span lang="en">Custom flows, up to 10 dev hours a month</span></dd></div>
+        <div><dt><span lang="es">Facturación</span><span lang="en">Billing</span></dt><dd><span lang="es">Facturación, cobros y reporte de cartera</span><span lang="en">Invoicing, collections and receivables report</span></dd></div>
+        <div><dt><span lang="es">Contenido</span><span lang="en">Content</span></dt><dd><span lang="es">20 piezas al mes y 2 artículos de blog</span><span lang="en">20 posts a month and 2 blog articles</span></dd></div>
+        <div><dt>Web</dt><dd><span lang="es">Optimización mensual y 1 página nueva por trimestre</span><span lang="en">Monthly optimization and 1 new page per quarter</span></dd></div>
+        <div><dt><span lang="es">Soporte</span><span lang="en">Support</span></dt><dd><span lang="es">Prioritario, el mismo día hábil · tablero de indicadores</span><span lang="en">Priority, same business day · KPI dashboard</span></dd></div>
+      </dl>
+      <a class="btn ghost" href="#cotizar" data-plan="escala"><span lang="es">Quiero Escala</span><span lang="en">I want Scale</span></a>
+    </article>
+  </div>
+  <div class="plan-notes">
+    <span><span lang="es">15% de descuento pagando el año</span><span lang="en">15% off when you pay yearly</span></span>
+    <span><span lang="es">Sin permanencia mínima</span><span lang="en">No minimum term</span></span>
+    <span><span lang="es">Sube de plan cuando quieras</span><span lang="en">Upgrade anytime</span></span>
+  </div>
+  <div class="addons">
+    <h3><span lang="es">Adicionales</span><span lang="en">Add-ons</span></h3>
+    <ul class="ticks">
+      <li><span lang="es">Identidad de marca</span><span lang="en">Brand identity</span></li>
+      <li><span lang="es">Sitio web de hasta 5 páginas</span><span lang="en">Website up to 5 pages</span></li>
+      <li><span lang="es">Diseño UX/UI de una app o plataforma</span><span lang="en">UX/UI design for an app or platform</span></li>
+      <li><span lang="es">Flujos de automatización extra</span><span lang="en">Extra automation flows</span></li>
+      <li><span lang="es">Canales extra para el asistente</span><span lang="en">Extra channels for the assistant</span></li>
+      <li><span lang="es">Paquetes de contenido extra</span><span lang="en">Extra content packs</span></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="block" id="proceso"><div class="wrap">
+  <div class="sec-head">
+    <div><p class="eyebrow"><span lang="es">Cómo trabajamos</span><span lang="en">How we work</span></p><h2><span lang="es">De la primera llamada a algo que funciona</span><span lang="en">From first call to something that works</span></h2></div>
+    <p><span lang="es">Sabes qué vamos a hacer, cuánto cuesta y cuándo está listo antes de empezar.</span><span lang="en">You know what we'll do, what it costs and when it's ready before we start.</span></p>
+  </div>
+  <ol class="process">
+    <li><h3><span lang="es">Diagnóstico</span><span lang="en">Diagnosis</span></h3><p><span lang="es">Entendemos tu negocio, tus herramientas y qué tareas te quitan más tiempo.</span><span lang="en">We learn your business, your tools and which tasks eat most of your time.</span></p><span class="dur"><span lang="es">30 min · gratis</span><span lang="en">30 min · free</span></span></li>
+    <li><h3><span lang="es">Propuesta</span><span lang="en">Proposal</span></h3><p><span lang="es">Te recomendamos un plan o una cotización a la medida, con fechas claras.</span><span lang="en">We recommend a plan or a custom quote, with clear dates.</span></p><span class="dur"><span lang="es">2–3 días</span><span lang="en">2–3 days</span></span></li>
+    <li><h3><span lang="es">Implementación</span><span lang="en">Setup</span></h3><p><span lang="es">Montamos todo por etapas y te mostramos avances para que opines a tiempo.</span><span lang="en">We build in stages and show you progress so you can weigh in early.</span></p><span class="dur"><span lang="es">1–4 semanas</span><span lang="en">1–4 weeks</span></span></li>
+    <li><h3><span lang="es">Operación mensual</span><span lang="en">Monthly operation</span></h3><p><span lang="es">Lo mantenemos funcionando, medimos resultados y lo mejoramos cada mes.</span><span lang="en">We keep it running, measure results and improve it every month.</span></p><span class="dur"><span lang="es">mientras dure el plan</span><span lang="en">for the life of the plan</span></span></li>
+  </ol>
+</div></section>
+
+<section class="block" id="casos"><div class="wrap">
+  <div class="sec-head">
+    <div><p class="eyebrow"><span lang="es">Casos</span><span lang="en">Case studies</span></p><h2><span lang="es">Así se ve el resultado</span><span lang="en">What the result looks like</span></h2></div>
+    <p><span lang="es">Tiempo de desarrollo recuperado gracias a mejoras en los procesos internos, y una web que también encuentran las IA. Proyectos reales, sin nombres de clientes.</span><span lang="en">Development time recovered through better internal processes, and a website AI tools can find. Real projects, client names not shown.</span></p>
+  </div>
+  <div class="cases">
+    <article class="case"><span class="label"><span lang="es">Fintech · producto con IA</span><span lang="en">Fintech · AI-assisted product work</span></span>
+      <h3><span lang="es">Historias de usuario en minutos, no en horas</span><span lang="en">User stories in minutes, not hours</span></h3>
+      <p><span lang="es">Un asistente con IA conectado a Jira y Confluence escribe y revisa las historias de usuario de un equipo de producto.</span><span lang="en">An AI assistant connected to Jira and Confluence writes and reviews a product team's user stories.</span></p>
+      <div class="metric"><b>−96%</b><span><span lang="es">tiempo para crear una historia</span><span lang="en">time to create a story</span></span></div></article>
+    <article class="case"><span class="label"><span lang="es">Fintech · diseño</span><span lang="en">Fintech · design</span></span>
+      <h3><span lang="es">Un sistema de diseño en un día</span><span lang="en">A design system in one day</span></h3>
+      <p><span lang="es">Un sistema de diseño completo creado con IA en un día, en lugar de los cinco que tomaba hacerlo a mano.</span><span lang="en">A full design system created with AI in one day, instead of the five it took by hand.</span></p>
+      <div class="metric"><b><span lang="es">1 día</span><span lang="en">1 day</span></b><span><span lang="es">en vez de 5</span><span lang="en">instead of 5</span></span></div></article>
+    <article class="case"><span class="label"><span lang="es">Fintech · automatización</span><span lang="en">Fintech · automation</span></span>
+      <h3><span lang="es">Horas de trabajo manual que vuelven al equipo</span><span lang="en">Manual hours given back to the team</span></h3>
+      <p><span lang="es">Con las automatizaciones de historias, ediciones e investigación en Jira, un equipo pequeño recupera tiempo cada año. Cifra proyectada.</span><span lang="en">With automations for stories, edits and Jira research, a small team gets time back every year. Projected figure.</span></p>
+      <div class="metric"><b>235–330 h</b><span><span lang="es">ahorradas al año (proyección)</span><span lang="en">saved per year (projected)</span></span></div></article>
+    <article class="case"><span class="label"><span lang="es">Producto · documentación</span><span lang="en">Product · documentation</span></span>
+      <h3><span lang="es">Documentos importantes en minutos</span><span lang="en">Key documents in minutes</span></h3>
+      <p><span lang="es">Requisitos de producto y otros documentos clave escritos con el estilo y el formato del cliente, listos para revisar.</span><span lang="en">Product requirements and other key documents written in the client's own style and format, ready for review.</span></p>
+      <div class="metric"><b><span lang="es">5–10 min</span><span lang="en">5–10 min</span></b><span><span lang="es">por documento</span><span lang="en">per document</span></span></div></article>
+    <article class="case"><span class="label"><span lang="es">Web · SEO</span><span lang="en">Web · SEO</span></span>
+      <h3><span lang="es">Una web que también encuentran las IA</span><span lang="en">A website AI tools can find too</span></h3>
+      <p><span lang="es">Optimización técnica y contenido que los motores de búsqueda con IA pueden leer, para que el sitio aparezca en sus respuestas.</span><span lang="en">Technical optimization and content that AI search engines can read, so the site shows up in their answers.</span></p>
+      <div class="metric"><b>SEO + IA</b><span><span lang="es">visible en buscadores con IA</span><span lang="en">visible in AI search engines</span></span></div></article>
+    <article class="case"><span class="label"><span lang="es">Lealtad · producto</span><span lang="en">Loyalty · product</span></span>
+      <h3><span lang="es">Un nuevo motor transaccional de puntos</span><span lang="en">A new transactional points engine</span></h3>
+      <p><span lang="es">Un motor nuevo para calcular los puntos de la plataforma, la mayor palanca de rentabilidad de su portafolio de productos.</span><span lang="en">A new engine to calculate points on the platform, the biggest profitability lever in its product portfolio.</span></p>
+      <div class="metric"><b>~50%</b><span><span lang="es">del tiempo de desarrollo recuperado</span><span lang="en">of development time recovered</span></span></div></article>
+  </div>
+</div></section>
+
+<section class="block" id="nosotros"><div class="wrap">
+  <div class="sec-head">
+    <div><p class="eyebrow"><span lang="es">Nosotros</span><span lang="en">About us</span></p><h2><span lang="es">Dos personas de producto detrás de tu proyecto</span><span lang="en">Two product people behind your project</span></h2></div>
+    <p><span lang="es">Diseñamos y construimos productos digitales en Latinoamérica. Ahora ponemos ese oficio al servicio de negocios que quieren crecer sin sumar trabajo manual.</span><span lang="en">We design and build digital products in Latin America. Now we bring that craft to businesses that want to grow without adding manual work.</span></p>
+  </div>
+  <div class="team">
+    <article class="person"><div class="avatar" aria-hidden="true">D</div><div>
+      <h3>Diana Camila</h3>
+      <p class="role"><span lang="es">Producto, UX/UI y web</span><span lang="en">Product, UX/UI and web</span></p>
+      <p><span lang="es">Diseña productos digitales de punta a punta, de la idea al lanzamiento, con experiencia en fintech y proptech. Se encarga de que cada automatización tenga sentido para el negocio y de que tu web se encuentre en Google y en las IA.</span><span lang="en">Designs digital products end to end, from idea to launch, with experience in fintech and proptech. Makes sure every automation makes business sense and that your site can be found on Google and by AI tools.</span></p>
+    </div></article>
+    <article class="person"><div class="avatar" aria-hidden="true">J</div><div>
+      <h3>Jorge Naranjo</h3>
+      <p class="role"><span lang="es">Product builder, IA y diseño</span><span lang="en">Product builder, AI and design</span></p>
+      <p><span lang="es">Diseñador industrial con más de 6 años construyendo productos digitales en Latinoamérica. Prototipa con IA y diseña asistentes conversacionales y sistemas de diseño.</span><span lang="en">Industrial designer with 6+ years building digital products in Latin America. Prototypes with AI and designs conversational assistants and design systems.</span></p>
+    </div></article>
+  </div>
+</div></section>
+
+<section class="block quote" id="cotizar"><div class="wrap grid">
+  <div class="aside">
+    <p class="eyebrow"><span lang="es">Cotizar</span><span lang="en">Get a quote</span></p>
+    <h2><span lang="es">¿Necesitas algo más específico?</span><span lang="en">Need something more specific?</span></h2>
+    <p><span lang="es">Cuéntanos qué necesitas. Si encaja en un plan, te lo recomendamos de una vez. Si es algo a la medida, agendamos una llamada para entenderlo bien.</span><span lang="en">Tell us what you need. If it fits a plan, we'll recommend it right away. If it's custom, we'll book a call to understand it properly.</span></p>
+  </div>
+  <form class="qform" id="qform" novalidate>
+    <div class="row">
+      <label for="q-nombre"><span lang="es">Nombre</span><span lang="en">Name</span><input id="q-nombre" autocomplete="name" required></label>
+      <label for="q-correo"><span lang="es">Correo</span><span lang="en">Email</span><input id="q-correo" type="email" autocomplete="email" required></label>
+    </div>
+    <div class="row3">
+      <label for="q-empresa"><span lang="es">Empresa</span><span lang="en">Company</span><input id="q-empresa" autocomplete="organization"></label>
+      <label for="q-pais"><span lang="es">País</span><span lang="en">Country</span><input id="q-pais" autocomplete="country-name"></label>
+      <label for="q-tam"><span lang="es">Personas en el equipo</span><span lang="en">Team size</span>
+        <select id="q-tam">
+          <option value="1" data-es="1 a 5" data-en="1 to 5">1 a 5</option>
+          <option value="2" data-es="5 a 20" data-en="5 to 20">5 a 20</option>
+          <option value="3" data-es="20 a 50" data-en="20 to 50">20 a 50</option>
+          <option value="4" data-es="Más de 50" data-en="More than 50">Más de 50</option>
+        </select>
+      </label>
+    </div>
+    <fieldset>
+      <legend><span lang="es">¿Qué te interesa? Puedes marcar varias.</span><span lang="en">What are you interested in? Pick any.</span></legend>
+      <div class="checks">
+        <label class="chk"><input type="checkbox" id="n-bot" value="std"><span><span lang="es">Chatbot o asistente con IA</span><span lang="en">Chatbot or AI assistant</span></span></label>
+        <label class="chk"><input type="checkbox" id="n-auto" value="std"><span><span lang="es">Automatizar procesos</span><span lang="en">Automate processes</span></span></label>
+        <label class="chk"><input type="checkbox" id="n-fact" value="std"><span><span lang="es">Facturación y cobros</span><span lang="en">Billing and collections</span></span></label>
+        <label class="chk"><input type="checkbox" id="n-cont" value="std"><span><span lang="es">Contenido para redes</span><span lang="en">Social content</span></span></label>
+        <label class="chk"><input type="checkbox" id="n-web" value="std"><span><span lang="es">Mejorar mi web</span><span lang="en">Improve my website</span></span></label>
+        <label class="chk"><input type="checkbox" id="n-marca" value="add"><span><span lang="es">Marca o web nueva</span><span lang="en">New brand or website</span></span></label>
+        <label class="chk"><input type="checkbox" id="n-app" value="custom"><span><span lang="es">Diseñar una app o plataforma</span><span lang="en">Design an app or platform</span></span></label>
+        <label class="chk"><input type="checkbox" id="n-otro" value="custom"><span><span lang="es">Otra cosa</span><span lang="en">Something else</span></span></label>
+      </div>
+    </fieldset>
+    <label for="q-tools"><span lang="es">¿Qué herramientas usan hoy?</span><span lang="en">Which tools do you use today?</span><input id="q-tools" data-ph-es="Ej.: WhatsApp Business, Excel, Shopify, HubSpot" data-ph-en="E.g. WhatsApp Business, Excel, Shopify, HubSpot" placeholder="Ej.: WhatsApp Business, Excel, Shopify, HubSpot"></label>
+    <label for="q-desc"><span lang="es">¿Qué te gustaría resolver?</span><span lang="en">What would you like to solve?</span><textarea id="q-desc" data-ph-es="Ej.: respondo a mano cada cotización y se me pasan clientes." data-ph-en="E.g. I answer every quote request by hand and lose leads." placeholder="Ej.: respondo a mano cada cotización y se me pasan clientes."></textarea></label>
+    <div class="row">
+      <label for="q-urg"><span lang="es">¿Para cuándo?</span><span lang="en">When do you need it?</span>
+        <select id="q-urg">
+          <option data-es="Este mes" data-en="This month">Este mes</option>
+          <option data-es="En 1 a 3 meses" data-en="In 1 to 3 months">En 1 a 3 meses</option>
+          <option data-es="Solo estoy explorando" data-en="Just exploring">Solo estoy explorando</option>
+        </select>
+      </label>
+      <label for="q-pres"><span lang="es">Presupuesto mensual aproximado (USD)</span><span lang="en">Approx. monthly budget (USD)</span>
+        <select id="q-pres">
+          <option data-es="Menos de 200" data-en="Under 200">Menos de 200</option>
+          <option data-es="200 a 500" data-en="200 to 500">200 a 500</option>
+          <option data-es="500 a 1.000" data-en="500 to 1,000">500 a 1.000</option>
+          <option data-es="Más de 1.000" data-en="Over 1,000">Más de 1.000</option>
+          <option data-es="No lo sé aún" data-en="Not sure yet">No lo sé aún</option>
+        </select>
+      </label>
+    </div>
+    <button class="btn" type="submit"><span lang="es">Ver mi recomendación</span><span lang="en">See my recommendation</span></button>
+    <p class="note" id="qnote" role="status"></p>
+    <div class="result" id="qres" hidden aria-live="polite"></div>
+  </form>
+</div></section>
+
+<section class="contact" id="contacto"><div class="wrap">
+  <div>
+    <p class="eyebrow"><span lang="es">Contacto</span><span lang="en">Contact</span></p>
+    <h2><span lang="es">¿Una pregunta rápida?</span><span lang="en">A quick question?</span></h2>
+    <p class="sub"><span lang="es">Escríbenos y te respondemos en menos de 24 horas.</span><span lang="en">Write to us and we'll reply within 24 hours.</span></p>
+  </div>
+  <form id="cform" novalidate>
+    <div class="row">
+      <label for="c-nombre"><span lang="es">Nombre</span><span lang="en">Name</span><input id="c-nombre" autocomplete="name" required></label>
+      <label for="c-correo"><span lang="es">Correo</span><span lang="en">Email</span><input id="c-correo" type="email" autocomplete="email" required></label>
+    </div>
+    <label for="c-msg"><span lang="es">Mensaje</span><span lang="en">Message</span><textarea id="c-msg"></textarea></label>
+    <button class="btn" type="submit"><span lang="es">Enviar mensaje</span><span lang="en">Send message</span></button>
+    <p class="note" id="cnote" role="status"></p>
+  </form>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 <span lang="es">[Nombre de la marca]</span><span lang="en">[Brand name]</span></span>
+  <span><span lang="es">Automatización con IA · Web · Diseño</span><span lang="en">AI automation · Web · Design</span></span>
+</div></footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var lang = 'es';
+  var T = {
+    es: {
+      needName: 'Escribe tu nombre y un correo válido para continuar.',
+      needPick: 'Marca al menos una opción de lo que te interesa.',
+      noKey: 'El formulario aún no está conectado, así que no se envió nada.',
+      planT: 'Te recomendamos el plan ', planB: 'Lo que marcaste está incluido en este plan. Te enviaremos la propuesta con el precio en menos de 24 horas.',
+      addT: 'Plan ', addB: ' más un adicional de marca o web. Te enviaremos la propuesta en menos de 24 horas.',
+      callT: 'Agendemos una llamada de 30 minutos', callB: 'Lo que necesitas es a la medida. En la llamada lo entendemos bien y luego te enviamos una cotización.',
+      callBtn: 'Elegir horario',
+      plans: ['Inicia', 'Crece', 'Escala'],
+      title: '[Nombre de la marca] · Automatización con IA, web y diseño',
+      desc: 'Asistentes con IA, automatizaciones, contenido y web en un solo plan mensual para empresas y emprendimientos de Latinoamérica.',
+      flow: 'Ejemplo de un flujo automatizado'
+    },
+    en: {
+      needName: 'Enter your name and a valid email to continue.',
+      needPick: 'Pick at least one thing you are interested in.',
+      noKey: 'This form is not connected yet, so nothing was sent.',
+      planT: 'We recommend the ', planB: 'Everything you picked is included in this plan. We will send you a proposal with pricing within 24 hours.',
+      addT: '', addB: ' plan plus a brand or website add-on. We will send you a proposal within 24 hours.',
+      callT: "Let's book a 30-minute call", callB: 'What you need is custom. On the call we will understand it properly, then send you a quote.',
+      callBtn: 'Pick a time',
+      plans: ['Start', 'Grow', 'Scale'],
+      title: '[Brand name] · AI automation, web and design',
+      desc: 'AI assistants, automations, content and web in one monthly plan for companies and founders in Latin America.',
+      flow: 'Example of an automated flow'
+    }
+  };
+  function setLang(l, save) {
+    lang = l;
+    root.classList.toggle('en', l === 'en');
+    root.lang = l;
+    document.getElementById('btn-es').setAttribute('aria-pressed', l === 'es');
+    document.getElementById('btn-en').setAttribute('aria-pressed', l === 'en');
+    document.querySelectorAll('option[data-' + l + ']').forEach(function (o) { o.textContent = o.dataset[l]; });
+    document.querySelectorAll('[data-ph-' + l + ']').forEach(function (el) { el.placeholder = el.getAttribute('data-ph-' + l); });
+    document.title = T[l].title;
+    var md = document.querySelector('meta[name="description"]');
+    if (md) md.setAttribute('content', T[l].desc);
+    document.getElementById('flow').setAttribute('aria-label', T[l].flow);
+    document.getElementById('qres').hidden = true;
+    document.getElementById('qnote').textContent = '';
+    document.getElementById('cnote').textContent = '';
+    if (save) { try { localStorage.setItem('lang', l); } catch (e) {} }
+  }
+  document.getElementById('btn-es').addEventListener('click', function () { setLang('es', true); });
+  document.getElementById('btn-en').addEventListener('click', function () { setLang('en', true); });
+  var stored = null;
+  try { stored = localStorage.getItem('lang'); } catch (e) {}
+  var pref = stored || ((navigator.language || 'es').slice(0, 2) === 'en' ? 'en' : 'es');
+  if (pref === 'en') setLang('en', false);
+
+  var sizeSel = document.getElementById('q-tam');
+  document.querySelectorAll('[data-plan]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      sizeSel.value = { inicia: '1', crece: '2', escala: '3' }[a.dataset.plan];
+    });
+  });
+
+  function valid(n, c) {
+    var a = document.getElementById(n), b = document.getElementById(c);
+    var okA = !!a.value.trim(), okB = b.value.indexOf('@') > 0;
+    a.setAttribute('aria-invalid', !okA);
+    b.setAttribute('aria-invalid', !okB);
+    return okA && okB;
+  }
+
+  document.getElementById('qform').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var t = T[lang], note = document.getElementById('qnote'), res = document.getElementById('qres');
+    res.hidden = true;
+    if (!valid('q-nombre', 'q-correo')) { note.textContent = t.needName; return; }
+    var picked = Array.prototype.slice.call(document.querySelectorAll('.checks input:checked'));
+    if (!picked.length) { note.textContent = t.needPick; return; }
+    var size = +sizeSel.value;
+    var custom = size === 4 || picked.some(function (i) { return i.value === 'custom'; });
+    var add = picked.some(function (i) { return i.value === 'add'; });
+    var html;
+    if (custom) {
+      html = '<h3>' + t.callT + '</h3><p>' + t.callB + '</p><a class="btn" href="#cotizar">' + t.callBtn + '</a>';
+    } else {
+      var p = t.plans[size - 1];
+      html = add
+        ? '<h3>' + t.addT + p + (lang === 'en' ? ' + add-on' : ' + adicional') + '</h3><p>' + (lang === 'en' ? 'The ' + p : 'Plan ' + p) + t.addB + '</p>'
+        : '<h3>' + t.planT + p + (lang === 'en' ? ' plan' : '') + '</h3><p>' + t.planB + '</p>';
+    }
+    res.innerHTML = html;
+    res.hidden = false;
+    note.textContent = t.noKey;
+  });
+
+  document.getElementById('cform').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var t = T[lang], note = document.getElementById('cnote');
+    if (!valid('c-nombre', 'c-correo')) { note.textContent = t.needName; return; }
+    note.textContent = t.noKey;
+  });
+})();
+</script>
+</body>
+</html>
