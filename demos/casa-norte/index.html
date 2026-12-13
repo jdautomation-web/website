@@ -1,90 +1,256 @@
-<!doctype html>
-<html lang="es" data-demo="casa-norte">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Casa Norte · demo · JD Automation</title>
-  <meta name="description" content="Demo en vivo de Mateo, agente que califica clientes y agenda visitas para una inmobiliaria en Bogotá. JD Automation sobre Satia.">
-  <meta name="theme-color" content="#070B16">
-  <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; frame-src https://satia.so https://www.satia.so; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237C93FF'/%3E%3Cpath d='M9 17l5 5 9-12' fill='none' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="../../css/fonts.css">
-  <link rel="stylesheet" href="../../css/showcase.css">
-</head>
-<body>
-  <a class="skip" href="#contenido">Saltar al contenido</a>
-  <nav class="site-nav" aria-label="Principal">
-    <div class="wrap">
-      <a class="logo" href="../../index.html"><span class="logo-mark">JD</span> JD Automation</a>
-      <ul class="nav-links">
-        <li><a href="../../automatizaciones/">Automatizaciones</a></li>
-        <li><a href="../../index.html#cotizar">Cotizar</a></li>
-      </ul>
+<!DOCTYPE html>
+<html lang="es-CO">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Casa Norte — Inmuebles en el norte de Bogotá</title>
+    <meta
+      name="description"
+      content="Inmobiliaria de venta y arriendo en el norte de Bogotá. Mateo califica, muestra inmuebles y agenda visitas."
+    />
+    <meta name="theme-color" content="#1A1916" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; frame-src https://satia.so https://www.satia.so; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
+    />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../../css/fonts.css" />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link sr-only" href="#contenido">Saltar al contenido</a>
+    <div class="jd-ribbon">
+      <a href="../../automatizaciones/">Demo de JD Automation · volver</a>
     </div>
-  </nav>
 
-  <main id="contenido" class="wrap">
-    <header class="demo-hero">
-      <p class="crumb"><a href="../../automatizaciones/">Automatizaciones</a> · <span>Demos</span></p>
-      <p class="eyebrow" id="demo-kicker"></p>
-      <h1 id="demo-title">Casa Norte</h1>
-      <p class="lede" id="demo-tagline"></p>
-      <p class="note-access">Demo de JD Automation. Inmobiliaria ficticia de venta y arriendo en Bogotá. Mateo no cierra escrituras: califica, muestra y agenda.</p>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="logo" href="#inicio">Casa Norte <small>Bogotá</small></a>
+        <nav class="nav-primary" aria-label="Principal">
+          <a href="#inmuebles">Inmuebles</a>
+          <a href="#zonas">Zonas</a>
+          <a href="#visita">Visitas</a>
+          <a href="#preguntas">Preguntas</a>
+        </nav>
+        <button type="button" class="btn btn-fill" data-open-chat>Hablar con Mateo</button>
+      </div>
     </header>
 
-    <div id="access-gate" class="gate" hidden>
+    <div id="cn-access-gate" class="access-gate" hidden>
       <h2>Esta demo pedirá un código</h2>
-      <p>El acceso por código de un solo uso aún no está activo en servidor. Cuando lo esté, lo recibirás por correo. No hay validación de códigos en esta página.</p>
-      <a class="btn" href="../../index.html#contacto">Pedir acceso</a>
+      <p>El acceso por código de un solo uso aún no está activo. No hay validación de códigos en esta página.</p>
+      <p><a class="btn btn-fill" href="../../index.html#cotizar">Pedir acceso</a></p>
     </div>
 
-    <div id="demo-stage" class="demo-layout">
-      <aside>
-        <p class="eyebrow" id="demo-agent">Habla con Mateo</p>
-        <div class="try-box" id="demo-intro" hidden>
-          <p id="demo-intro-text"></p>
-          <p class="dt">Prueba a preguntar</p>
-          <ul class="try-prompts" id="demo-prompts"></ul>
-        </div>
-        <ul class="ticks aside-ticks" id="demo-features"></ul>
-        <div class="staff-card" id="staff-wrap" hidden>
-          <h3>Panel interno</h3>
-          <p>El acceso del equipo abre Satia en una pestaña nueva y pide login. No lo embebemos.</p>
-          <a class="btn ghost" id="staff-link" href="#" rel="noopener noreferrer" target="_blank">Acceso interno</a>
-        </div>
-        <div class="slot-toast" id="slot-toast" hidden role="status">
-          <p class="eyebrow">Dato recibido</p>
-          <p id="slot-summary"></p>
-        </div>
-      </aside>
-      <div>
-        <div class="chat-frame" id="chat-host" data-reveal></div>
-      </div>
-    </div>
-
-    <section class="block" id="availability-wrap" hidden>
-      <div class="sec-head">
+    <main id="contenido">
+      <section id="inicio" class="wrap hero">
         <div>
-          <p class="eyebrow">Vista extra</p>
-          <h2>Agenda de visitas pública</h2>
+          <p class="kicker">Venta y arriendo</p>
+          <h1>El norte, con tiempo para decidir.</h1>
+          <p class="lede">
+            Apartamentos y casas en Usaquén, Cedritos y Chapinero Alto. Mateo califica lo que
+            buscas, te muestra lo que encaja y agenda la visita con un asesor. Sin presión de sala.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-fill" data-open-chat>Agendar una visita</button>
+            <a class="btn" href="#inmuebles">Ver destacados</a>
+          </div>
+          <p class="hero-meta">Cra. 7 #124-20, oficina 401 · Usaquén · Lun a vie 9:00 a. m. – 6:00 p. m.</p>
         </div>
-        <p>Cuando exista un embed público adicional, se monta aquí.</p>
+        <div class="elevation">
+          <svg viewBox="0 0 520 360" role="img" aria-label="Alzado arquitectónico de un edificio de tres cuerpos">
+            <rect width="520" height="360" fill="#2C2A26" />
+            <path d="M40 300 H480" stroke="#4a463e" stroke-width="1" />
+            <path d="M80 300 V120 H180 V300" fill="none" stroke="#C4A574" stroke-width="1.4" />
+            <path d="M200 300 V80 H340 V300" fill="none" stroke="#C4A574" stroke-width="1.4" />
+            <path d="M360 300 V150 H460 V300" fill="none" stroke="#C4A574" stroke-width="1.4" />
+            <path d="M80 120 L130 70 L180 120" fill="none" stroke="#C4A574" stroke-width="1.4" />
+            <g fill="none" stroke="#8a8174" stroke-width="0.8">
+              <rect x="98" y="150" width="22" height="28" />
+              <rect x="138" y="150" width="22" height="28" />
+              <rect x="98" y="200" width="22" height="28" />
+              <rect x="138" y="200" width="22" height="28" />
+              <rect x="220" y="110" width="28" height="36" />
+              <rect x="268" y="110" width="28" height="36" />
+              <rect x="220" y="170" width="28" height="36" />
+              <rect x="268" y="170" width="28" height="36" />
+              <rect x="220" y="230" width="28" height="36" />
+              <rect x="268" y="230" width="28" height="36" />
+              <rect x="380" y="180" width="22" height="28" />
+              <rect x="418" y="180" width="22" height="28" />
+              <rect x="380" y="228" width="22" height="28" />
+              <rect x="418" y="228" width="22" height="28" />
+            </g>
+            <circle cx="260" cy="42" r="3" fill="#C4A574" />
+            <path d="M260 52 V68" stroke="#C4A574" stroke-width="1" />
+          </svg>
+          <p class="elev-caption">Alzado · norte de Bogotá</p>
+        </div>
+      </section>
+
+      <section id="inmuebles" class="section band-stone">
+        <div class="wrap">
+          <p class="kicker">Inmuebles destacados</p>
+          <h2>Tres direcciones, ninguna real.</h2>
+          <p class="section-lead">Ficha de demostración. Pregúntale a Mateo por visita, documentos o si el inmueble sigue disponible.</p>
+          <div class="listings">
+            <article class="listing">
+              <div class="listing-art">
+                <svg viewBox="0 0 280 160" aria-hidden="true">
+                  <rect width="280" height="160" fill="#2C2A26"/>
+                  <path class="plan-line" d="M40 120 H90 V50 H190 V120 H240"/>
+                  <path class="plan-line" d="M90 80 H140 V120"/>
+                </svg>
+              </div>
+              <div class="listing-body">
+                <h3>Usaquén · 2 hab.</h3>
+                <p>Piso 6, luz norte, un parqueadero. Arriendo.</p>
+                <span class="tag">Visita con Mateo</span>
+              </div>
+            </article>
+            <article class="listing">
+              <div class="listing-art">
+                <svg viewBox="0 0 280 160" aria-hidden="true">
+                  <rect width="280" height="160" fill="#2C2A26"/>
+                  <path class="plan-line" d="M50 110 H230 V40 H50 Z"/>
+                  <path class="plan-line" d="M140 40 V110"/>
+                </svg>
+              </div>
+              <div class="listing-body">
+                <h3>Cedritos · casa</h3>
+                <p>Tres habitaciones, patio interior. Venta.</p>
+                <span class="tag">Califica primero</span>
+              </div>
+            </article>
+            <article class="listing">
+              <div class="listing-art">
+                <svg viewBox="0 0 280 160" aria-hidden="true">
+                  <rect width="280" height="160" fill="#2C2A26"/>
+                  <path class="plan-line" d="M60 40 H220 V120 H60 Z"/>
+                  <path class="plan-line" d="M60 80 H220 M140 40 V120"/>
+                </svg>
+              </div>
+              <div class="listing-body">
+                <h3>Chapinero Alto · 1 hab.</h3>
+                <p>Estudio con vista a los cerros. Arriendo.</p>
+                <span class="tag">Disponible esta semana</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="zonas" class="section">
+        <div class="wrap">
+          <p class="kicker">Zonas</p>
+          <h2>Trabajamos de sur a norte, despacio.</h2>
+          <div class="zones">
+            <article class="zone">
+              <span>01</span>
+              <h3>Chapinero Alto</h3>
+              <p>Estudios y apartamentos pequeños. Bien para quien llega a la ciudad.</p>
+            </article>
+            <article class="zone">
+              <span>02</span>
+              <h3>Usaquén</h3>
+              <p>Arriendos de 2 y 3 habitaciones, cerca de Santa Ana y el centro comercial.</p>
+            </article>
+            <article class="zone">
+              <span>03</span>
+              <h3>Cedritos</h3>
+              <p>Casas y primeros pisos. Quien busca patio y colegio cerca.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="visita" class="section band-char">
+        <div class="wrap visit-grid">
+          <div>
+            <p class="kicker">Agendar visita</p>
+            <h2>Mateo no vende el inmueble. Prepara la visita.</h2>
+            <div class="rule"></div>
+            <p class="section-lead">
+              Pregunta zona, presupuesto y si es venta o arriendo. Si encaja, te propone dos
+              horarios con un asesor. Si no, te lo dice. El equipo recibe aviso de visitas nuevas
+              o canceladas; el dueño, un resumen al día.
+            </p>
+            <p class="hero-actions"><button type="button" class="btn btn-fill" data-open-chat>Escribirle a Mateo</button></p>
+          </div>
+          <div class="visit-note">
+            <p class="kicker">Demo</p>
+            <p>
+              Casa Norte es una inmobiliaria ficticia de JD Automation. Los inmuebles, las zonas y
+              los asesores son de muestra. No uses cédulas ni datos de clientes reales.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="preguntas" class="section">
+        <div class="wrap">
+          <p class="kicker">Preguntas</p>
+          <h2>Lo que Mateo puede y no puede.</h2>
+          <details class="faq-item" open>
+            <summary>¿Mateo cierra el negocio?<span class="plus" aria-hidden="true">+</span></summary>
+            <p>No. Califica, muestra y agenda. La negociación y los papeles los toma un asesor.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Qué documentos piden para un arriendo?<span class="plus" aria-hidden="true">+</span></summary>
+            <p>En esta demo, Mateo explica una lista general. Un asesor confirma el caso.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Puedo visitar un sábado?<span class="plus" aria-hidden="true">+</span></summary>
+            <p>Sí, si hay asesor disponible. Mateo revisa la agenda y te ofrece un cupo real.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Publican precios aquí?<span class="plus" aria-hidden="true">+</span></summary>
+            <p>No. Esta ficha no lista tarifas. Si preguntas en el chat, Mateo te orienta sin inventar un cierre.</p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-grid">
+        <div>
+          <p class="footer-brand">Casa Norte</p>
+          <p>Cra. 7 #124-20, oficina 401 · Usaquén, Bogotá</p>
+        </div>
+        <div>
+          <p>Lun a vie, 9:00 a. m. – 6:00 p. m.<br />Sábados con cita</p>
+        </div>
       </div>
-      <div class="avail-frame" id="availability-host"></div>
-    </section>
-  </main>
+      <div class="wrap"><p class="legal">Demo de JD Automation sobre Satia. Marca ficticia; no es una inmobiliaria real ni publicamos datos de clientes.</p></div>
+    </footer>
 
-  <footer class="site-footer">
-    <div class="wrap">
-      <span>© 2026 JD Automation</span>
-      <a href="../../automatizaciones/">Volver a automatizaciones</a>
+    <button type="button" id="cn-launcher" aria-haspopup="dialog" aria-expanded="false" aria-controls="cn-panel">
+      <span class="launcher-avatar" aria-hidden="true">M</span>
+      <span class="launcher-label">Hablar con Mateo</span>
+    </button>
+
+    <div id="cn-panel" class="cn-closed" role="dialog" aria-modal="true" aria-label="Chat con Mateo, Casa Norte" tabindex="-1">
+      <button type="button" class="panel-close" id="cn-panel-close" aria-label="Cerrar chat">×</button>
+      <div class="panel-head">
+        <strong>Mateo · visitas</strong>
+        <p id="cn-intro">Mateo no saluda solo. Prueba una de estas preguntas.</p>
+        <div class="chips" id="cn-chips"></div>
+      </div>
+      <div class="panel-body">
+        <div id="cn-chat-host"></div>
+        <div id="cn-chat-error" class="chat-error" role="alert">
+          <p>No pudimos conectar con Mateo. Revisa tu conexión.</p>
+          <button type="button" class="btn btn-fill" id="cn-retry">Reintentar</button>
+        </div>
+      </div>
+      <p class="panel-note">Casa Norte es una demo. No envíes datos reales de clientes.</p>
     </div>
-  </footer>
 
-  <script src="../../js/access.js"></script>
-  <script src="../../js/demos.config.js"></script>
-  <script src="../../js/demo-page.js"></script>
-  <script src="../../js/motion.js"></script>
-</body>
+    <script src="../../js/access.js"></script>
+    <script src="../../js/demos.config.js"></script>
+    <script src="../../js/satia-embed.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/main.js" defer></script>
+  </body>
 </html>

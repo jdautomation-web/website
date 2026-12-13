@@ -23,7 +23,7 @@ window.JD_DEMOS = {
       sector: "Consultorio dermatológico · Bogotá",
       tagline: "Agenda por chat, con horarios reales y confirmación por correo.",
       href: "../demos/piel-clara/",
-      accent: "#7C93FF",
+      accent: "#2F5D50",
       intro:
         "Laura atiende como recepción: agenda, confirma por correo y explica la regla de las 12 horas. No diagnostica.",
       tryPrompts: [
@@ -54,7 +54,7 @@ window.JD_DEMOS = {
       sector: "Tienda de artículos para el hogar · Bogotá",
       tagline: "Catálogo, stock, envíos y pedidos por chat, con alerta de stock bajo.",
       href: "../demos/don-hogar/",
-      accent: "#F2A20C",
+      accent: "#C45C26",
       intro:
         "Camila no saluda sola: usa los chips del chat o escribe una de estas preguntas. Atiende mostrador, bodega y ventas por chat.",
       tryPrompts: [
@@ -84,7 +84,7 @@ window.JD_DEMOS = {
       sector: "Inmobiliaria de venta y arriendo · Bogotá",
       tagline: "Califica clientes, muestra inmuebles y agenda visitas con asesores.",
       href: "../demos/casa-norte/",
-      accent: "#3DDC97",
+      accent: "#A67C52",
       intro:
         "Mateo no saluda solo: usa los chips del chat o prueba una de estas preguntas. Califica, muestra inmuebles y agenda visitas.",
       tryPrompts: [
