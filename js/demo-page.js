@@ -217,9 +217,15 @@
       var data = event.data;
       if (data && data.source === "SATIA_EMBED" && data.type === "resize" && data.height != null) {
         var frame = $("#availability-frame");
+        var wrap = $("#availability-host");
         var h = Number(data.height);
         if (frame && Number.isFinite(h) && h > 200 && h < 2000) {
-          frame.style.height = Math.round(h) + "px";
+          var next = Math.max(720, Math.round(h));
+          var prev = parseInt(frame.style.height, 10) || 0;
+          if (Math.abs(next - prev) >= 16) {
+            frame.style.height = next + "px";
+            if (wrap) wrap.style.minHeight = next + "px";
+          }
         }
         return;
       }
