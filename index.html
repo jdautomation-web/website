@@ -3,212 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>[Nombre de la marca] · Automatización con IA, web y diseño</title>
+<title>JD Automation · Automatización con IA, web y diseño</title>
 <meta name="description" content="Asistentes con IA, automatizaciones, contenido y web en un solo plan mensual para empresas y emprendimientos de Latinoamérica.">
 <meta name="theme-color" content="#2B4DFF">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; frame-src https://satia.so https://www.satia.so; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta property="og:type" content="website">
-<meta property="og:title" content="[Nombre de la marca] · Automatización con IA, web y diseño">
+<meta property="og:title" content="JD Automation · Automatización con IA, web y diseño">
 <meta property="og:description" content="Asistentes con IA, automatizaciones, contenido y web en un solo plan mensual.">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232B4DFF'/%3E%3Cpath d='M9 17l5 5 9-12' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
-<style>
-/* Layout: una columna editorial; el hero muestra un flujo automatizado; planes por nivel en tres columnas; cotización guiada que recomienda plan o llamada. */
-:root {
-  --bg: #F3F5F9; --surface: #FFFFFF; --ink: #0F1B33; --muted: #56627A; --line: #D6DCE7;
-  --accent: #2B4DFF; --accent-ink: #FFFFFF; --signal: #F2A20C; --soft: #E6EBFF;
-  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
-  --f-body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
-  --f-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --bg: #0B1222; --surface: #131C31; --ink: #E8ECF5; --muted: #9AA6BF; --line: #263250; --accent: #7C93FF; --accent-ink: #0B1222; --signal: #FFB935; --soft: #1A2647; color-scheme: dark; }
-}
-:root[data-theme="dark"] { --bg: #0B1222; --surface: #131C31; --ink: #E8ECF5; --muted: #9AA6BF; --line: #263250; --accent: #7C93FF; --accent-ink: #0B1222; --signal: #FFB935; --soft: #1A2647; color-scheme: dark; }
-
-:root:not(.en) [lang="en"], :root.en [lang="es"] { display: none !important; }
-
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-section[id], header[id] { scroll-margin-top: 16px; }
-body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 17px; line-height: 1.6; }
-.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-h1, h2, h3 { font-family: var(--f-display); line-height: 1.05; margin: 0; text-wrap: balance; letter-spacing: -0.02em; }
-p { margin: 0; }
-a { color: inherit; }
-:focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; border-radius: 4px; }
-.eyebrow { font-family: var(--f-mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-.skip { position: absolute; left: -9999px; top: 8px; background: var(--ink); color: var(--bg); padding: 8px 14px; border-radius: 8px; z-index: 10; }
-.skip:focus { left: 8px; }
-
-.draft { background: var(--soft); border-bottom: 1px solid var(--line); font-size: 0.88rem; }
-.draft .wrap { padding-block: 10px; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
-.draft b { font-family: var(--f-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; background: var(--signal); color: #1A1300; padding: 2px 8px; border-radius: 3px; }
-
-nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 20px; flex-wrap: wrap; }
-.logo { font-family: var(--f-mono); font-size: 0.95rem; text-decoration: none; border: 1.5px dashed var(--muted); color: var(--muted); padding: 6px 12px; border-radius: 6px; }
-.navr { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
-nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 20px; flex-wrap: wrap; font-size: 0.95rem; }
-nav ul a { text-decoration: none; color: var(--muted); }
-nav ul a:hover { color: var(--ink); }
-.langs { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--surface); }
-.langs button { font: 500 0.8rem var(--f-mono); border: 0; background: transparent; color: var(--muted); padding: 5px 11px; border-radius: 999px; cursor: pointer; }
-.langs button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
-
-.btn { display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: var(--accent-ink); text-decoration: none; padding: 13px 22px; border-radius: 999px; border: 0; font: 600 1rem var(--f-body); cursor: pointer; }
-.btn:hover { filter: brightness(1.08); }
-.btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line); }
-
-.hero .wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; padding-block: 40px 80px; }
-.hero .wrap > div { min-width: 0; }
-.hero h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 800; margin-top: 14px; }
-.hero h1 em { font-style: normal; color: var(--accent); }
-.hero .lede { font-size: 1.18rem; color: var(--muted); max-width: 36ch; margin-top: 22px; }
-.ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px; }
-
-.flow { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 22px; font-family: var(--f-mono); font-size: 0.85rem; }
-.flow-head { display: flex; justify-content: space-between; color: var(--muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; padding-bottom: 14px; border-bottom: 1px dashed var(--line); margin-bottom: 14px; }
-.flow-head .live { color: var(--accent); }
-.step { display: grid; grid-template-columns: 34px 1fr auto; gap: 12px; align-items: center; padding: 10px 0; position: relative; }
-.step + .step::before { content: ""; position: absolute; left: 16px; top: -10px; height: 20px; border-left: 2px dotted var(--line); }
-.dot { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--soft); color: var(--accent); }
-.step small { display: block; color: var(--muted); font-size: 0.75rem; }
-.ms { color: var(--accent); font-size: 0.75rem; font-variant-numeric: tabular-nums; }
-.step.on .dot { background: var(--accent); color: var(--accent-ink); }
-.flow-foot { margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--line); display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; color: var(--muted); font-size: 0.78rem; }
-.flow-foot strong { color: var(--ink); font-weight: 500; }
-
-section.block { padding-block: 88px; border-top: 1px solid var(--line); }
-.sec-head { display: grid; grid-template-columns: 1fr 1.3fr; gap: 40px; align-items: end; margin-bottom: 48px; }
-.sec-head > * { min-width: 0; }
-.sec-head h2 { font-size: clamp(2rem, 4.2vw, 3.1rem); font-weight: 700; margin-top: 10px; }
-.sec-head p { color: var(--muted); max-width: 52ch; }
-
-.services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-.svc { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
-.svc h3 { font-size: 1.45rem; font-weight: 700; }
-.svc p { color: var(--muted); }
-.svc .tag { font-family: var(--f-mono); font-size: 0.75rem; color: var(--accent); }
-ul.ticks { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 0.95rem; }
-ul.ticks li { padding-left: 20px; position: relative; }
-ul.ticks li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 8px; height: 8px; border-radius: 2px; background: var(--accent); }
-
-/* Planes */
-.plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch; }
-.plan { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 18px; min-width: 0; }
-.plan.featured { border: 2px solid var(--accent); }
-.plan .who { font-size: 0.92rem; color: var(--muted); }
-.plan h3 { font-size: 2rem; font-weight: 800; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.pill { font: 500 0.7rem var(--f-mono); letter-spacing: 0.06em; text-transform: uppercase; background: var(--accent); color: var(--accent-ink); padding: 3px 8px; border-radius: 999px; }
-.price { font-family: var(--f-mono); font-size: 0.85rem; color: var(--ink); background: var(--soft); border-radius: 8px; padding: 10px 12px; }
-.plan dl { margin: 0; display: grid; gap: 12px; }
-.plan dt { font: 500 0.72rem var(--f-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
-.plan dd { margin: 2px 0 0; font-size: 0.95rem; }
-.plan .btn { margin-top: auto; justify-content: center; }
-.plan-notes { margin-top: 28px; display: flex; gap: 12px 28px; flex-wrap: wrap; color: var(--muted); font-size: 0.92rem; }
-.plan-notes span::before { content: "✓ "; color: var(--accent); }
-.addons { margin-top: 40px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 24px 28px; display: grid; grid-template-columns: 220px 1fr; gap: 20px; }
-.addons > * { min-width: 0; }
-.addons h3 { font-size: 1.2rem; }
-.addons ul { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; }
-
-.process { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); counter-reset: p; }
-.process li { padding: 0 24px 0 0; min-width: 0; }
-.process li::before { counter-increment: p; content: "0" counter(p); font-family: var(--f-mono); font-size: 0.85rem; color: var(--accent); display: block; padding-bottom: 14px; margin-bottom: 18px; border-bottom: 2px solid var(--line); }
-.process li:first-child::before { border-bottom-color: var(--accent); }
-.process h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 8px; }
-.process p { color: var(--muted); font-size: 0.97rem; }
-.dur { display: inline-block; margin-top: 12px; font-family: var(--f-mono); font-size: 0.75rem; background: var(--soft); padding: 3px 8px; border-radius: 4px; }
-
-.cases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px 20px; }
-.case { border-top: 3px solid var(--ink); padding-top: 20px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
-.case .label { align-self: flex-start; font: 0.7rem var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; border: 1px dashed var(--muted); color: var(--muted); padding: 2px 8px; border-radius: 3px; }
-.case h3 { font-size: 1.25rem; font-weight: 700; }
-.case p { color: var(--muted); font-size: 0.97rem; }
-.metric { display: flex; align-items: baseline; gap: 10px; margin-top: auto; padding-top: 10px; }
-.metric b { font-family: var(--f-display); font-size: 2.4rem; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; line-height: 1; }
-.metric span { font-size: 0.88rem; color: var(--muted); }
-
-.team { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-.person { display: grid; grid-template-columns: 72px 1fr; gap: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 26px; }
-.person > div { min-width: 0; }
-.avatar { width: 72px; height: 72px; border-radius: 50%; background: var(--soft); color: var(--accent); display: grid; place-items: center; font: 800 1.5rem var(--f-display); }
-.person h3 { font-size: 1.35rem; }
-.person .role { font: 0.78rem var(--f-mono); color: var(--accent); margin: 4px 0 10px; }
-.person p { color: var(--muted); font-size: 0.97rem; }
-
-/* Formularios */
-form { display: grid; gap: 16px; }
-.row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
-label, fieldset { display: grid; gap: 6px; font-size: 0.88rem; min-width: 0; }
-fieldset { border: 0; padding: 0; margin: 0; }
-legend { font-size: 0.88rem; padding: 0; margin-bottom: 8px; }
-input, select, textarea { font: inherit; font-size: 1rem; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); width: 100%; }
-input[aria-invalid="true"] { border-color: var(--signal); }textarea { min-height: 110px; resize: vertical; }
-.checks { display: flex; flex-wrap: wrap; gap: 8px; }
-.chk { position: relative; display: inline-flex; }
-.chk input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.chk span { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; font-size: 0.92rem; }
-.chk input:checked + span { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-.chk input:focus-visible + span { outline: 3px solid var(--signal); outline-offset: 2px; }
-
-.quote .wrap.grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 56px; }
-.quote .wrap.grid > * { min-width: 0; }
-.quote .aside { display: grid; gap: 18px; align-content: start; }
-.quote .aside h2 { font-size: clamp(2rem, 4.2vw, 3.1rem); font-weight: 700; }
-.quote .aside p { color: var(--muted); }
-.qform { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 28px; }
-.result { border-radius: 12px; padding: 18px 20px; background: var(--soft); display: grid; gap: 8px; }
-.result h3 { font-size: 1.3rem; }
-.result .btn { justify-self: start; }
-
-.contact { background: var(--ink); color: var(--bg); }
-.contact .wrap { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; padding-block: 80px; }
-.contact .wrap > * { min-width: 0; }
-.contact h2 { font-size: clamp(2.1rem, 4.4vw, 3.2rem); font-weight: 800; margin-top: 12px; }
-.contact .eyebrow { color: color-mix(in srgb, var(--bg) 60%, var(--ink)); }
-.contact p.sub { margin-top: 18px; color: color-mix(in srgb, var(--bg) 75%, var(--ink)); max-width: 40ch; }
-.contact .direct { margin-top: 28px; font-family: var(--f-mono); font-size: 0.9rem; display: grid; gap: 6px; }
-.contact input, .contact textarea { border-color: color-mix(in srgb, var(--bg) 25%, var(--ink)); background: color-mix(in srgb, var(--bg) 8%, var(--ink)); color: var(--bg); }
-.contact .btn { background: var(--signal); color: #1A1300; justify-self: start; }
-.note { font-size: 0.88rem; min-height: 1.4em; }
-.contact .note { color: var(--signal); }
-.qform .note { color: var(--accent); }
-
-footer .wrap { padding-block: 28px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; color: var(--muted); font-size: 0.88rem; }
-
-@media (max-width: 900px) {
-  .hero .wrap, .sec-head, .contact .wrap, .quote .wrap.grid, .addons { grid-template-columns: 1fr; }
-  .hero .wrap { gap: 40px; padding-block: 24px 64px; }
-  .services, .cases, .plans, .team { grid-template-columns: 1fr; }
-  .process { grid-template-columns: 1fr 1fr; row-gap: 36px; }
-  section.block { padding-block: 64px; }
-}
-@media (max-width: 560px) {
-  .process, .row, .row3, .addons ul { grid-template-columns: 1fr; }
-  .person { grid-template-columns: 1fr; }
-}
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
-</style>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/home.css">
 </head>
 <body>
 
 <a class="skip" href="#servicios"><span lang="es">Saltar al contenido</span><span lang="en">Skip to content</span></a>
 
 <div class="draft"><div class="wrap"><b>Borrador</b>
-  <span lang="es">El nombre de la marca está por definir y los precios no se muestran todavía.</span>
-  <span lang="en">Brand name to be defined and prices are not shown yet.</span>
+  <span lang="es">Sitio en borrador. Los precios no se publican; se dan en la llamada.</span>
+  <span lang="en">Draft site. Prices are not published; they are given on a call.</span>
 </div></div>
 
 <nav aria-label="Principal / Main"><div class="wrap">
-  <a class="logo" href="#inicio"><span lang="es">[ Nombre de la marca ]</span><span lang="en">[ Brand name ]</span></a>
+  <a class="logo" href="#inicio">JD Automation</a>
   <div class="navr">
     <ul>
       <li><a href="#servicios"><span lang="es">Servicios</span><span lang="en">Services</span></a></li>
+      <li><a href="automatizaciones/"><span lang="es">Automatizaciones</span><span lang="en">Automations</span></a></li>
       <li><a href="#planes"><span lang="es">Planes</span><span lang="en">Plans</span></a></li>
       <li><a href="#nosotros"><span lang="es">Nosotros</span><span lang="en">About</span></a></li>
       <li><a href="#cotizar"><span lang="es">Cotizar</span><span lang="en">Get a quote</span></a></li>
@@ -277,6 +99,17 @@ footer .wrap { padding-block: 28px; display: flex; justify-content: space-betwee
   </div>
 </div></section>
 
+
+<section class="block" id="automatizaciones-teaser"><div class="wrap">
+  <div class="sec-head">
+    <div><p class="eyebrow"><span lang="es">El hilo · Automatizaciones</span><span lang="en">The thread · Automations</span></p><h2><span lang="es">Un mensaje que se vuelve cita, pedido o visita</span><span lang="en">A message that becomes an appointment, an order or a visit</span></h2></div>
+    <p><span lang="es">Tres demos con piel propia: el consultorio de Piel Clara, la tienda Don Hogar y la inmobiliaria Casa Norte. Entra, habla con el agente y mira cómo corre el proceso.</span><span lang="en">Three demos with their own skin: Piel Clara clinic, Don Hogar shop and Casa Norte realty. Go in, talk to the agent and watch the process run.</span></p>
+  </div>
+  <div class="ctas">
+    <a class="btn" href="automatizaciones/"><span lang="es">Seguir el hilo</span><span lang="en">Follow the thread</span></a>
+  </div>
+</div></section>
+
 <section class="block" id="planes"><div class="wrap">
   <div class="sec-head">
     <div><p class="eyebrow"><span lang="es">Planes</span><span lang="en">Plans</span></p><h2><span lang="es">Un plan según el tamaño de tu negocio</span><span lang="en">A plan sized to your business</span></h2></div>
@@ -323,7 +156,7 @@ footer .wrap { padding-block: 28px; display: flex; justify-content: space-betwee
     </article>
   </div>
   <div class="plan-notes">
-    <span><span lang="es">15% de descuento pagando el año</span><span lang="en">15% off when you pay yearly</span></span>
+    <span><span lang="es">El plan anual tiene descuento; el porcentaje se da en la llamada</span><span lang="en">Yearly plans have a discount; the rate is given on the call</span></span>
     <span><span lang="es">Sin permanencia mínima</span><span lang="en">No minimum term</span></span>
     <span><span lang="es">Sube de plan cuando quieras</span><span lang="en">Upgrade anytime</span></span>
   </div>
@@ -486,112 +319,10 @@ footer .wrap { padding-block: 28px; display: flex; justify-content: space-betwee
 </main>
 
 <footer><div class="wrap">
-  <span>© 2026 <span lang="es">[Nombre de la marca]</span><span lang="en">[Brand name]</span></span>
+  <span>© 2026 <span lang="es">JD Automation</span><span lang="en">JD Automation</span></span>
   <span><span lang="es">Automatización con IA · Web · Diseño</span><span lang="en">AI automation · Web · Design</span></span>
 </div></footer>
 
-<script>
-(function () {
-  var root = document.documentElement;
-  var lang = 'es';
-  var T = {
-    es: {
-      needName: 'Escribe tu nombre y un correo válido para continuar.',
-      needPick: 'Marca al menos una opción de lo que te interesa.',
-      noKey: 'El formulario aún no está conectado, así que no se envió nada.',
-      planT: 'Te recomendamos el plan ', planB: 'Lo que marcaste está incluido en este plan. Te enviaremos la propuesta con el precio en menos de 24 horas.',
-      addT: 'Plan ', addB: ' más un adicional de marca o web. Te enviaremos la propuesta en menos de 24 horas.',
-      callT: 'Agendemos una llamada de 30 minutos', callB: 'Lo que necesitas es a la medida. En la llamada lo entendemos bien y luego te enviamos una cotización.',
-      callBtn: 'Elegir horario',
-      plans: ['Inicia', 'Crece', 'Escala'],
-      title: '[Nombre de la marca] · Automatización con IA, web y diseño',
-      desc: 'Asistentes con IA, automatizaciones, contenido y web en un solo plan mensual para empresas y emprendimientos de Latinoamérica.',
-      flow: 'Ejemplo de un flujo automatizado'
-    },
-    en: {
-      needName: 'Enter your name and a valid email to continue.',
-      needPick: 'Pick at least one thing you are interested in.',
-      noKey: 'This form is not connected yet, so nothing was sent.',
-      planT: 'We recommend the ', planB: 'Everything you picked is included in this plan. We will send you a proposal with pricing within 24 hours.',
-      addT: '', addB: ' plan plus a brand or website add-on. We will send you a proposal within 24 hours.',
-      callT: "Let's book a 30-minute call", callB: 'What you need is custom. On the call we will understand it properly, then send you a quote.',
-      callBtn: 'Pick a time',
-      plans: ['Start', 'Grow', 'Scale'],
-      title: '[Brand name] · AI automation, web and design',
-      desc: 'AI assistants, automations, content and web in one monthly plan for companies and founders in Latin America.',
-      flow: 'Example of an automated flow'
-    }
-  };
-  function setLang(l, save) {
-    lang = l;
-    root.classList.toggle('en', l === 'en');
-    root.lang = l;
-    document.getElementById('btn-es').setAttribute('aria-pressed', l === 'es');
-    document.getElementById('btn-en').setAttribute('aria-pressed', l === 'en');
-    document.querySelectorAll('option[data-' + l + ']').forEach(function (o) { o.textContent = o.dataset[l]; });
-    document.querySelectorAll('[data-ph-' + l + ']').forEach(function (el) { el.placeholder = el.getAttribute('data-ph-' + l); });
-    document.title = T[l].title;
-    var md = document.querySelector('meta[name="description"]');
-    if (md) md.setAttribute('content', T[l].desc);
-    document.getElementById('flow').setAttribute('aria-label', T[l].flow);
-    document.getElementById('qres').hidden = true;
-    document.getElementById('qnote').textContent = '';
-    document.getElementById('cnote').textContent = '';
-    if (save) { try { localStorage.setItem('lang', l); } catch (e) {} }
-  }
-  document.getElementById('btn-es').addEventListener('click', function () { setLang('es', true); });
-  document.getElementById('btn-en').addEventListener('click', function () { setLang('en', true); });
-  var stored = null;
-  try { stored = localStorage.getItem('lang'); } catch (e) {}
-  var pref = stored || ((navigator.language || 'es').slice(0, 2) === 'en' ? 'en' : 'es');
-  if (pref === 'en') setLang('en', false);
-
-  var sizeSel = document.getElementById('q-tam');
-  document.querySelectorAll('[data-plan]').forEach(function (a) {
-    a.addEventListener('click', function () {
-      sizeSel.value = { inicia: '1', crece: '2', escala: '3' }[a.dataset.plan];
-    });
-  });
-
-  function valid(n, c) {
-    var a = document.getElementById(n), b = document.getElementById(c);
-    var okA = !!a.value.trim(), okB = b.value.indexOf('@') > 0;
-    a.setAttribute('aria-invalid', !okA);
-    b.setAttribute('aria-invalid', !okB);
-    return okA && okB;
-  }
-
-  document.getElementById('qform').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var t = T[lang], note = document.getElementById('qnote'), res = document.getElementById('qres');
-    res.hidden = true;
-    if (!valid('q-nombre', 'q-correo')) { note.textContent = t.needName; return; }
-    var picked = Array.prototype.slice.call(document.querySelectorAll('.checks input:checked'));
-    if (!picked.length) { note.textContent = t.needPick; return; }
-    var size = +sizeSel.value;
-    var custom = size === 4 || picked.some(function (i) { return i.value === 'custom'; });
-    var add = picked.some(function (i) { return i.value === 'add'; });
-    var html;
-    if (custom) {
-      html = '<h3>' + t.callT + '</h3><p>' + t.callB + '</p><a class="btn" href="#cotizar">' + t.callBtn + '</a>';
-    } else {
-      var p = t.plans[size - 1];
-      html = add
-        ? '<h3>' + t.addT + p + (lang === 'en' ? ' + add-on' : ' + adicional') + '</h3><p>' + (lang === 'en' ? 'The ' + p : 'Plan ' + p) + t.addB + '</p>'
-        : '<h3>' + t.planT + p + (lang === 'en' ? ' plan' : '') + '</h3><p>' + t.planB + '</p>';
-    }
-    res.innerHTML = html;
-    res.hidden = false;
-    note.textContent = t.noKey;
-  });
-
-  document.getElementById('cform').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var t = T[lang], note = document.getElementById('cnote');
-    if (!valid('c-nombre', 'c-correo')) { note.textContent = t.needName; return; }
-    note.textContent = t.noKey;
-  });
-})();
-</script>
+<script src="js/home.js"></script>
 </body>
 </html>
