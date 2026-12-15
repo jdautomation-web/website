@@ -1,10 +1,10 @@
 
 /* Layout: una columna editorial; el hero muestra un flujo automatizado; planes por nivel en tres columnas; cotización guiada que recomienda plan o llamada. */
-/* Marca JD Agents v1.0: lienzo oscuro, superficies elevadas, brillo cian/índigo solo para guiar la atención. */
+/* Marca JD Agents v1.0: lienzo oscuro, superficies elevadas, brillo teal/coral solo para guiar la atención. */
 :root {
   --bg: #0A111A; --surface: #131F2E; --ink: #F4F8FB; --muted: #8FA3B8; --line: #22344A;
-  --accent: #00E5FF; --accent-ink: #0A111A; --indigo: #6C63FF; --signal: #FF6A52; --soft: rgba(0, 229, 255, 0.08);
-  --glow: 0 0 0 1px rgba(0, 229, 255, 0.35), 0 0 24px rgba(0, 229, 255, 0.18);
+  --accent: #00CACE; --accent-ink: #0A111A; --coral: #FD6147; --signal: #FD6147; --soft: rgba(0, 202, 206, 0.08);
+  --glow: 0 0 0 1px rgba(0, 202, 206, 0.35), 0 0 24px rgba(0, 202, 206, 0.18);
   --f-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
   --f-body: "Inter", "Segoe UI", system-ui, sans-serif;
   --f-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
@@ -149,7 +149,7 @@ input[aria-invalid="true"] { border-color: var(--signal); }textarea { min-height
 .result h3 { font-size: 1.3rem; }
 .result .btn { justify-self: start; }
 
-.contact { background: radial-gradient(120% 140% at 100% 0%, rgba(108, 99, 255, 0.22), transparent 55%), var(--surface); color: var(--ink); border-top: 1px solid var(--line); }
+.contact { background: radial-gradient(120% 140% at 100% 0%, rgba(253, 97, 71, 0.16), transparent 55%), var(--surface); color: var(--ink); border-top: 1px solid var(--line); }
 .contact .wrap { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; padding-block: 80px; }
 .contact .wrap > * { min-width: 0; }
 .contact h2 { font-size: clamp(2.1rem, 4.4vw, 3.2rem); font-weight: 800; margin-top: 12px; }
