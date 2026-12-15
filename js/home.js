@@ -11,7 +11,7 @@
       callT: 'Agendemos una llamada de 30 minutos', callB: 'Lo que necesitas es a la medida. En la llamada lo entendemos bien y luego te enviamos una cotización.',
       callBtn: 'Elegir horario',
       plans: ['Inicia', 'Crece', 'Escala'],
-      title: 'JD Automation · Automatización con IA, web y diseño',
+      title: 'JD Agents · Agentes de IA, automatización, web y diseño',
       desc: 'Asistentes con IA, automatizaciones, contenido y web en un solo plan mensual para empresas y emprendimientos de Latinoamérica.',
       flow: 'Ejemplo de un flujo automatizado'
     },
@@ -24,7 +24,7 @@
       callT: "Let's book a 30-minute call", callB: 'What you need is custom. On the call we will understand it properly, then send you a quote.',
       callBtn: 'Pick a time',
       plans: ['Start', 'Grow', 'Scale'],
-      title: 'JD Automation · AI automation, web and design',
+      title: 'JD Agents · AI agents, automation, web and design',
       desc: 'AI assistants, automations, content and web in one monthly plan for companies and founders in Latin America.',
       flow: 'Example of an automated flow'
     }
