@@ -63,7 +63,7 @@ Marcas ficticias. Sin datos reales de clientes. Las tarifas de Piel Clara son la
 Los precios de JD Agents son internos (Notion) y **no van en la web ni en el chat**. En `js/plans.data.js`: nombres, alcance y CTAs.
 
 - **Entrada** e **Inicia**: alcance alineado con la oferta de arranque.
-- **Crece** y **Escala**: alcance general; aún no confirmados (`status: "unconfirmed"`).
+- **Crece** y **Escala**: alcance confirmado por Diana el 16 dic 2026.
 - CTA → `#cotizar`.
 - El descuento anual existe; el porcentaje no se publica.
 

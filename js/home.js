@@ -56,7 +56,7 @@
   var sizeSel = document.getElementById('q-tam');
   document.querySelectorAll('[data-plan]').forEach(function (a) {
     a.addEventListener('click', function () {
-      sizeSel.value = { inicia: '1', crece: '2', escala: '3' }[a.dataset.plan];
+      sizeSel.value = { entrada: '1', inicia: '1', crece: '2', escala: '3' }[a.dataset.plan];
     });
   });
 
