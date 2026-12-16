@@ -1,18 +1,18 @@
 /* El hilo — dirección de arte de /automatizaciones/
    Un mensaje de WhatsApp es un hilo: al tirar, se vuelve cita, pedido o visita. */
 :root {
-  --paper: #f3efe6;
-  --ink: #161410;
-  --mute: #5c564c;
-  --line: #d8d0c3;
-  --thread: #c43c24;
-  --thread-soft: rgba(196, 60, 36, 0.16);
-  --sage: #2f5d50;
-  --clay: #c45c26;
-  --bronze: #a67c52;
-  --white: #fbf8f2;
-  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
-  --f-body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  --paper: #0A111A;
+  --ink: #F4F8FB;
+  --mute: #8FA3B8;
+  --line: #22344A;
+  --thread: #00CACE;
+  --thread-soft: rgba(0, 202, 206, 0.16);
+  --sage: #FD6147;
+  --clay: #FD6147;
+  --bronze: #8FA3B8;
+  --white: #131F2E;
+  --f-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Inter", "Segoe UI", system-ui, sans-serif;
   --f-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -52,7 +52,7 @@ button { font: inherit; color: inherit; }
 
 .site-nav {
   position: sticky; top: 0; z-index: 30;
-  background: rgba(243, 239, 230, 0.92);
+  background: rgba(10, 17, 26, 0.88);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
 }
@@ -61,10 +61,11 @@ button { font: inherit; color: inherit; }
   gap: 1rem; min-height: 4.1rem; flex-wrap: wrap;
 }
 .logo {
-  font-family: var(--f-mono); font-size: 0.82rem; letter-spacing: 0.08em;
+  display: inline-flex; align-items: center; gap: 10px;
+  font: 600 0.9rem var(--f-display); letter-spacing: 0.08em;
   text-decoration: none; text-transform: uppercase;
-  border-bottom: 1px solid var(--ink); padding-bottom: 2px;
 }
+.logo img { height: 30px; width: auto; display: block; }
 .nav-links {
   list-style: none; margin: 0; padding: 0;
   display: flex; flex-wrap: wrap; gap: 0.85rem 1.1rem;
@@ -101,10 +102,10 @@ button { font: inherit; color: inherit; }
   margin: 0.7rem 0 0;
   font-family: var(--f-display);
   font-size: clamp(2.8rem, 7vw, 5.4rem);
-  font-weight: 800; line-height: 0.95; letter-spacing: -0.03em;
+  font-weight: 700; line-height: 0.95; letter-spacing: -0.03em;
 }
 .hero-hilo h1 em {
-  font-style: italic; font-weight: 800; color: var(--thread);
+  font-style: italic; font-weight: 700; color: var(--thread);
 }
 .lede { margin: 1.2rem 0 0; max-width: 40ch; color: var(--mute); font-size: 1.12rem; }
 .ctas { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.6rem; }
@@ -161,7 +162,7 @@ button { font: inherit; color: inherit; }
   margin: 0;
   font-family: var(--f-display);
   font-size: clamp(1.6rem, 3vw, 2.2rem);
-  font-weight: 800; letter-spacing: -0.02em; line-height: 1.1;
+  font-weight: 700; letter-spacing: -0.02em; line-height: 1.1;
 }
 .step-hilo p { margin: 0; color: var(--mute); max-width: 52ch; }
 
@@ -180,7 +181,7 @@ button { font: inherit; color: inherit; }
   margin: 0.4rem 0 0;
   font-family: var(--f-display);
   font-size: clamp(2rem, 4vw, 3.2rem);
-  font-weight: 800; letter-spacing: -0.03em; line-height: 1.05;
+  font-weight: 700; letter-spacing: -0.03em; line-height: 1.05;
 }
 .posters {
   display: grid; gap: 1rem;
@@ -203,7 +204,7 @@ button { font: inherit; color: inherit; }
   font-family: var(--f-mono); font-size: 0.68rem; letter-spacing: 0.12em;
   text-transform: uppercase; color: var(--thread);
 }
-.poster-copy h3 { margin: 0.35rem 0 0; font-family: var(--f-display); font-size: 1.7rem; font-weight: 800; }
+.poster-copy h3 { margin: 0.35rem 0 0; font-family: var(--f-display); font-size: 1.7rem; font-weight: 700; }
 .poster-copy p { margin: 0.35rem 0 0; color: var(--mute); font-size: 0.95rem; }
 .poster-copy .go {
   display: inline-block; margin-top: 0.8rem;
@@ -241,7 +242,7 @@ button { font: inherit; color: inherit; }
   margin: 0.4rem 0 0;
   font-family: var(--f-display);
   font-size: clamp(2rem, 4vw, 3rem);
-  font-weight: 800; letter-spacing: -0.03em;
+  font-weight: 700; letter-spacing: -0.03em;
 }
 .plan-row {
   display: grid; gap: 0.6rem 1.5rem;
@@ -252,7 +253,7 @@ button { font: inherit; color: inherit; }
   .plan-row { grid-template-columns: 9rem 14rem 1fr auto; align-items: start; }
 }
 .plan-row h3 {
-  margin: 0; font-family: var(--f-display); font-size: 1.7rem; font-weight: 800;
+  margin: 0; font-family: var(--f-display); font-size: 1.7rem; font-weight: 700;
 }
 .plan-row .who { margin: 0; color: var(--mute); font-size: 0.95rem; }
 .plan-row ul { margin: 0; padding: 0; list-style: none; font-size: 0.92rem; }

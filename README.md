@@ -1,6 +1,6 @@
-# JD Automation — sitio
+# JD Agents — sitio
 
-Sitio estático de [JD Automation](https://jdautomation-web.github.io/website/) (Bogotá). Agentes de IA y automatizaciones para pymes, construidos sobre [Satia](https://satia.so).
+Sitio estático de [JD Agents](https://jdautomation-web.github.io/website/) (Bogotá). Agentes de IA y automatizaciones para pymes, construidos sobre [Satia](https://satia.so).
 
 Texto en español en Automatizaciones y demos. La home sigue siendo bilingüe ES/EN mientras se unifica.
 
@@ -17,7 +17,7 @@ Abre `http://127.0.0.1:8080/`, `http://127.0.0.1:8080/automatizaciones/` y las t
 ## Estructura
 
 ```
-index.html                 # Home JD Automation
+index.html                 # Home JD Agents
 automatizaciones/          # «El hilo» — relato editorial + vitrina + planes
 demos/piel-clara/          # Sitio completo del consultorio (Origin, adaptado)
 demos/don-hogar/           # Tienda de barrio (marca propia)
@@ -46,7 +46,7 @@ Cada demo es un sitio de marca, no una plantilla JD:
 
 | Demo | Agente | Piel |
 | --- | --- | --- |
-| Piel Clara | Laura | Fraunces + Jakarta, sage/blush, gota ilustrada. Port del sitio Origin `jorge-naranjo/piel-clara` (`cursor/piel-clara-site-8db0`), con CSP, rutas bajo `/website/demos/piel-clara/` y una cinta «Demo de JD Automation · volver». |
+| Piel Clara | Laura | Fraunces + Jakarta, sage/blush, gota ilustrada. Port del sitio Origin `jorge-naranjo/piel-clara` (`cursor/piel-clara-site-8db0`), con CSP, rutas bajo `/website/demos/piel-clara/` y una cinta «Demo de JD Agents · volver». |
 | Don Hogar | Camila | Newsreader + Figtree, arcilla y madera. Tienda de barrio en Chapinero: catálogo, envíos, mostrador y bodega. |
 | Casa Norte | Mateo | Cormorant + Outfit, carbón y bronce. Inmobiliaria de venta y arriendo: alzados, inmuebles, zonas, visitas. |
 
@@ -56,11 +56,11 @@ Piel Clara: disponibilidad pública embebida y `postMessage` `piel_clara_horario
 
 Camila y Mateo no tienen bienvenida: `intro` y `tryPrompts` salen del mismo config y se pintan en el panel.
 
-Marcas ficticias. Sin datos reales de clientes. Las tarifas de Piel Clara son las del consultorio de demostración Origin, no precios de JD Automation.
+Marcas ficticias. Sin datos reales de clientes. Las tarifas de Piel Clara son las del consultorio de demostración Origin, no precios de JD Agents.
 
 ## Planes (sin precios)
 
-Los precios de JD Automation son internos (Notion) y **no van en la web ni en el chat**. En `js/plans.data.js`: nombres, alcance y CTAs.
+Los precios de JD Agents son internos (Notion) y **no van en la web ni en el chat**. En `js/plans.data.js`: nombres, alcance y CTAs.
 
 - **Entrada** e **Inicia**: alcance alineado con la oferta de arranque.
 - **Crece** y **Escala**: alcance general; aún no confirmados (`status: "unconfirmed"`).
