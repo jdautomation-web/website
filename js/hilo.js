@@ -24,7 +24,6 @@
       var name = el("div");
       name.appendChild(el("h3", "", plan.name));
       if (plan.featured) name.appendChild(el("span", "pill", "Más usado"));
-      if (plan.status === "unconfirmed") name.appendChild(el("span", "pill", "Por confirmar"));
       row.appendChild(name);
 
       var who = el("div");

@@ -4,7 +4,6 @@
  *
  * Estados:
  *   approved     — alcance confirmado por Diana (Crece y Escala: 16 dic 2026)
- *   unconfirmed  — muestra la etiqueta "Por confirmar"
  */
 window.JD_PLANS = [
   {
@@ -79,6 +78,6 @@ window.JD_PLANS = [
 
 window.JD_PLAN_NOTES = [
   "Implementación al inicio y luego mensualidad. El detalle se da en la llamada.",
-  "El plan anual tiene descuento. El porcentaje se confirma en la propuesta.",
+  "Descuento por pago anual.",
   "Sin permanencia; 30 días de aviso. Costos de terceros (IA de Satia, mensajes de WhatsApp) a nombre del cliente."
 ];

@@ -26,9 +26,6 @@ a { color: inherit; }
 .skip { position: absolute; left: -9999px; top: 8px; background: var(--ink); color: var(--bg); padding: 8px 14px; border-radius: 8px; z-index: 10; }
 .skip:focus { left: 8px; }
 
-.draft { background: var(--soft); border-bottom: 1px solid var(--line); font-size: 0.88rem; }
-.draft .wrap { padding-block: 10px; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
-.draft b { font-family: var(--f-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; background: transparent; color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); padding: 2px 8px; border-radius: 3px; }
 
 nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 20px; flex-wrap: wrap; }
 .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font: 600 0.95rem var(--f-display); letter-spacing: 0.08em; text-transform: uppercase; }

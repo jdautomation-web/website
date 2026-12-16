@@ -284,7 +284,7 @@
     const rows = (DATA.services || []).slice();
     if (!rows.length) {
       el.innerHTML =
-        '<p class="muted-note">Muy pronto publicaremos nuestros servicios. Mientras tanto, pregúntale a Laura.</p>';
+        '<p class="muted-note">Pregúntale a Laura por nuestros servicios.</p>';
       return;
     }
 
@@ -573,8 +573,8 @@
             <circle cx="16" cy="16" r="15" fill="#E4ECE8"/>
             <path d="M16 6c4.6 4.2 7 7.9 7 11.2A7 7 0 0 1 16 24a7 7 0 0 1-7-6.8C9 13.9 11.4 10.2 16 6Z" fill="#2F5D50"/>
           </svg>
-          <h3>Disponibilidad próximamente</h3>
-          <p>Pronto verás aquí los cupos públicos. Mientras tanto, escríbele a Laura y ella te muestra horarios reales.</p>
+          <h3>Consulta la disponibilidad</h3>
+          <p>Escríbele a Laura y ella te muestra los horarios reales.</p>
           <p class="mt-block">
             <button type="button" class="btn btn-primary" data-open-chat>Agenda con Laura</button>
           </p>
