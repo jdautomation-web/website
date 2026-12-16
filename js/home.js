@@ -5,7 +5,7 @@
     es: {
       needName: 'Escribe tu nombre y un correo válido para continuar.',
       needPick: 'Marca al menos una opción de lo que te interesa.',
-      noKey: 'El formulario aún no está conectado, así que no se envió nada.',
+      noKey: 'No pudimos enviar tu mensaje en este momento. Inténtalo de nuevo más tarde.',
       planT: 'Te recomendamos el plan ', planB: 'Lo que marcaste está incluido en este plan. Te enviaremos la propuesta con el precio en menos de 24 horas.',
       addT: 'Plan ', addB: ' más un adicional de marca o web. Te enviaremos la propuesta en menos de 24 horas.',
       callT: 'Agendemos una llamada de 30 minutos', callB: 'Lo que necesitas es a la medida. En la llamada lo entendemos bien y luego te enviamos una cotización.',
@@ -18,7 +18,7 @@
     en: {
       needName: 'Enter your name and a valid email to continue.',
       needPick: 'Pick at least one thing you are interested in.',
-      noKey: 'This form is not connected yet, so nothing was sent.',
+      noKey: 'We couldn\'t send your message right now. Please try again later.',
       planT: 'We recommend the ', planB: 'Everything you picked is included in this plan. We will send you a proposal with pricing within 24 hours.',
       addT: '', addB: ' plan plus a brand or website add-on. We will send you a proposal within 24 hours.',
       callT: "Let's book a 30-minute call", callB: 'What you need is custom. On the call we will understand it properly, then send you a quote.',
@@ -56,7 +56,7 @@
   var sizeSel = document.getElementById('q-tam');
   document.querySelectorAll('[data-plan]').forEach(function (a) {
     a.addEventListener('click', function () {
-      sizeSel.value = { inicia: '1', crece: '2', escala: '3' }[a.dataset.plan];
+      sizeSel.value = { entrada: '1', inicia: '1', crece: '2', escala: '3' }[a.dataset.plan];
     });
   });
 

@@ -3,8 +3,7 @@
  * No publiques precios. Las cifras viven solo en Notion interno.
  *
  * Estados:
- *   approved     — alcance alineado con Oferta de arranque / Diana
- *   unconfirmed  — Crece y Escala: texto general hasta confirmar con Jorge
+ *   approved     — alcance confirmado por Diana (Crece y Escala: 16 dic 2026)
  */
 window.JD_PLANS = [
   {
@@ -48,7 +47,7 @@ window.JD_PLANS = [
     name: "Crece",
     subtitle: "Operación con más canales",
     who: "Pymes que ya tienen un canal atendido y quieren crecer",
-    status: "unconfirmed",
+    status: "approved",
     featured: true,
     includes: [
       "Agente que conoce el negocio, agenda y califica leads en más de un canal",
@@ -64,7 +63,7 @@ window.JD_PLANS = [
     name: "Escala",
     subtitle: "A la medida del equipo",
     who: "Empresas que necesitan agentes conectados a sus sistemas",
-    status: "unconfirmed",
+    status: "approved",
     featured: false,
     includes: [
       "Agente multicanal con paso a una persona y conexión a herramientas internas",
@@ -79,7 +78,6 @@ window.JD_PLANS = [
 
 window.JD_PLAN_NOTES = [
   "Implementación al inicio y luego mensualidad. El detalle se da en la llamada.",
-  "El plan anual tiene descuento. El porcentaje se confirma en la propuesta.",
-  "Sin permanencia; 30 días de aviso. Costos de terceros (IA de Satia, mensajes de WhatsApp) a nombre del cliente.",
-  "Crece y Escala: alcance general, pendiente de confirmar."
+  "Descuento por pago anual.",
+  "Sin permanencia; 30 días de aviso. Costos de terceros (IA de Satia, mensajes de WhatsApp) a nombre del cliente."
 ];
