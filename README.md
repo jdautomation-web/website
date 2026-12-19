@@ -18,6 +18,8 @@ Abre `http://127.0.0.1:8080/`, `http://127.0.0.1:8080/automatizaciones/` y las t
 
 ```
 index.html                 # Home JD Agents (modo oscuro/claro, fondo vivo)
+soluciones/ casos/ demos/  # Subpáginas con el mismo diseño (el menú lleva a páginas completas)
+planes/ nosotros/
 automatizaciones/          # «El hilo» — relato editorial + vitrina + planes
 demos/piel-clara/          # Sitio completo del consultorio (Origin, adaptado)
 demos/don-hogar/           # Tienda de barrio (marca propia)
@@ -32,7 +34,7 @@ js/home.js                 # Home: navbar flotante, modo, pestañas, chat en viv
 js/agent.config.js         # URL del agente real de Satia para el cierre (vacía = agente guiado)
 js/agent.js                # Agente del cierre: embebe Satia o corre el guiado
 assets/hero/               # Imágenes fijas del fondo (sin WebGL o con movimiento reducido)
-assets/cards/              # Arte de las tarjetas (generado con el mismo fondo) y portadas de las demos
+assets/cards/              # Portadas de las demos
 js/demos.config.js         # URLs de embed Satia — único archivo de chats
 js/satia-embed.js          # Iframes: origen, sandbox, allow
 js/access.js               # Flag de acceso a demos (desactivado)
@@ -50,7 +52,8 @@ Paleta: Deep Forest Black `#0E1613`, Forest Charcoal `#1B2A24`, Muted Sage `#527
 - **Borde vivo.** Las tarjetas iluminan solo la zona del borde por donde pasa el cursor (`.glow` dentro de `.glow-group`).
 - **Parallax de scroll nativo.** `animation-timeline: view()` en CSS, sin JavaScript; donde el navegador no lo soporta, las secciones solo entran con una animación simple.
 - **Navbar.** A ras arriba; al hacer scroll se separa y flota como píldora, igual que el portafolio.
-- **Pestañas de soluciones.** Agentes, Automatizaciones, Reportes y Procesos cambian las tarjetas de vidrio sin mover la página. Al pasar el cursor (o tocar en celular) se ve el texto completo.
+- **Subpáginas.** Soluciones, Casos de uso, Demos, Planes y Nosotros son páginas propias; las genera el mismo marcado de la home (nav, agente y pie compartidos).
+- **Pestañas de soluciones.** Agentes, Automatizaciones, Reportes y Procesos cambian las tarjetas de vidrio sin mover la página. Cada tarjeta trae una ilustración de su contexto hecha en HTML (sigue el modo claro/oscuro) y deja ver desenfocadas las cintas vivas que pasan detrás. Al pasar el cursor (o tocar en celular) se ve el texto completo.
 - **Casos de uso.** La sección de servicios queda fija y la de casos sube por encima como una tarjeta, con una banda viva en forma de lente en su borde.
 - **Agente del cierre.** Reemplaza el formulario. Sin `chatEmbedUrl` corre un agente guiado que recomienda un plan con `js/plans.data.js` y no envía nada; con la URL del agente de Satia, lo embebe.
 - **Ventana del hero.** El chat se escribe en vivo y cada paso del flujo se enciende a su ritmo: orden, información procesada, cobro, factura creada en el sistema de facturación del cliente, entrega y reporte.

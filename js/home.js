@@ -59,14 +59,34 @@
 
   /* Hero: parallax de piezas, inclinación de la ventana y halo */
   var hero = document.querySelector('.hero');
-  track(hero, function (x, y) {
+  if (hero) track(hero, function (x, y) {
     var b = hero.getBoundingClientRect(), fx = (x - b.left) / b.width, fy = (y - b.top) / b.height;
     hero.style.setProperty('--mx', (fx - 0.5).toFixed(3));
     hero.style.setProperty('--my', (fy - 0.5).toFixed(3));
     hero.style.setProperty('--cx', fx.toFixed(3));
     hero.style.setProperty('--cy', fy.toFixed(3));
   });
-  hero.addEventListener('pointerleave', function () { hero.style.setProperty('--mx', '0'); hero.style.setProperty('--my', '0'); });
+  if (hero) hero.addEventListener('pointerleave', function () { hero.style.setProperty('--mx', '0'); hero.style.setProperty('--my', '0'); });
+
+  /* Titular: la palabra rota y la caja se ajusta al ancho de cada palabra */
+  var rot = document.querySelector('.rot');
+  if (rot) {
+    var rin = rot.querySelector('.rot-in'), words = Array.prototype.slice.call(rin.children), wi = 0;
+    var fit = function () { var cs = getComputedStyle(rot), pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight); rot.style.setProperty('--w', Math.ceil(words[wi].getBoundingClientRect().width + pad) + 'px'); };
+    fit();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    window.addEventListener('resize', raf(fit));
+    if (!rm.matches) setInterval(function () {
+      if (document.hidden) return;
+      wi++;
+      rin.style.transform = 'translateY(' + (-1.2 * wi) + 'em)';
+      fit();
+      if (wi === words.length - 1) setTimeout(function () {
+        rin.style.transition = 'none'; wi = 0; rin.style.transform = 'translateY(0)';
+        void rin.offsetWidth; rin.style.transition = '';
+      }, 650);
+    }, 2400);
+  }
 
   /* Borde vivo de las tarjetas */
   document.querySelectorAll('.glow-group').forEach(function (grp) {
@@ -114,7 +134,7 @@
 
   /* La sección de servicios queda fija mientras la de casos sube por encima */
   var svc = document.querySelector('.svc-sec');
-  function stick() { svc.style.setProperty('--stick', Math.min(0, window.innerHeight - svc.offsetHeight) + 'px'); }
+  function stick() { if (svc) svc.style.setProperty('--stick', Math.min(0, window.innerHeight - svc.offsetHeight) + 'px'); }
   window.addEventListener('resize', raf(stick)); stick();
 
   /* ---- Pestañas de soluciones: cambian las tarjetas sin mover la página ---- */
