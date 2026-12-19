@@ -6,6 +6,8 @@ Todo el sitio está en español. La home tiene modo oscuro (por defecto) y modo 
 
 Sin paso de build. Rutas relativas para GitHub Pages bajo `/website/`.
 
+**Caché:** GitHub Pages deja que el navegador guarde CSS y JS unos 10 minutos. Las páginas los piden con `?v=AAAAMMDD`; cuando cambies un `.css` o `.js`, sube esa versión en todas las páginas (búsqueda y reemplazo de `?v=`) para que nadie vea estilos viejos con el HTML nuevo.
+
 ## Cómo verlo en local
 
 ```bash
