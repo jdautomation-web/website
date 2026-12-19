@@ -14,20 +14,22 @@ function isDark() { return (fixed || document.documentElement.getAttribute('data
 var dark = isDark();
 var cyF = parseFloat(cv.getAttribute('data-cy') || '0.66');
 var amp = parseFloat(cv.getAttribute('data-amp') || '1');
+var shape = cv.getAttribute('data-shape') === 'lens' ? 1 : 0;
+var seed = cv.getAttribute('data-seed');
 var vs = 'attribute vec2 a;varying vec2 v;void main(){v=a*.5+.5;gl_Position=vec4(a,0.,1.);}';
 var fs = [
 '#ifdef GL_FRAGMENT_PRECISION_HIGH', 'precision highp float;', '#else', 'precision mediump float;', '#endif',
-'uniform vec2 R;uniform float T;uniform vec2 M;uniform float I;uniform float D;uniform float CY;uniform float A;uniform float V;varying vec2 v;',
+'uniform vec2 R;uniform float T;uniform vec2 M;uniform float I;uniform float D;uniform float CY;uniform float A;uniform float V;uniform float P;varying vec2 v;',
 'float h(float n){return fract(sin(n)*43758.5453);}',
 'float by(float x,float i,float cy){float r1=h(i*7.1+.3),r2=h(i*3.7+1.),r3=h(i*5.3+2.);',
-'float a1=mix(40.,80.,r1)*mix(1.35,1.,D)*A;float y=cy+(i-3.)*16.*A+a1*sin(x*mix(.0022,.0042,r2)+T*mix(.12,.26,r3)+r1*6.28)+mix(14.,34.,r2)*A*sin(x*mix(.005,.009,r1)-T*mix(.15,.35,r1)+r3*6.28);',
-'float u=x/R.x-.5;y-=u*u*R.y*.42*mix(.7,1.3,r3);float dx=x-M.x;y+=exp(-dx*dx/90000.)*(M.y-y)*.32*I;return y;}',
+'float ev=mix(1.,pow(max(sin(3.14159*x/R.x),0.),1.4),P);float a1=mix(40.,80.,r1)*mix(1.35,1.,D)*A*ev;float y=cy+(i-3.)*16.*A*ev+a1*sin(x*mix(.0022,.0042,r2)+T*mix(.12,.26,r3)+r1*6.28)+mix(14.,34.,r2)*A*ev*sin(x*mix(.005,.009,r1)-T*mix(.15,.35,r1)+r3*6.28);',
+'float u=x/R.x-.5;y-=u*u*R.y*.42*mix(.7,1.3,r3)*(1.-P);float dx=x-M.x;y+=exp(-dx*dx/90000.)*(M.y-y)*.32*I;return y;}',
 'void main(){vec2 p=vec2(v.x*R.x,(1.-v.y)*R.y);float cy=R.y*CY;',
 'if(abs(p.y-cy)>R.y*.55+140.){gl_FragColor=vec4(0.);return;}',
 'vec3 c=vec3(0.);float al=0.;',
 'if(D<.5){for(int s=0;s<3;s++){float fs=float(s);vec2 q=vec2(R.x*(.2+fs*.3)+sin(T*.2+fs)*60.,cy+120.*A);float dd=length(p-q);float sa=.2*exp(-dd*dd/(2.*130.*130.));vec3 sc=fs<.5?vec3(1.,.77,.55):(fs<1.5?vec3(.6,.78,1.):vec3(1.,.67,.82));c=sc*sa+c*(1.-sa);al=sa+al*(1.-sa);}}',
 'for(int k=0;k<7;k++){float i=float(k);float y=by(p.x,i,cy);float r4=h(i*9.2+3.);',
-'float hw=mix(26.,62.,r4)*mix(1.45,1.,D)*A*(.25+.75*abs(cos(p.x*mix(.002,.005,r4)+T*mix(.1,.25,r4)+r4*6.28)))*(1.+V*.3);',
+'float hw=mix(26.,62.,r4)*mix(1.45,1.,D)*A*(.25+.75*abs(cos(p.x*mix(.002,.005,r4)+T*mix(.1,.25,r4)+r4*6.28)))*(1.+V*.3)*mix(1.,.15+.85*pow(max(sin(3.14159*p.x/R.x),0.),1.2),P);',
 'float d=p.y-y;float ins=smoothstep(hw+1.2,hw-1.2,abs(d));float tn=clamp(d/hw*.5+.5,0.,1.);',
 'vec3 fc;float fa;if(D>.5){fc=mix(vec3(.67,.82,.72),vec3(.32,.47,.43),tn);fa=mix(.13,.05,tn);}else{fc=mix(vec3(1.),vec3(.32,.47,.43),tn);fa=mix(.5,.4,tn);float st=.5+.5*cos(tn*37.7);fc=mix(fc,vec3(1.),.4*smoothstep(.85,1.,st));}',
 'float fA=fa*ins;c=fc*fA+c*(1.-fA);al=fA+al*(1.-fA);',
@@ -35,7 +37,7 @@ var fs = [
 'float ea=D>.5?.42*et:.95*et;vec3 ec=D>.5?vec3(.8,.92,.85):vec3(1.);c=ec*ea+c*(1.-ea);al=ea+al*(1.-ea);',
 'float ba=(D>.5?.25:.38)*eb;vec3 bc=D>.5?vec3(.52,.66,.55):vec3(.32,.47,.43);c=bc*ba+c*(1.-ba);al=ba+al*(1.-ba);}',
 'vec3 ad=vec3(0.);',
-'for(int k=0;k<10;k++){float j=float(k);float rb=mod(j,7.);float of=mix(-26.,26.,h(j*4.3+5.))*A;float ta=mix(.25,.7,h(j*2.1+7.));',
+'for(int k=0;k<10;k++){float j=float(k);float rb=mod(j,7.);float of=mix(-26.,26.,h(j*4.3+5.))*A*mix(1.,pow(max(sin(3.14159*p.x/R.x),0.),1.4),P);float ta=mix(.25,.7,h(j*2.1+7.));',
 'float y=by(p.x,rb,cy)+of+sin(p.x*.01+T*.6+of)*6.;float d=p.y-y;float gd=(D>.5&&mod(j,3.)<1.5)?1.:0.;',
 'vec3 tc=D>.5?mix(vec3(.66,.92,.78),vec3(.97,.8,.56),gd):vec3(.32,.47,.43);',
 'float ln=exp(-d*d/1.)*ta+exp(-d*d/20.)*ta*.18;',
@@ -53,9 +55,9 @@ gl.useProgram(pr);
 var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
 gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
 var loc = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-var U = {}; ['R', 'T', 'M', 'I', 'D', 'CY', 'A', 'V'].forEach(function (n) { U[n] = gl.getUniformLocation(pr, n); });
-gl.uniform1f(U.D, dark); gl.uniform1f(U.CY, cyF); gl.uniform1f(U.A, amp);
-var W = 0, H = 0, SC = 0.6;
+var U = {}; ['R', 'T', 'M', 'I', 'D', 'CY', 'A', 'V', 'P'].forEach(function (n) { U[n] = gl.getUniformLocation(pr, n); });
+gl.uniform1f(U.D, dark); gl.uniform1f(U.CY, cyF); gl.uniform1f(U.A, amp); gl.uniform1f(U.P, shape);
+var W = 0, H = 0, SC = parseFloat(cv.getAttribute('data-scale') || '0.6');
 function size() { var b = cv.getBoundingClientRect(); W = b.width; H = b.height; cv.width = Math.max(1, Math.round(W * SC)); cv.height = Math.max(1, Math.round(H * SC)); gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(U.R, W, H); }
 size();
 var ro = window.ResizeObserver ? new ResizeObserver(size) : null; if (ro) ro.observe(cv);
@@ -64,7 +66,7 @@ var m = { x: -9999, y: 0, tx: -9999, ty: 0, i: 0, v: 0 };
 function pm(e) { var b = cv.getBoundingClientRect(); var nx = e.clientX - b.left, ny = e.clientY - b.top; if (m.tx > -999) m.v = Math.min(1, m.v + Math.hypot(nx - m.tx, ny - m.ty) / 500); m.tx = nx; m.ty = ny; kick(); }
 function pl() { m.tx = -9999; }
 host.addEventListener('pointermove', pm, { passive: true }); host.addEventListener('pointerleave', pl);
-var t = 6 + Math.random() * 20, last = 0, raf = 0, running = false, visible = true, idle = 0;
+var t = seed ? parseFloat(seed) : 6 + Math.random() * 20, last = 0, raf = 0, running = false, visible = true, idle = 0;
 function draw() {
 if (m.tx > -999) { if (m.x < -999) { m.x = m.tx; m.y = m.ty; } m.x += (m.tx - m.x) * 0.1; m.y += (m.ty - m.y) * 0.1; }
 m.i += ((m.tx > -999 ? 1 : 0) - m.i) * 0.05; m.v *= 0.94;

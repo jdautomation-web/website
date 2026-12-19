@@ -28,8 +28,11 @@ css/hilo.css               # Dirección de arte de Automatizaciones
 js/plans.data.js           # Planes (sin precios) — también los pinta la home
 js/theme-init.js           # Aplica el modo guardado antes de pintar
 js/ribbons.js              # Fondo vivo en WebGL (hero, proceso y cierre)
-js/home.js                 # Home: modo, menú, efectos de cursor, planes y formularios
+js/home.js                 # Home: navbar flotante, modo, pestañas, chat en vivo del hero, demos y planes
+js/agent.config.js         # URL del agente real de Satia para el cierre (vacía = agente guiado)
+js/agent.js                # Agente del cierre: embebe Satia o corre el guiado
 assets/hero/               # Imágenes fijas del fondo (sin WebGL o con movimiento reducido)
+assets/cards/              # Arte de las tarjetas (generado con el mismo fondo) y portadas de las demos
 js/demos.config.js         # URLs de embed Satia — único archivo de chats
 js/satia-embed.js          # Iframes: origen, sandbox, allow
 js/access.js               # Flag de acceso a demos (desactivado)
@@ -46,7 +49,11 @@ Paleta: Deep Forest Black `#0E1613`, Forest Charcoal `#1B2A24`, Muted Sage `#527
 - **Sin cortes en bloque.** Las secciones se funden con degradados. Entre ellas hay elementos vivos distintos: manchas de luz que derivan, una rejilla de puntos que se enciende alrededor del cursor y un hilo punteado que cruza el borde.
 - **Borde vivo.** Las tarjetas iluminan solo la zona del borde por donde pasa el cursor (`.glow` dentro de `.glow-group`).
 - **Parallax de scroll nativo.** `animation-timeline: view()` en CSS, sin JavaScript; donde el navegador no lo soporta, las secciones solo entran con una animación simple.
-- **Ventana del hero.** Un pedido de Don Hogar de punta a punta: orden, información procesada, reporte, factura creada en el sistema de facturación del cliente, cobro y entrega.
+- **Navbar.** A ras arriba; al hacer scroll se separa y flota como píldora, igual que el portafolio.
+- **Pestañas de soluciones.** Agentes, Automatizaciones, Reportes y Procesos cambian las tarjetas de vidrio sin mover la página. Al pasar el cursor (o tocar en celular) se ve el texto completo.
+- **Casos de uso.** La sección de servicios queda fija y la de casos sube por encima como una tarjeta, con una banda viva en forma de lente en su borde.
+- **Agente del cierre.** Reemplaza el formulario. Sin `chatEmbedUrl` corre un agente guiado que recomienda un plan con `js/plans.data.js` y no envía nada; con la URL del agente de Satia, lo embebe.
+- **Ventana del hero.** El chat se escribe en vivo y cada paso del flujo se enciende a su ritmo: orden, información procesada, cobro, factura creada en el sistema de facturación del cliente, entrega y reporte.
 
 ## Dirección de arte: El hilo
 

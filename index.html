@@ -17,6 +17,7 @@
 <script src="js/theme-init.js"></script>
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/home.css">
+<link rel="preload" as="image" href="assets/hero/hero-dark.webp" media="(prefers-reduced-motion: reduce)">
 </head>
 <body>
 
@@ -36,26 +37,29 @@
   <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></symbol>
   <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
   <symbol id="i-cube" viewBox="0 0 24 24"><path class="f1" d="M12 2 21 7 12 12 3 7z"/><path class="f2" d="M3 7 12 12 12 22 3 17z"/><path class="f3" d="M21 7 12 12 12 22 21 17z"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2-7-8-1z"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></symbol>
 </svg>
 
 <a class="skip" href="#servicios">Saltar al contenido</a>
 
-<nav class="nav" aria-label="Principal"><div class="wrap nav-in">
-  <a class="logo" href="#inicio"><span class="logo-mark"><img src="assets/brand/jd-agents-mark-sage.png" alt="" width="37" height="26"></span>JD Agents</a>
-  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><svg class="ic"><use href="#i-menu"/></svg></button>
+<nav class="nav" aria-label="Principal"><div class="nav-in">
+  <a class="logo" href="#inicio"><span class="logo-mark"><img src="assets/brand/jd-agents-mark-sage.png" alt="" width="37" height="26"></span><span class="logo-txt">JD Agents</span></a>
   <div class="menu" id="menu">
     <ul>
       <li><a href="#servicios">Soluciones</a></li>
       <li><a href="#casos">Casos de uso</a></li>
-      <li><a href="#demos">Demos en vivo</a></li>
+      <li><a href="#demos">Demos</a></li>
       <li><a href="automatizaciones/">Automatizaciones</a></li>
       <li><a href="#planes">Planes</a></li>
       <li><a href="#nosotros">Nosotros</a></li>
     </ul>
-    <div class="menu-actions">
-      <button class="theme-btn" type="button" aria-label="Cambiar a modo claro"><svg class="ic ic-sun"><use href="#i-sun"/></svg><svg class="ic ic-moon"><use href="#i-moon"/></svg><span class="theme-txt">Modo claro</span></button>
-      <a class="btn btn-sm" href="#cotizar">Cotizar</a>
-    </div>
+  </div>
+  <div class="nav-actions">
+    <span class="nav-sep" aria-hidden="true"></span>
+    <button class="theme-btn" type="button" aria-pressed="true" aria-label="Cambiar a modo claro"><svg class="ic ic-sun"><use href="#i-sun"/></svg><svg class="ic ic-moon"><use href="#i-moon"/></svg></button>
+    <a class="btn btn-sm" href="#cotizar">Hablar con el agente</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><svg class="ic"><use href="#i-menu"/></svg></button>
   </div>
 </div></nav>
 
@@ -89,37 +93,33 @@
       <div class="chip px3 ch3" aria-hidden="true"><div class="bob"><span class="av">JD</span><div><small>Cierre del día</small><b>Reporte enviado al dueño, 6:00 p. m.</b></div></div></div>
       <div class="chip px1 ch4" aria-hidden="true"><div class="bob"><span class="av">JD</span><div><small>Cartera</small><b>Recordatorio de pago enviado a 3 clientes</b></div></div></div>
 
-      <div class="window tilt glow">
-        <div class="win-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-title">Demo · Don Hogar · un pedido de punta a punta, sin que nadie toque nada</span><span class="live"><span class="pulse"></span>En vivo</span></div>
-        <div class="win-body">
+      <div class="window tilt glow" role="img" aria-label="Demo de Don Hogar: un cliente pide por WhatsApp, Camila responde, y el sistema crea la orden, valida el stock, comprueba el pago, crea la factura, agenda la entrega y actualiza el reporte.">
+        <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span class="win-title">Demo · Don Hogar · un pedido de punta a punta, sin que nadie toque nada</span><span class="live"><span class="pulse"></span>En vivo</span></div>
+        <div class="win-body" id="live-demo">
           <div class="pane chat">
             <p class="lbl">WhatsApp · Camila atiende</p>
-            <p class="msg me">Hola, quiero 2 sábanas queen y una toalla de baño. ¿Envían a Suba?</p>
-            <p class="msg">¡Claro! Hay stock de todo. Te llega mañana entre 9 y 12. Aquí tienes el link de pago.</p>
-            <p class="msg me">Listo, ya pagué</p>
-            <p class="msg">Pago confirmado. La factura ya está en tu correo y el pedido sale mañana.</p>
+            <div class="chat-log">
+              <p class="msg me" data-step="0">Hola, quiero 2 sábanas queen y una toalla de baño. ¿Envían a Suba?</p>
+              <p class="msg" data-step="1" data-type>¡Claro! Hay stock de todo. Te llega mañana entre 9 y 12. Aquí tienes el link de pago.</p>
+              <p class="msg me" data-step="2">Listo, ya pagué</p>
+              <p class="msg" data-step="3" data-type>Pago confirmado. La factura ya está en tu correo y el pedido sale mañana.</p>
+              <p class="typing"><span></span><span></span><span></span><em>Camila está escribiendo</em></p>
+            </div>
           </div>
           <div class="pane pipe">
             <p class="lbl">Lo que pasó solo</p>
-            <div class="rail-track" aria-hidden="true"><div class="rail"></div></div>
+            <div class="rail-track"><div class="rail"></div></div>
             <ol>
-              <li class="step s1"><span class="node"><svg class="ic"><use href="#i-box"/></svg></span><div><b>Orden creada</b><small>Pedido #1042 · 2 sábanas queen y 1 toalla</small></div><span class="tm">0 s</span></li>
-              <li class="step s2"><span class="node"><svg class="ic"><use href="#i-db"/></svg></span><div><b>Información procesada</b><small>Stock validado en bodega, cliente y dirección guardados en el CRM</small></div><span class="tm">2 s</span></li>
-              <li class="step s3"><span class="node"><svg class="ic"><use href="#i-chart"/></svg></span><div><b>Reporte generado</b><small>Ventas del día actualizadas en tu tablero</small></div><svg class="spark hide-xs" viewBox="0 0 74 30" aria-hidden="true"><path d="M2 26 L14 20 L26 22 L38 13 L50 15 L62 6 L72 3"/></svg><span class="tm">3 s</span></li>
-              <li class="step s4"><span class="node"><svg class="ic"><use href="#i-doc"/></svg></span><div><b>Factura creada en tu sistema de facturación</b><small>Enviada al correo del cliente desde el software que ya usas</small></div><span class="tag hide-xs">FAC-1042</span><span class="tm">5 s</span></li>
-              <li class="step s5"><span class="node"><svg class="ic"><use href="#i-card"/></svg></span><div><b>Cobro comprobado</b><small>Pago confirmado con la pasarela</small></div><span class="tm">al pagar</span></li>
-              <li class="step s6"><span class="node"><svg class="ic"><use href="#i-truck"/></svg></span><div><b>Entrega agendada</b><small>Mañana, 9:00 a 12:00 · bodega y repartidor avisados</small></div><span class="tm">+1 s</span></li>
+              <li class="step"><span class="node"><svg class="ic"><use href="#i-box"/></svg></span><div><b>Orden creada</b><small>Pedido #1042 · 2 sábanas queen y 1 toalla</small></div><span class="tm">0 s</span></li>
+              <li class="step"><span class="node"><svg class="ic"><use href="#i-db"/></svg></span><div><b>Información procesada</b><small>Stock validado en bodega, cliente y dirección guardados en el CRM</small></div><span class="tm">2 s</span></li>
+              <li class="step"><span class="node"><svg class="ic"><use href="#i-card"/></svg></span><div><b>Cobro comprobado</b><small>Pago confirmado con la pasarela</small></div><span class="tm">al pagar</span></li>
+              <li class="step"><span class="node"><svg class="ic"><use href="#i-doc"/></svg></span><div><b>Factura creada en tu sistema de facturación</b><small>Enviada al correo del cliente desde el software que ya usas</small></div><span class="tag hide-xs">FAC-1042</span><span class="tm">+2 s</span></li>
+              <li class="step"><span class="node"><svg class="ic"><use href="#i-truck"/></svg></span><div><b>Entrega agendada</b><small>Mañana, 9:00 a 12:00 · bodega y repartidor avisados</small></div><span class="tm">+3 s</span></li>
+              <li class="step"><span class="node"><svg class="ic"><use href="#i-chart"/></svg></span><div><b>Reporte generado</b><small>Ventas del día actualizadas en tu tablero</small></div><svg class="spark hide-xs" viewBox="0 0 74 30"><path d="M2 26 L14 20 L26 22 L38 13 L50 15 L62 6 L72 3"/></svg><span class="tm">+4 s</span></li>
             </ol>
           </div>
         </div>
       </div>
-    </div>
-
-    <div class="tabs">
-      <a class="on" href="#servicios">01 / Agentes de IA</a>
-      <a href="#servicios">02 / Automatizaciones</a>
-      <a href="#servicios">03 / Reportes</a>
-      <a href="#proceso">04 / Procesos</a>
     </div>
   </div>
 </header>
@@ -132,22 +132,20 @@
   </div></div>
 </section>
 
-<section class="sec sec-aurora" id="servicios">
+<div class="stack">
+<section class="sec sec-aurora svc-sec" id="servicios">
   <div class="aurora a1" aria-hidden="true"></div>
-  <div class="wrap rv">
+  <div class="aurora a2" aria-hidden="true"></div>
+  <div class="wrap">
     <p class="eyebrow">[ Lo que hacemos ]</p>
     <h2>Cuatro formas de <span class="hl">quitarte trabajo</span> de encima</h2>
-    <div class="svc-grid glow-group">
-      <article class="card svc big lift glow"><div class="svc-top"><span class="n">01</span><span class="ib"><svg class="ic"><use href="#i-bot"/></svg></span></div><h3>Agentes de IA</h3><p>Atienden con la información real de tu negocio. Si algo se les sale de las manos, se lo pasan a una persona.</p><ul><li>Responden y agendan a cualquier hora</li><li>Califican a quien pregunta</li><li>Toman pedidos y reservas</li></ul></article>
-      <article class="card svc lift glow"><div class="svc-top"><span class="n">02</span><span class="ib"><svg class="ic"><use href="#i-flow"/></svg></span></div><h3>Automatizaciones</h3><p>Lo que hoy copias de un lado a otro pasa solo: del mensaje al registro, del registro al aviso.</p><ul><li>Recordatorios y seguimiento</li><li>Avisos al equipo</li><li>Conexión con tus sistemas</li></ul></article>
-      <article class="card svc lift glow"><div class="svc-top"><span class="n">03</span><span class="ib"><svg class="ic"><use href="#i-chart"/></svg></span></div><h3>Reportes</h3><p>Dejas de armar el informe a mano. Te llega listo, con los números de tu operación.</p><ul><li>Resumen diario al dueño</li><li>Cartera y cobros pendientes</li><li>Tablero de indicadores</li></ul></article>
-      <article class="card svc lift glow"><div class="svc-top"><span class="n">04</span><span class="ib"><svg class="ic"><use href="#i-gear"/></svg></span></div><h3>Procesos</h3><p>Miramos cómo trabajas hoy, encontramos dónde se pierde el tiempo y lo rediseñamos contigo.</p><ul><li>Mapa del proceso actual</li><li>Qué automatizar primero</li><li>Ajustes mes a mes</li></ul></article>
-    </div>
+    <div class="tabs" role="tablist" aria-label="Soluciones"><button class="tab on" type="button" role="tab" id="tab-agentes" aria-controls="panel-agentes" aria-selected="true" tabindex="0"><span class="tn">01 /</span> Agentes de IA</button><button class="tab" type="button" role="tab" id="tab-auto" aria-controls="panel-auto" aria-selected="false" tabindex="-1"><span class="tn">02 /</span> Automatizaciones</button><button class="tab" type="button" role="tab" id="tab-reportes" aria-controls="panel-reportes" aria-selected="false" tabindex="-1"><span class="tn">03 /</span> Reportes</button><button class="tab" type="button" role="tab" id="tab-procesos" aria-controls="panel-procesos" aria-selected="false" tabindex="-1"><span class="tn">04 /</span> Procesos</button></div>
+    <div class="panels glow-group"><div class="panel on" role="tabpanel" id="panel-agentes" aria-labelledby="tab-agentes"><article class="gcard glow" tabindex="0"><div class="gimg img-ag-1" aria-hidden="true"></div><div class="gbody"><h3>Agente de ventas</h3><p class="gshort">Responde al instante y califica a quien pregunta.</p><p class="glong">Responde al instante, pregunta lo justo (qué busca, para cuándo y con qué presupuesto) y deja al cliente anotado en tu CRM, listo para que tu equipo cierre.</p></div><span class="gmore" aria-hidden="true">Ver más</span></article><article class="gcard glow" tabindex="0"><div class="gimg img-ag-2" aria-hidden="true"></div><div class="gbody"><h3>Agente de reservas</h3><p class="gshort">Mira tu agenda real y confirma la cita por correo.</p><p class="glong">Mira tu agenda real, ofrece los cupos disponibles y confirma por correo. También maneja cambios y cancelaciones con las reglas de tu negocio.</p></div><span class="gmore" aria-hidden="true">Ver más</span></article><article class="gcard glow" tabindex="0"><div class="gimg img-ag-3" aria-hidden="true"></div><div class="gbody"><h3>Agente de soporte</h3><p class="gshort">Resuelve lo de siempre y escala lo que necesita a una persona.</p><p class="glong">Resuelve las preguntas de siempre con la información de tu negocio y pasa a una persona lo que no puede resolver, con toda la conversación a la vista.</p></div><span class="gmore" aria-hidden="true">Ver más</span></article></div><div class="panel" role="tabpanel" id="panel-auto" aria-labelledby="tab-auto" hidden><article class="gcard glow" tabindex="0"><div class="gimg img-au-1" aria-hidden="true"></div><div class="gbody"><h3>Seguimiento y recordatorios</h3><p class="gshort">Nadie tiene que acordarse de escribirle al cliente.</p><p class="glong">Recordatorios de citas, mensajes a quien no respondió y seguimiento después de la compra. Salen solos, a tiempo y con el tono de tu negocio.</p></div><span class="gmore" aria-hidden="true">Ver más</span></article><article class="gcard glow" tabindex="0"><div class="gimg img-au-2" aria-hidden="true"></div><div class="gbody"><h3>Avisos al equipo</h3><p class="gshort">La persona correcta se entera en el momento.</p><p class="glong">Cuando entra un pedido, una cita o un pago, la persona correcta recibe el aviso en el canal que ya usa, como WhatsApp o correo, con lo que necesita para actuar.</p></div><span class="gmore" aria-hidden="true">Ver más</span></article><article class="gcard glow" tabindex="0"><div class="gimg img-au-3" aria-hidden="true"></div><div class="gbody"><h3>Conexión con tus sistemas</h3><p class="gshort">Los datos pasan solos de un lado a otro.</p><p class="glong">Conectamos tu tienda, tu CRM, tu software contable y tus hojas de cálculo para que nadie copie datos a mano ni se pierda un registro.</p></div><span class="gmore" aria-hidden="true">Ver más</span></article></div><div class="panel" role="tabpanel" id="panel-reportes" aria-labelledby="tab-reportes" hidden><article class="gcard glow" tabindex="0"><div class="gimg img-re-1" aria-hidden="true"></div><div class="gbody"><h3>Resumen diario al dueño</h3><p class="gshort">Cómo fue el día, en tu correo cada tarde.</p><p class="glong">Cada día te llega cómo fue la jornada: ventas, citas, pedidos y lo que quedó pendiente, sin que nadie arme el informe.</p></div><span class="gmore" aria-hidden="true">Ver más</span></article><article class="gcard glow" tabindex="0"><div class="gimg img-re-2" aria-hidden="true"></div><div class="gbody"><h3>Cartera y cobros</h3><p class="gshort">Quién debe, cuánto y desde cuándo.</p><p class="glong">Ves quién debe, cuánto y desde cuándo. Los recordatorios de pago salen solos sobre el sistema que ya usas, sin emitir facturas por ti.</p></div><span class="gmore" aria-hidden="true">Ver más</span></article><article class="gcard glow" tabindex="0"><div class="gimg img-re-3" aria-hidden="true"></div><div class="gbody"><h3>Tablero de indicadores</h3><p class="gshort">Los números que importan, en un solo lugar.</p><p class="glong">Los números que importan para tu operación en un solo tablero que se actualiza solo, para decidir con datos y no con corazonadas.</p></div><span class="gmore" aria-hidden="true">Ver más</span></article></div><div class="panel" role="tabpanel" id="panel-procesos" aria-labelledby="tab-procesos" hidden><article class="gcard glow" tabindex="0"><div class="gimg img-pr-1" aria-hidden="true"></div><div class="gbody"><h3>Mapa del proceso</h3><p class="gshort">Cómo se hace hoy cada tarea, paso a paso.</p><p class="glong">Miramos contigo cómo se hace hoy cada tarea, paso a paso, quién la hace y dónde se pierde el tiempo o se cae la información.</p></div><span class="gmore" aria-hidden="true">Ver más</span></article><article class="gcard glow" tabindex="0"><div class="gimg img-pr-2" aria-hidden="true"></div><div class="gbody"><h3>Qué automatizar primero</h3><p class="gshort">Empezamos por lo que más horas te quita.</p><p class="glong">Priorizamos por impacto: primero lo que más horas te quita y menos cuesta montar, para que veas resultados desde el primer mes.</p></div><span class="gmore" aria-hidden="true">Ver más</span></article><article class="gcard glow" tabindex="0"><div class="gimg img-pr-3" aria-hidden="true"></div><div class="gbody"><h3>Mejora mes a mes</h3><p class="gshort">Medimos, ajustamos y sumamos el siguiente.</p><p class="glong">Medimos cómo va, ajustamos el agente y los flujos, y sumamos el siguiente proceso cuando el primero ya corre solo.</p></div><span class="gmore" aria-hidden="true">Ver más</span></article></div></div>
   </div>
 </section>
 
-<section class="sec sec-alt sec-dots" id="casos">
-  <svg class="thread-line" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path class="t1" d="M0 70 C 240 10, 420 110, 720 60 S 1200 20, 1440 70"/><path class="t2" d="M0 80 C 300 120, 520 20, 760 70 S 1180 110, 1440 50"/></svg>
+<section class="sec casos-sec sec-dots" id="casos">
+  <div class="lens" data-gl-host aria-hidden="true"><canvas class="gl-ribbons" data-shape="lens" data-cy="0.5" data-amp="0.75"></canvas></div>
   <div class="dots-bg" aria-hidden="true"></div>
   <div class="wrap rv">
     <p class="eyebrow">[ Casos de uso ]</p>
@@ -162,17 +160,18 @@
     </div>
   </div>
 </section>
+</div>
 
 <section class="sec sec-aurora" id="demos">
-  <div class="aurora a2" aria-hidden="true"></div>
+  <div class="aurora a3" aria-hidden="true"></div>
   <div class="wrap rv">
     <p class="eyebrow">[ Demos en vivo ]</p>
     <h2>No nos creas. <span class="hl">Escríbeles.</span></h2>
     <p class="sub">Tres negocios de demostración con su agente funcionando. Entra, pregunta lo que preguntaría un cliente y mira cómo corre el proceso.</p>
     <div class="demo-grid glow-group">
-      <article class="card demo lift glow"><div class="demo-top"><span class="live">En vivo</span><span>Consultorio · Piel Clara</span></div><h3><span class="pxs-b">Laura</span></h3><p>Agenda citas con horarios reales, confirma por correo y explica la regla de las 12 horas.</p><p class="msg me">¿Hay cita para valoración esta semana?</p><a class="go" href="demos/piel-clara/">Probar a Laura<svg class="ic"><use href="#i-arrow"/></svg></a></article>
-      <article class="card demo lift glow"><div class="demo-top"><span class="live">En vivo</span><span>Tienda · Don Hogar</span></div><h3><span class="pxs-b">Camila</span></h3><p>Resuelve catálogo, existencias y envíos, toma pedidos y avisa cuando el stock está bajo.</p><p class="msg me">¿Tienen ollas de 24 cm y envían a Suba?</p><a class="go" href="demos/don-hogar/">Probar a Camila<svg class="ic"><use href="#i-arrow"/></svg></a></article>
-      <article class="card demo lift glow"><div class="demo-top"><span class="live">En vivo</span><span>Inmobiliaria · Casa Norte</span></div><h3><span class="pxs-b">Mateo</span></h3><p>Califica lo que busca el cliente, muestra inmuebles y agenda la visita con un asesor.</p><p class="msg me">Busco arriendo de 2 habitaciones en Usaquén</p><a class="go" href="demos/casa-norte/">Probar a Mateo<svg class="ic"><use href="#i-arrow"/></svg></a></article>
+      <a class="card demo lift glow" href="demos/piel-clara/"><div class="dimg img-demo-piel-clara" aria-hidden="true"></div><div class="demo-in"><div class="demo-top"><span class="live">En vivo</span><span>Consultorio · Piel Clara</span></div><h3><span class="pxs-b">Laura</span></h3><p>Agenda citas con horarios reales, confirma por correo y explica la regla de las 12 horas.</p><div class="demo-chat" aria-hidden="true"><p class="msg me">¿Hay cita para valoración esta semana?</p><p class="msg reply" data-text="Sí. Dra. Morales, jueves 10:30. ¿Te la dejo lista?"></p></div><span class="go">Probar a Laura<svg class="ic"><use href="#i-arrow"/></svg></span></div></a>
+      <a class="card demo lift glow" href="demos/don-hogar/"><div class="dimg img-demo-don-hogar" aria-hidden="true"></div><div class="demo-in"><div class="demo-top"><span class="live">En vivo</span><span>Tienda · Don Hogar</span></div><h3><span class="pxs-b">Camila</span></h3><p>Resuelve catálogo, existencias y envíos, toma pedidos y avisa cuando el stock está bajo.</p><div class="demo-chat" aria-hidden="true"><p class="msg me">¿Tienen ollas de 24 cm y envían a Suba?</p><p class="msg reply" data-text="Sí, hay en stock. El envío a Suba llega al día siguiente. ¿Te la aparto?"></p></div><span class="go">Probar a Camila<svg class="ic"><use href="#i-arrow"/></svg></span></div></a>
+      <a class="card demo lift glow" href="demos/casa-norte/"><div class="dimg img-demo-casa-norte" aria-hidden="true"></div><div class="demo-in"><div class="demo-top"><span class="live">En vivo</span><span>Inmobiliaria · Casa Norte</span></div><h3><span class="pxs-b">Mateo</span></h3><p>Califica lo que busca el cliente, muestra inmuebles y agenda la visita con un asesor.</p><div class="demo-chat" aria-hidden="true"><p class="msg me">Busco arriendo de 2 habitaciones en Usaquén</p><p class="msg reply" data-text="Tengo opciones en Usaquén. ¿Cuál es tu presupuesto mensual?"></p></div><span class="go">Probar a Mateo<svg class="ic"><use href="#i-arrow"/></svg></span></div></a>
     </div>
     <p class="fine">Negocios de demostración, no clientes publicados. <a href="automatizaciones/">Ver cómo funciona cada demo</a></p>
   </div>
@@ -194,7 +193,7 @@
 </section>
 
 <section class="sec sec-aurora" id="planes">
-  <div class="aurora a3" aria-hidden="true"></div>
+  <div class="aurora a4" aria-hidden="true"></div>
   <div class="wrap rv">
     <p class="eyebrow">[ Planes ]</p>
     <h2>Un plan según el tamaño de tu negocio</h2>
@@ -217,106 +216,47 @@
   </div>
 </section>
 
-<section class="sec cta-sec">
-  <div class="cta pxs-cta" data-gl-host>
-    <canvas class="gl-ribbons" data-theme="light" data-cy="1.02" data-amp="0.55" aria-hidden="true"></canvas>
-    <div class="cta-copy"><h2>¿Qué es lo que más tiempo te quita?</h2><p>Cuéntanos ese proceso. Te decimos si se puede automatizar y cómo quedaría.</p></div>
-    <a class="btn btn-dark lift" href="#cotizar">Cuéntanos aquí abajo<svg class="ic"><use href="#i-arrow"/></svg></a>
-  </div>
-</section>
-
-<section class="sec quote" id="cotizar">
+<section class="sec agent-sec" id="cotizar" data-gl-host>
+  <canvas class="gl-ribbons" data-cy="0.96" data-amp="0.7" aria-hidden="true"></canvas>
   <div class="wrap grid rv">
     <div class="aside">
-      <p class="eyebrow">[ Cotizar ]</p>
-      <h2>Cuéntanos qué necesitas</h2>
-      <p class="sub">Si encaja en un plan, te lo recomendamos de una vez. Si es algo a la medida, agendamos una llamada para entenderlo bien.</p>
+      <p class="eyebrow">[ Habla con nuestro agente ]</p>
+      <h2>¿Qué es lo que más tiempo te quita?</h2>
+      <p class="sub">Cuéntaselo a nuestro agente. Te hace unas pocas preguntas y te dice qué se puede automatizar y qué plan encaja con tu negocio.</p>
+      <ul class="asks">
+        <li><span class="ok"><svg class="ic"><use href="#i-check"/></svg></span>Qué tipo de negocio tienes</li>
+        <li><span class="ok"><svg class="ic"><use href="#i-check"/></svg></span>Qué te quita más tiempo hoy</li>
+        <li><span class="ok"><svg class="ic"><use href="#i-check"/></svg></span>Cuántas personas son y qué herramientas usan</li>
+      </ul>
     </div>
-    <form class="qform card glow-group" id="qform" novalidate>
-      <div class="row">
-        <label for="q-nombre">Nombre<input id="q-nombre" autocomplete="name" required></label>
-        <label for="q-correo">Correo<input id="q-correo" type="email" autocomplete="email" required></label>
+    <div class="agent glow-group" id="agent">
+      <div class="agent-card glow">
+        <div class="agent-head"><span class="av av-lg">JD</span><div><b>Agente de JD Agents</b><small><span class="dot-on"></span>En línea</small></div><button class="agent-reset" type="button" aria-label="Empezar de nuevo la conversación"><svg class="ic"><use href="#i-refresh"/></svg></button></div>
+        <div class="agent-log" id="agent-log" role="log" aria-live="polite" aria-label="Conversación con el agente"></div>
+        <div class="agent-chips" id="agent-chips"></div>
+        <form class="agent-form" id="agent-form" autocomplete="off">
+          <label class="sr" for="agent-input">Tu mensaje</label>
+          <input id="agent-input" placeholder="Escribe tu respuesta" maxlength="400">
+          <button class="agent-send" type="submit" aria-label="Enviar"><svg class="ic"><use href="#i-send"/></svg></button>
+        </form>
       </div>
-      <div class="row3">
-        <label for="q-empresa">Empresa<input id="q-empresa" autocomplete="organization"></label>
-        <label for="q-pais">País<input id="q-pais" autocomplete="country-name"></label>
-        <label for="q-tam">Personas en el equipo
-          <select id="q-tam">
-            <option value="1">1 a 5</option>
-            <option value="2">5 a 20</option>
-            <option value="3">20 a 50</option>
-            <option value="4">Más de 50</option>
-          </select>
-        </label>
-      </div>
-      <fieldset>
-        <legend>¿Qué te interesa? Puedes marcar varias.</legend>
-        <div class="checks">
-          <label class="chk"><input type="checkbox" id="n-bot" value="std"><span>Agente o asistente con IA</span></label>
-          <label class="chk"><input type="checkbox" id="n-auto" value="std"><span>Automatizar procesos</span></label>
-          <label class="chk"><input type="checkbox" id="n-rep" value="std"><span>Reportes automáticos</span></label>
-          <label class="chk"><input type="checkbox" id="n-fact" value="std"><span>Cobros y cartera</span></label>
-          <label class="chk"><input type="checkbox" id="n-cont" value="std"><span>Contenido para redes</span></label>
-          <label class="chk"><input type="checkbox" id="n-web" value="std"><span>Mejorar mi web</span></label>
-          <label class="chk"><input type="checkbox" id="n-marca" value="add"><span>Marca o web nueva</span></label>
-          <label class="chk"><input type="checkbox" id="n-otro" value="custom"><span>Otra cosa</span></label>
-        </div>
-      </fieldset>
-      <label for="q-tools">¿Qué herramientas usan hoy?<input id="q-tools" placeholder="Ej.: WhatsApp Business, Excel, Shopify, HubSpot"></label>
-      <label for="q-desc">¿Qué te gustaría resolver?<textarea id="q-desc" placeholder="Ej.: respondo a mano cada cotización y se me pasan clientes."></textarea></label>
-      <div class="row">
-        <label for="q-urg">¿Para cuándo?
-          <select id="q-urg">
-            <option>Este mes</option>
-            <option>En 1 a 3 meses</option>
-            <option>Solo estoy explorando</option>
-          </select>
-        </label>
-        <label for="q-pres">Presupuesto mensual aproximado (USD)
-          <select id="q-pres">
-            <option>Menos de 200</option>
-            <option>200 a 500</option>
-            <option>500 a 1.000</option>
-            <option>Más de 1.000</option>
-            <option>No lo sé aún</option>
-          </select>
-        </label>
-      </div>
-      <button class="btn" type="submit">Ver mi recomendación<svg class="ic"><use href="#i-arrow"/></svg></button>
-      <p class="note" id="qnote" role="status"></p>
-      <div class="result" id="qres" hidden aria-live="polite"><h3 id="qres-t"></h3><p id="qres-b"></p></div>
-    </form>
-  </div>
-</section>
-
-<section class="sec contact" id="contacto">
-  <div class="wrap grid rv">
-    <div class="aside">
-      <p class="eyebrow">[ Contacto ]</p>
-      <h2>¿Una pregunta rápida?</h2>
-      <p class="sub">Escríbenos y te respondemos en menos de 24 horas.</p>
     </div>
-    <form class="card cform" id="cform" novalidate>
-      <div class="row">
-        <label for="c-nombre">Nombre<input id="c-nombre" autocomplete="name" required></label>
-        <label for="c-correo">Correo<input id="c-correo" type="email" autocomplete="email" required></label>
-      </div>
-      <label for="c-msg">Mensaje<textarea id="c-msg"></textarea></label>
-      <button class="btn" type="submit">Enviar mensaje</button>
-      <p class="note" id="cnote" role="status"></p>
-    </form>
   </div>
 </section>
 </main>
 
 <footer class="foot"><div class="wrap foot-in">
   <span>© 2026 JD Agents · Bogotá</span>
-  <nav aria-label="Pie de página"><a href="automatizaciones/">Automatizaciones</a><a href="#demos">Demos</a><a href="#planes">Planes</a><a href="#cotizar">Cotizar</a></nav>
+  <nav aria-label="Pie de página"><a href="automatizaciones/">Automatizaciones</a><a href="#demos">Demos</a><a href="#planes">Planes</a><a href="#cotizar">Hablar con el agente</a></nav>
   <span>Agentes de IA, automatizaciones y reportes para pymes</span>
 </div></footer>
 
 <script src="js/plans.data.js"></script>
+<script src="js/demos.config.js"></script>
+<script src="js/agent.config.js"></script>
+<script src="js/satia-embed.js"></script>
 <script src="js/ribbons.js"></script>
 <script src="js/home.js"></script>
+<script src="js/agent.js"></script>
 </body>
 </html>
