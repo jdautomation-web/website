@@ -2,7 +2,7 @@
 
 Sitio estático de [JD Agents](https://jdautomation-web.github.io/website/) (Bogotá). Agentes de IA y automatizaciones para pymes, construidos sobre [Satia](https://satia.so).
 
-Texto en español en Automatizaciones y demos. La home sigue siendo bilingüe ES/EN mientras se unifica.
+Todo el sitio está en español. La home tiene modo oscuro (por defecto) y modo claro.
 
 Sin paso de build. Rutas relativas para GitHub Pages bajo `/website/`.
 
@@ -17,21 +17,46 @@ Abre `http://127.0.0.1:8080/`, `http://127.0.0.1:8080/automatizaciones/` y las t
 ## Estructura
 
 ```
-index.html                 # Home JD Agents
+index.html                 # Home JD Agents (modo oscuro/claro, fondo vivo)
+soluciones/ casos/ demos/  # Subpáginas con el mismo diseño (el menú lleva a páginas completas)
+planes/ nosotros/
 automatizaciones/          # «El hilo» — relato editorial + vitrina + planes
 demos/piel-clara/          # Sitio completo del consultorio (Origin, adaptado)
 demos/don-hogar/           # Tienda de barrio (marca propia)
 demos/casa-norte/          # Inmobiliaria (marca propia)
 css/fonts.css              # Fuentes autoalojadas (woff2)
-css/home.css
+css/home.css               # Home: variables de los dos modos, efectos y parallax
 css/hilo.css               # Dirección de arte de Automatizaciones
-js/plans.data.js           # Planes (sin precios)
+js/plans.data.js           # Planes (sin precios) — también los pinta la home
+js/theme-init.js           # Aplica el modo guardado antes de pintar
+js/ribbons.js              # Fondo vivo en WebGL (hero, proceso y cierre)
+js/home.js                 # Home: navbar flotante, modo, pestañas, chat en vivo del hero, demos y planes
+js/agent.config.js         # URL del agente real de Satia para el cierre (vacía = agente guiado)
+js/agent.js                # Agente del cierre: embebe Satia o corre el guiado
+assets/hero/               # Imágenes fijas del fondo (sin WebGL o con movimiento reducido)
+assets/cards/              # Portadas de las demos
 js/demos.config.js         # URLs de embed Satia — único archivo de chats
 js/satia-embed.js          # Iframes: origen, sandbox, allow
 js/access.js               # Flag de acceso a demos (desactivado)
 js/hilo.js                 # Pliego de planes + cursor-hilo
 assets/fonts/
 ```
+
+## Dirección de arte: Home
+
+Paleta: Deep Forest Black `#0E1613`, Forest Charcoal `#1B2A24`, Muted Sage `#52796F`, Sage Mint `#84A98C`, Mist White `#F1F5F2`. Space Grotesk para titulares e Inter para texto.
+
+- **Dos modos con las mismas piezas.** `data-theme` en `<html>`; los colores viven en variables de `css/home.css`. El botón del menú cambia el modo y lo recuerda (`localStorage`, clave `jd-theme`).
+- **Fondo vivo.** Cintas de vidrio, hilos y partículas que reaccionan al cursor, dibujadas en WebGL (`js/ribbons.js`) a resolución reducida y máximo 40 cuadros por segundo. Cada lienzo se detiene fuera de pantalla o con la pestaña oculta. Sin WebGL o con `prefers-reduced-motion`, se ve la imagen fija de `assets/hero/`.
+- **Sin cortes en bloque.** Las secciones se funden con degradados. Entre ellas hay elementos vivos distintos: manchas de luz que derivan, una rejilla de puntos que se enciende alrededor del cursor y un hilo punteado que cruza el borde.
+- **Borde vivo.** Las tarjetas iluminan solo la zona del borde por donde pasa el cursor (`.glow` dentro de `.glow-group`).
+- **Parallax de scroll nativo.** `animation-timeline: view()` en CSS, sin JavaScript; donde el navegador no lo soporta, las secciones solo entran con una animación simple.
+- **Navbar.** A ras arriba; al hacer scroll se separa y flota como píldora, igual que el portafolio.
+- **Subpáginas.** Soluciones, Casos de uso, Demos, Planes y Nosotros son páginas propias; las genera el mismo marcado de la home (nav, agente y pie compartidos).
+- **Pestañas de soluciones.** Agentes, Automatizaciones, Reportes y Procesos cambian las tarjetas de vidrio sin mover la página. Cada tarjeta trae una ilustración de su contexto hecha en HTML (sigue el modo claro/oscuro) y deja ver desenfocadas las cintas vivas que pasan detrás. Al pasar el cursor (o tocar en celular) se ve el texto completo.
+- **Casos de uso.** La sección de servicios queda fija y la de casos sube por encima como una tarjeta, con una banda viva en forma de lente en su borde.
+- **Agente del cierre.** Reemplaza el formulario. Sin `chatEmbedUrl` corre un agente guiado que recomienda un plan con `js/plans.data.js` y no envía nada; con la URL del agente de Satia, lo embebe.
+- **Ventana del hero.** El chat se escribe en vivo y cada paso del flujo se enciende a su ritmo: orden, información procesada, cobro, factura creada en el sistema de facturación del cliente, entrega y reporte.
 
 ## Dirección de arte: El hilo
 
@@ -90,7 +115,7 @@ Vanilla. Respeta `prefers-reduced-motion`. El cursor-hilo y los hovers 3D solo c
 
 ## Iterar
 
-1. Alcance de un plan → `js/plans.data.js`.
+1. Alcance de un plan → `js/plans.data.js` (se refleja en la home y en Automatizaciones).
 2. URL de un chat → `js/demos.config.js`.
 3. Gate de demos → servidor primero, luego `js/access.js`.
 4. Relato / vitrina → `css/hilo.css` y `js/hilo.js`.
