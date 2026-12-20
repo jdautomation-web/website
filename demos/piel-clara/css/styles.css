@@ -1464,3 +1464,17 @@ button {
   font-family: var(--pc-font-display);
   font-weight: 500;
 }
+
+/* Retrato de Laura en el botón y en la cabecera del chat; retratos de las especialistas */
+img.launcher-avatar { display: block; object-fit: cover; box-shadow: 0 0 0 2px var(--pc-paper); }
+.pc-panel-head { display: flex; align-items: center; gap: 0.75rem; padding: 0.85rem 4rem 0.85rem 1rem; border-bottom: 1px solid var(--pc-line); background: var(--pc-paper); }
+.pc-panel-head .panel-avatar { width: 2.9rem; height: 2.9rem; border-radius: 999px; flex: none; box-shadow: 0 0 0 2px var(--pc-white), 0 0 0 3px var(--pc-line); }
+.pc-panel-head strong { display: block; font-family: var(--pc-font-display); font-size: 1.1rem; font-weight: 600; line-height: 1.2; color: var(--pc-ink); }
+.panel-status { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.75rem; font-weight: 600; color: var(--pc-sage); }
+.panel-status i { width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--pc-sage); box-shadow: 0 0 0 3px rgba(47, 93, 80, 0.18); }
+img.specialist-avatar { display: block; object-fit: cover; }
+
+/* La cita de la ilustración aparece al cargar (se apaga con movimiento reducido) */
+.hero-illustration .appt { animation: pcAppt .8s .7s var(--pc-ease) both; transform-origin: 104px 90px; }
+@keyframes pcAppt { from { opacity: 0; transform: translateY(12px) scale(.96); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .hero-illustration .appt { animation: none; } }

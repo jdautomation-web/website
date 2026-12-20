@@ -310,3 +310,42 @@ button { font: inherit; color: inherit; }
   max-width: 34rem; margin: 4rem auto; padding: 2rem;
   background: var(--dh-cream); border: 1px solid var(--dh-line); border-radius: 1.2rem;
 }
+
+/* Retrato de Camila en el botón y en la cabecera del chat */
+img.launcher-avatar { display: block; object-fit: cover; box-shadow: 0 0 0 2px #fff6ec; }
+.panel-who { display: flex; align-items: center; gap: 0.7rem; padding-right: 2.6rem; }
+.panel-avatar { width: 3rem; height: 3rem; border-radius: 999px; flex: none; box-shadow: 0 0 0 2px var(--dh-cream), 0 0 0 3px var(--dh-line); }
+.panel-who strong { display: block; line-height: 1.2; }
+.panel-status { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.75rem; color: var(--dh-leaf); font-weight: 600; }
+.panel-status i { width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--dh-leaf); box-shadow: 0 0 0 3px rgba(91, 107, 58, 0.2); }
+.panel-head > p { margin-top: 0.55rem; }
+
+/* Ilustraciones: vapor de la olla y globo de Camila con vida (se apagan con movimiento reducido) */
+.steam-loop { animation: dhSteam 3.2s ease-in-out infinite; }
+.hero-still .dot { animation: dhDot 1.4s ease-in-out infinite; }
+.hero-still .dot.d1 { animation-delay: .18s; } .hero-still .dot.d2 { animation-delay: .36s; }
+@keyframes dhSteam { 0%, 100% { opacity: .35; transform: translateY(4px); } 50% { opacity: .95; transform: translateY(-4px); } }
+@keyframes dhDot { 0%, 60%, 100% { opacity: .35; } 30% { opacity: 1; } }
+.product svg .steam-loop { animation: none; opacity: 0; transition: opacity .3s ease; }
+.product:hover svg .steam-loop { opacity: .9; }
+
+/* Envíos: mapa al lado de las tarjetas */
+.ship-layout { display: grid; gap: 1rem; margin-top: 1.6rem; }
+@media (min-width: 900px) { .ship-layout { grid-template-columns: 1.35fr 1fr; align-items: stretch; } }
+.ship-map { margin: 0; border-radius: 1.2rem; overflow: hidden; border: 1px solid var(--dh-line); background: #fbf3ea; }
+.ship-map svg { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ship-stack { display: grid; gap: 0.8rem; }
+
+/* Mostrador: lo que hace Camila detrás */
+.behind { list-style: none; margin: 1.2rem 0 0; padding: 0; display: grid; gap: 0.7rem; }
+.behind li { display: flex; align-items: center; gap: 0.75rem; color: var(--dh-body); }
+.behind span { flex: none; width: 2.3rem; height: 2.3rem; border-radius: 999px; background: var(--dh-cream); display: grid; place-items: center; }
+.behind svg, .step-ic svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: var(--dh-clay); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Pasos con icono */
+.step-ic { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 1rem; background: var(--dh-cream); border: 1px solid var(--dh-line); margin-bottom: 0.6rem; }
+.step-ic svg { width: 1.4rem; height: 1.4rem; }
+@media (prefers-reduced-motion: reduce) { .steam-loop, .hero-still .dot { animation: none; } }
+.steps .step-ic + .n { display: inline-block; font-family: var(--dh-sans); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; color: var(--dh-clay); }
+.steps .step-ic + .n::before { content: "PASO "; }
+@media (max-width: 799px) { .steps { grid-template-columns: 1fr 1fr; gap: 1.4rem 1rem; } }

@@ -389,7 +389,7 @@
       .map(
         (r, i) => `
       <article class="specialist">
-        <div class="specialist-avatar tone-${i % 4}" aria-hidden="true">${esc(initials(r.name))}</div>
+        ${r.avatar ? `<img class="specialist-avatar tone-${i % 4}" src="${esc(r.avatar)}" alt="" width="64" height="64" loading="lazy">` : `<div class="specialist-avatar tone-${i % 4}" aria-hidden="true">${esc(initials(r.name))}</div>`}
         <div>
           <h3>${esc(r.name)}</h3>
           <p class="specialist-spec">${esc(r.specialty || '')}</p>
