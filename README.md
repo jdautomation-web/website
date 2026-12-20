@@ -36,7 +36,7 @@ js/plans.data.js           # Planes (sin precios) — también los pinta la home
 js/theme-init.js           # Aplica el modo guardado antes de pintar
 js/ribbons.js              # Fondo vivo en WebGL (hero, proceso y cierre)
 js/home.js                 # Home: navbar flotante, modo, pestañas, chat en vivo del hero, demos y planes
-js/agent.config.js         # URL del agente real de Satia para el cierre (vacía = agente guiado)
+js/agent.config.js         # URL del agente real de Satia para el cierre
 js/agent.js                # Agente del cierre: embebe Satia o corre el guiado
 assets/hero/               # Imágenes fijas del fondo (sin WebGL o con movimiento reducido)
 assets/cards/              # Portadas de las demos
@@ -77,7 +77,7 @@ Space Grotesk para titulares e Inter para texto. Colores en `css/colors.css` (ve
 - **Subpáginas.** Soluciones, Casos de uso, Demos, Automatizaciones, Planes y Nosotros son páginas propias. `tools/build-pages.py` las genera con el mismo marcado de la home (cabecera, menú, agente y pie compartidos): si cambias algo compartido en `index.html`, vuelve a correrlo. También copia el color de la barra del navegador en celular (`theme-color`) desde `--c-ink` de `css/colors.css`, así que después de cambiar la paleta basta con correrlo.
 - **Pestañas de soluciones.** Agentes, Automatizaciones, Reportes y Procesos cambian las tarjetas de vidrio sin mover la página. Cada tarjeta trae una ilustración de su contexto hecha en HTML (sigue el modo claro/oscuro) y deja ver desenfocadas las cintas vivas que pasan detrás. Al pasar el cursor (o tocar en celular) se ve el texto completo.
 - **Casos de uso.** La sección de servicios queda fija y la de casos sube por encima como una tarjeta, con una banda viva en forma de lente en su borde.
-- **Agente del cierre.** Reemplaza el formulario. Sin `chatEmbedUrl` corre un agente guiado que recomienda un plan con `js/plans.data.js` y no envía nada; con la URL del agente de Satia, lo embebe.
+- **Agente del cierre.** Reemplaza el formulario. Con `chatEmbedUrl` en `js/agent.config.js` embebe el agente de Satia en la misma tarjeta (sandbox y origen de las demos). Si la URL queda vacía, corre un agente guiado local que recomienda un plan con `js/plans.data.js` y no envía nada.
 - **Ventana del hero.** El chat se escribe en vivo y cada paso del flujo se enciende a su ritmo: orden, información procesada, cobro, factura creada en el sistema de facturación del cliente, entrega y reporte.
 
 ## Automatizaciones
@@ -136,7 +136,7 @@ Vanilla. Respeta `prefers-reduced-motion`. Los hovers y el borde vivo siguen el 
 
 1. Colores → `css/colors.css`.
 2. Alcance de un plan → `js/plans.data.js` (se refleja en la home, Planes y Automatizaciones).
-3. URL de un chat → `js/demos.config.js`.
+3. URL de un chat → `js/demos.config.js` (demos) o `js/agent.config.js` (cierre de la home).
 4. Gate de demos → servidor primero, luego `js/access.js`.
 5. Texto o secciones de una subpágina → `tools/build-pages.py`, y luego correrlo.
 6. Piel de una demo → CSS/HTML de esa carpeta, no una plantilla compartida.
