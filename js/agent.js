@@ -12,6 +12,35 @@
   var resetBtn = card.querySelector('.agent-reset');
   var rm = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+  /* ---- Tema del chat: sale de las variables de color del sitio (css/colors.css + home.css).
+     Se lee en vivo, así que al cambiar la paleta el chat la toma solo, sin correr nada más. ---- */
+  var px;
+  function hex(css) {
+    if (!px) { var c = document.createElement('canvas'); c.width = c.height = 1; px = c.getContext('2d', { willReadFrequently: true }); }
+    px.clearRect(0, 0, 1, 1); px.fillStyle = '#000'; px.fillStyle = css; px.fillRect(0, 0, 1, 1);
+    var d = px.getImageData(0, 0, 1, 1).data;
+    return [d[0], d[1], d[2]].map(function (n) { return ('0' + n.toString(16)).slice(-2); }).join('');
+  }
+  function theme() {
+    var cs = getComputedStyle(document.documentElement), v = function (n) { return hex(cs.getPropertyValue(n).trim()); };
+    return {
+      theme: document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark',
+      bg: v('--bg'), surface: v('--sf'), text: v('--tx'), muted: v('--mu'), border: v('--ln'), accent: v('--btn'), accentText: v('--btn-tx')
+    };
+  }
+  /* Parámetros de tema en la URL del embed. Satia ignora los que no reconozca. */
+  function themedUrl(u) {
+    try {
+      var t = theme(), q = new URL(u);
+      q.searchParams.set('theme', t.theme);
+      q.searchParams.set('bg', t.bg); q.searchParams.set('surface', t.surface); q.searchParams.set('text', t.text);
+      q.searchParams.set('muted', t.muted); q.searchParams.set('border', t.border);
+      q.searchParams.set('accent', t.accent); q.searchParams.set('accentText', t.accentText);
+      q.searchParams.set('font', 'Inter');
+      return q.toString();
+    } catch (e) { return u; }
+  }
+
   /* ---- Agente real de Satia, si está configurado ---- */
   var url = (CFG.chatEmbedUrl || '').trim();
   var satia = window.JD_SATIA, demosCfg = window.JD_DEMOS || {};
@@ -19,10 +48,15 @@
     /* El embed ya trae cabecera, estado y reinicio: se quita el cromado local para no duplicarlo. */
     var head = card.querySelector('.agent-head');
     [head, log, chips, form].forEach(function (n) { if (n) n.remove(); });
-    var iframe = satia.makeIframe(url, 'Chat con ' + (CFG.name || 'el agente de JD Agents'), demosCfg);
+    var iframe = satia.makeIframe(themedUrl(url), 'Chat con ' + (CFG.name || 'el agente de JD Agents'), demosCfg);
     iframe.setAttribute('loading', 'eager');
     card.classList.add('is-live');
     card.appendChild(iframe);
+    /* Si el visitante cambia de modo, se le avisa al chat sin recargarlo (para no borrar la conversación). */
+    new MutationObserver(function () {
+      var t = theme();
+      try { iframe.contentWindow.postMessage({ type: 'satia:theme', theme: t.theme, colors: t }, 'https://satia.so'); } catch (e) {}
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     return;
   }
 
