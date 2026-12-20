@@ -4,6 +4,12 @@
    Sin WebGL, el lienzo recibe .gl-off y el CSS muestra la imagen fija. */
 (function () {
 var rm = window.matchMedia('(prefers-reduced-motion: reduce)');
+var pxCtx = null;
+function colorPixel(css) {
+  if (!pxCtx) { var c = document.createElement('canvas'); c.width = c.height = 1; pxCtx = c.getContext('2d', { willReadFrequently: true }); }
+  pxCtx.clearRect(0, 0, 1, 1); pxCtx.fillStyle = '#000'; pxCtx.fillStyle = css; pxCtx.fillRect(0, 0, 1, 1);
+  var d = pxCtx.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2]];
+}
 function makeGL(cv) {
 
 
@@ -20,9 +26,12 @@ var bgVar = cv.getAttribute('data-bg');
 // Los colores salen de las variables de css/home.css (--c-*), así que cambiar la paleta allí cambia también este fondo.
 var PAL = { CM: 'c-mint', CS: 'c-sage', CI: 'c-mist', CG: 'c-glint', CW: 'c-warm', CX: 'c-white', F1: 'c-fx-1', F2: 'c-fx-2', F3: 'c-fx-3' };
 function cssColor(name) {
+  // El navegador puede devolver rgb(...) o color(srgb ...) (variables hechas con color-mix):
+  // se pinta un píxel con ese color y se lee, así cualquier formato queda en RGB.
   var probe = document.createElement('span'); probe.style.color = 'var(--' + name + ')'; probe.hidden = true; document.body.appendChild(probe);
-  var m = getComputedStyle(probe).color.match(/[\d.]+/g) || [0, 0, 0]; probe.remove();
-  return [m[0] / 255, m[1] / 255, m[2] / 255];
+  var css = getComputedStyle(probe).color; probe.remove();
+  var px = colorPixel(css);
+  return [px[0] / 255, px[1] / 255, px[2] / 255];
 }
 function paintBg() {
   Object.keys(PAL).forEach(function (u) { var c = cssColor(PAL[u]); gl.uniform3f(U[u], c[0], c[1], c[2]); });
