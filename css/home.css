@@ -518,14 +518,19 @@ h2 { font-family: var(--f-display); font-size: clamp(34px, 4.6vw, 60px); line-he
 /* Chat real de Satia: su interior es oscuro, así que la tarjeta va en tonos oscuros en los dos modos.
    Su cabecera (con la X) queda recortada arriba; la que se ve es la nuestra. */
 .agent-card.is-live {
-  --tx: var(--c-mist); --mu: color-mix(in srgb, var(--c-mist) 50%, var(--c-sage)); --ln: color-mix(in srgb, var(--c-mint) 15%, var(--c-charcoal));
-  --satia-head: 58px;
-  background: var(--c-ink); color: var(--tx); border-color: color-mix(in srgb, var(--c-mint) 22%, var(--c-ink));
+  --satia-head: 60px;
+  --chat-bg: var(--c-ink);
+  background: var(--chat-bg); color: var(--tx); border-color: var(--ln);
 }
-.agent-card.is-live .agent-head { position: relative; z-index: 1; background: var(--c-ink); }
+.agent-card.is-live .agent-head { position: relative; z-index: 1; background: var(--chat-bg); }
+/* Modo claro: Satia solo dibuja su chat en oscuro, así que se invierte y se gira el tono para
+   llevarlo a claro (el fondo verde bosque queda en niebla y el texto blanco en verde oscuro). */
+[data-theme="light"] .agent-card.is-live { --chat-bg: color-mix(in srgb, var(--c-mist) 93%, var(--c-sage)); }
+[data-theme="light"] .agent-card .agent-frame iframe { filter: invert(1) hue-rotate(180deg); }
 .av-logo { background: var(--c-charcoal); }
+[data-theme="light"] .av-logo { background: var(--c-ink); }
 .av-logo img { width: 26px; height: auto; display: block; }
-.agent-frame { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; background: var(--c-ink); }
+.agent-frame { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; background: var(--chat-bg); }
 .agent-card .agent-frame iframe { position: absolute; left: 0; top: calc(-1 * var(--satia-head)); width: 100%; height: calc(100% + var(--satia-head)); border: 0; }
 @media (max-width: 760px) {
   .agent-sec { padding: 88px 0 100px; }
