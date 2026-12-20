@@ -632,7 +632,8 @@ h2 { font-family: var(--f-display); font-size: clamp(34px, 4.6vw, 60px); line-he
    modo claro solo cambian la página y la pestaña del "En vivo".
    ===================================================================== */
 .hero.hx { overflow: visible; padding: 84px 16px 0; background: var(--bg); }
-.hx { position: relative; }
+.hx { position: relative; --hx-edge: color-mix(in srgb, var(--c-mint) 30%, transparent); }
+[data-theme="light"] .hx { --hx-edge: transparent; }
 .hx-card {
   --tx: var(--c-mist);
   --mu: color-mix(in srgb, var(--c-mist) 72%, var(--c-sage));
@@ -643,35 +644,41 @@ h2 { font-family: var(--f-display); font-size: clamp(34px, 4.6vw, 60px); line-he
   --hx-glass: color-mix(in srgb, var(--c-ink) 62%, transparent);
   color-scheme: dark;
   position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 40px;
-  min-height: clamp(640px, calc(100svh - 100px), 820px); padding: clamp(96px, 13svh, 126px) 24px 24px;
+  min-height: clamp(640px, calc(100svh - 100px), 820px); padding: clamp(96px, 12svh, 112px) 24px 24px;
   border-radius: 0 32px 32px 32px; overflow: hidden; isolation: isolate;
   background: var(--c-ink); color: var(--tx);
+  box-shadow: inset 0 0 0 1px var(--hx-edge);
 }
 .hx-img, .hx-img img { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; }
+.hx-card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--hx-edge); pointer-events: none; z-index: 1; }
 .hx-img img { object-fit: cover; object-position: 80% 50%; }
 .hx-scrim { position: absolute; inset: 0; z-index: -1; pointer-events: none; background:
   linear-gradient(90deg, color-mix(in srgb, var(--c-ink) 82%, transparent) 0%, color-mix(in srgb, var(--c-ink) 50%, transparent) 30%, transparent 52%),
   linear-gradient(0deg, color-mix(in srgb, var(--c-ink) 75%, transparent) 0%, transparent 26%); }
 
-/* Pestaña: mide lo mismo que la etiqueta, sin borde, con esquinas curvas hacia adentro */
-.hx-notch { position: absolute; left: 16px; top: 84px; z-index: 2; display: flex; padding: 10px 12px 10px 10px; background: var(--bg); border-bottom-right-radius: 26px; transition: background-color .4s; }
-.hx-notch::before, .hx-notch::after { content: ""; position: absolute; width: 26px; height: 26px; background: radial-gradient(circle at 100% 100%, transparent 26px, var(--bg) 26.5px); pointer-events: none; }
-.hx-notch::before { left: 100%; top: 0; }
-.hx-notch::after { left: 0; top: 100%; }
+/* Pestaña: mide lo mismo que la etiqueta, sin borde propio, con esquinas curvas hacia adentro.
+   En modo oscuro una línea fina (--hx-edge) sigue el corte para separar la tarjeta del fondo. */
+.hx-notch { --r: 26px; position: absolute; left: 16px; top: 84px; z-index: 2; display: flex; padding: 10px 12px 10px 10px; border-bottom-right-radius: var(--r); transition: background-color .4s;
+  background:
+    linear-gradient(var(--hx-edge), var(--hx-edge)) right 0 top var(--r) / 1px calc(100% - 2 * var(--r)) no-repeat,
+    linear-gradient(var(--hx-edge), var(--hx-edge)) left var(--r) bottom 0 / calc(100% - 2 * var(--r)) 1px no-repeat,
+    radial-gradient(circle at 0 0, transparent calc(var(--r) - 1px), var(--hx-edge) calc(var(--r) - .5px), var(--hx-edge) var(--r), transparent calc(var(--r) + .5px)) right bottom / var(--r) var(--r) no-repeat,
+    var(--bg); }
+.hx-notch::before, .hx-notch::after { content: ""; position: absolute; width: var(--r); height: var(--r); background: radial-gradient(circle at 100% 100%, transparent calc(var(--r) - 1px), var(--hx-edge) calc(var(--r) - .5px), var(--hx-edge) var(--r), var(--bg) calc(var(--r) + .5px)); pointer-events: none; }
+.hx-notch::before { left: calc(100% - 1px); top: 0; }
+.hx-notch::after { left: 0; top: calc(100% - 1px); }
 .hx-pill { display: flex; align-items: center; gap: 10px; height: 42px; padding: 0 16px 0 5px; border-radius: 999px; border: 1px solid var(--ln); background: var(--sf); color: var(--tx); font-size: 14px; text-decoration: none; white-space: nowrap; transition: border-color .25s; }
 .hx-pill:hover { border-color: var(--mint); }
 .hx-pill .live { height: 30px; padding: 0 12px; font-size: 12.5px; font-weight: 600; }
-.hx-short, .hx-narrow { display: none; }
 
-.hx-copy { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: clamp(14px, 2.2svh, 20px); max-width: 720px; padding-left: 32px; }
+.hx-copy { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: clamp(14px, 2.2svh, 20px); max-width: 780px; margin-block: auto; padding-left: 32px; }
 .hx-eyebrow { font-family: var(--f-display); font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: var(--mint); }
-.hero .hx h1, .hero.hx h1 { font-family: var(--f-display); font-weight: 700; font-size: clamp(56px, min(7.4vw, 11.5svh), 106px); line-height: 1; letter-spacing: -.05em; }
+.hero .hx h1, .hero.hx h1 { font-family: var(--f-display); font-weight: 700; font-size: clamp(52px, min(6.6vw, 11svh), 96px); line-height: 1.04; letter-spacing: -.05em; }
+.hx-l2 { white-space: nowrap; }
 .hx h1 .rot { margin: .04em 0; padding: 0 .2em; letter-spacing: -.04em; }
 .hx-lede { max-width: 540px; font-size: 19px; line-height: 1.55; color: var(--mu); }
-.hx-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; margin-top: 4px; }
+.hx-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 4px; }
 .hx-main { min-height: 60px; padding: 0 30px; font-size: 17px; gap: 12px; }
-.hx-link { font-weight: 600; font-size: 16px; text-decoration: underline; text-underline-offset: 5px; text-decoration-color: color-mix(in srgb, var(--c-mist) 35%, transparent); transition: text-decoration-color .25s; }
-.hx-link:hover { text-decoration-color: var(--mint); }
 
 /* Barra de pasos en vidrio */
 .hx-bar { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; min-height: 92px; border-radius: 24px; background: var(--hx-glass); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border: 1px solid var(--ln); }
@@ -695,8 +702,8 @@ h2 { font-family: var(--f-display); font-size: clamp(34px, 4.6vw, 60px); line-he
 /* Tableta: la barra se queda con los tres pasos y el contacto sube junto al botón */
 @media (max-width: 1180px) {
   .hx-bar { grid-template-columns: 1fr; }
-  .hx-bar-cta, .hx-wide { display: none; }
-  .hx-narrow { display: inline; }
+  .hx-steps { padding: 16px 0 14px; }
+  .hx-bar-cta { justify-content: center; margin: 0 14px 14px; }
   .hx-scrim { background:
     linear-gradient(90deg, color-mix(in srgb, var(--c-ink) 90%, transparent) 0%, color-mix(in srgb, var(--c-ink) 70%, transparent) 45%, transparent 78%),
     linear-gradient(0deg, color-mix(in srgb, var(--c-ink) 80%, transparent) 0%, transparent 30%); }
@@ -710,22 +717,22 @@ h2 { font-family: var(--f-display); font-size: clamp(34px, 4.6vw, 60px); line-he
 /* Celular: texto arriba e imagen abajo */
 @media (max-width: 760px) {
   .hero.hx { padding: 68px 10px 0; }
-  .hx-card { display: block; min-height: calc(100svh - 78px); padding: 96px 22px 300px; border-radius: 0 28px 28px 28px; }
+  .hx-card { display: block; min-height: calc(100svh - 78px); padding: 88px 22px 290px; border-radius: 0 28px 28px 28px; }
   .hx-img { inset: auto 0 0 0; height: 360px; }
   .hx-img img { object-position: 50% 30%; }
   .hx-scrim { inset: auto 0 280px 0; height: 90px; background: linear-gradient(180deg, var(--c-ink), transparent); }
-  .hx-notch { left: 10px; top: 68px; padding: 8px 10px 8px 8px; border-bottom-right-radius: 20px; }
-  .hx-notch::before, .hx-notch::after { width: 20px; height: 20px; background: radial-gradient(circle at 100% 100%, transparent 20px, var(--bg) 20.5px); }
+  .hx-notch { left: 10px; top: 68px; padding: 8px 10px 8px 8px; }
   .hx-pill { height: 36px; font-size: 12.5px; }
   .hx-pill .live { height: 26px; }
-  .hx-long, .hx-eyebrow, .hx-bar { display: none; }
-  .hx-short { display: inline; }
-  .hx-copy { gap: 16px; max-width: none; padding-left: 0; }
+  .hx-notch { --r: 20px; }
+  .hx-bar { display: none; }
+  .hx-copy { gap: 16px; max-width: none; padding-left: 0; align-items: center; text-align: center; }
+  .hx-eyebrow { font-size: 11px; letter-spacing: .14em; text-wrap: balance; }
+  .hx-l2 { white-space: normal; }
   .hero .hx h1, .hero.hx h1 { font-size: 48px; line-height: 1.02; letter-spacing: -.045em; }
   .hx-lede { font-size: 16px; }
-  .hx-ctas { flex-direction: column; align-items: flex-start; gap: 18px; width: 100%; margin-top: 2px; }
+  .hx-ctas { flex-direction: column; align-items: stretch; gap: 12px; width: 100%; margin-top: 2px; }
   .hx-main { width: 100%; justify-content: center; min-height: 52px; font-size: 15.5px; }
-  .hx-link { font-size: 15px; }
 }
 @media (max-width: 370px) {
   .hero .hx h1, .hero.hx h1 { font-size: 42px; }
