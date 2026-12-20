@@ -27,7 +27,7 @@ def page(slug,title,desc,eyebrow,h1,lede,body,cy='0.8'):
     h=head.replace('<title>JD Agents · Agentes de IA, automatizaciones y reportes para pymes</title>',f'<title>{title} · JD Agents</title>')
     h=re.sub(r'<meta name="description" content="[^"]*">',f'<meta name="description" content="{desc}">',h)
     h=re.sub(r'<meta property="og:title" content="[^"]*">',f'<meta property="og:title" content="{title} · JD Agents">',h)
-    h=re.sub(r'<link rel="preload"[^>]*>\n?','',h)
+    h=re.sub(r'<link rel="preload"(?![^>]*as="font")[^>]*>\n?','',h)
     n=nav.replace('href="#inicio"','href="./"').replace('href="#cotizar"','href="#cotizar"')
     n=n.replace(f'href="{slug}/">',f'href="{slug}/" aria-current="page">')
     out=fix(h)+'<a class="skip" href="#contenido">Saltar al contenido</a>\n\n'+fix(n)+f'''
