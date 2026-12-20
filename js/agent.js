@@ -45,13 +45,18 @@
   var url = (CFG.chatEmbedUrl || '').trim();
   var satia = window.JD_SATIA, demosCfg = window.JD_DEMOS || {};
   if (url && satia && satia.isAllowedUrl(url)) {
-    /* El embed ya trae cabecera, estado y reinicio: se quita el cromado local para no duplicarlo. */
-    var head = card.querySelector('.agent-head');
-    [head, log, chips, form].forEach(function (n) { if (n) n.remove(); });
+    /* La cabecera es la nuestra (marca, estado y reinicio). La de Satia, con su X, queda
+       recortada arriba dentro de .agent-frame (ver --satia-head en home.css). */
+    [log, chips, form].forEach(function (n) { if (n) n.remove(); });
     var iframe = satia.makeIframe(themedUrl(url), 'Chat con ' + (CFG.name || 'el agente de JD Agents'), demosCfg);
     iframe.setAttribute('loading', 'eager');
+    var frame = document.createElement('div');
+    frame.className = 'agent-frame';
+    frame.appendChild(iframe);
     card.classList.add('is-live');
-    card.appendChild(iframe);
+    card.appendChild(frame);
+    /* Empezar de nuevo: recarga el chat. */
+    if (resetBtn) resetBtn.addEventListener('click', function () { iframe.src = themedUrl(url); });
     /* Si el visitante cambia de modo, se le avisa al chat sin recargarlo (para no borrar la conversación). */
     new MutationObserver(function () {
       var t = theme();
