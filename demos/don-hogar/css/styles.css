@@ -62,14 +62,6 @@ button { font: inherit; color: inherit; }
 
 .wrap { width: min(100% - 2rem, 70rem); margin-inline: auto; }
 
-.jd-ribbon {
-  position: sticky; top: 0; z-index: 80;
-  height: 2rem; display: flex; align-items: center; justify-content: center;
-  font-size: 0.72rem; font-weight: 600;
-  background: #3a2418; color: #fff6ec;
-}
-.jd-ribbon a { color: inherit; text-decoration: none; }
-.jd-ribbon a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 .site-header {
   position: sticky; top: 2rem; z-index: 40;

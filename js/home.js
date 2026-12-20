@@ -28,7 +28,11 @@
     var dark = root.getAttribute('data-theme') !== 'light';
     themeBtn.setAttribute('aria-pressed', String(dark));
     themeBtn.setAttribute('aria-label', dark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
-    if (themeMeta) themeMeta.setAttribute('content', dark ? '#0E1613' : '#F1F5F2');
+    if (themeMeta) {
+      // La barra del navegador toma el fondo del modo activo (variable --bg de css/home.css)
+      var probe = document.createElement('span'); probe.style.color = 'var(--bg)'; probe.hidden = true;
+      document.body.appendChild(probe); themeMeta.setAttribute('content', getComputedStyle(probe).color); probe.remove();
+    }
   }
   themeBtn.addEventListener('click', function () {
     var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';

@@ -14,5 +14,5 @@
 window.JD_DEMO_ACCESS = {
   enabled: false,
   sessionEndpoint: "",
-  requestAccessHref: "../index.html#contacto"
+  requestAccessHref: "../../index.html#cotizar"
 };
