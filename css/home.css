@@ -134,7 +134,7 @@ h2 { font-family: var(--f-display); font-size: clamp(34px, 4.6vw, 60px); line-he
 .hero-veil { position: absolute; left: 50%; top: 80px; width: 1200px; height: 560px; margin-left: -600px; background: radial-gradient(closest-side, var(--veil), transparent); pointer-events: none; }
 .spotlight { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(520px circle at calc(var(--cx, .5) * 100%) calc(var(--cy, .3) * 100%), rgba(132,169,140,.14), transparent); }
 .hero-in { position: relative; }
-.hero-copy { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 26px; padding: 64px 0 120px; }
+.hero-copy { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 26px; padding: 40px 0 120px; }
 .hero-in { padding-bottom: 130px; }
 .pill { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px 0 8px; border-radius: 999px; border: 1px solid var(--ln); background: var(--sf); font-size: 14px; text-decoration: none; }
 .pill .ic { width: 18px; height: 18px; color: var(--ac); }
@@ -364,7 +364,8 @@ h2 { font-family: var(--f-display); font-size: clamp(34px, 4.6vw, 60px); line-he
 .casos-sec { position: relative; z-index: 2; overflow: hidden; background: var(--alt); border-radius: 44px 44px 0 0; box-shadow: 0 -40px 80px -20px rgba(0,0,0,.45); padding-top: 230px; view-timeline-name: --casos; }
 [data-theme="light"] .casos-sec { box-shadow: 0 -40px 80px -30px rgba(14,22,19,.22); }
 .casos-sec .dots-bg { border-radius: inherit; overflow: hidden; }
-.lens { position: absolute; left: 0; right: 0; top: 0; height: 240px; z-index: 1; pointer-events: none; }
+.lens { position: absolute; left: 0; right: 0; top: 0; height: 240px; z-index: 1; pointer-events: none; border-radius: 44px 44px 0 0; overflow: hidden; background: var(--alt); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); }
+[data-theme="light"] .lens { box-shadow: inset 0 1px 0 #fff; }
 .lens .gl-ribbons { inset: 0; width: 100%; height: 100%; }
 
 /* ---------- Casos ---------- */
@@ -402,7 +403,7 @@ h2 { font-family: var(--f-display); font-size: clamp(34px, 4.6vw, 60px); line-he
 
 /* Banda diagonal viva entre demos y proceso */
 .diag { position: relative; z-index: 2; height: 240px; margin: -120px 0; overflow: hidden; background: linear-gradient(to bottom, var(--bg), var(--alt)); -webkit-clip-path: polygon(0 34%, 100% 0, 100% 66%, 0 100%); clip-path: polygon(0 34%, 100% 0, 100% 66%, 0 100%); pointer-events: auto; }
-.diag .gl-ribbons { inset: 0; width: 100%; height: 100%; transform: rotate(-4deg) scale(1.12); }
+.diag .gl-ribbons { inset: -12% -4%; width: 108%; height: 124%; transform: rotate(-4deg); }
 @media (max-width: 640px) { .diag { height: 160px; margin: -80px 0; } }
 
 /* ---------- Proceso ---------- */
@@ -545,4 +546,32 @@ h2 { font-family: var(--f-display); font-size: clamp(34px, 4.6vw, 60px); line-he
   .tabs::-webkit-scrollbar { display: none; }
   .tab { flex: 0 0 auto; scroll-snap-align: start; padding: 0 18px; }
   .gcard { height: 380px; }
+}
+
+/* ---------- Celular: espacio arriba y vida sin cursor ---------- */
+@media (max-width: 760px) {
+  .svc-gl { top: 420px; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 20%, #000 85%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 20%, #000 85%, transparent); }
+  .hero { padding-top: 64px; }
+  .hero-copy { padding: 18px 0 96px; gap: 22px; }
+  .page-hero { padding-top: 120px; }
+}
+/* Sin cursor, el borde vivo da la vuelta solo */
+@property --sweep { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@media (hover: none) {
+  .glow::before { opacity: 1; background: conic-gradient(from var(--sweep), rgba(132,169,140,0) 0deg, rgba(132,169,140,0) 250deg, #C9F0D4 320deg, rgba(132,169,140,0) 360deg); animation: sweep 6s linear infinite; }
+  .glow:nth-child(2)::before { animation-delay: -2s; } .glow:nth-child(3)::before { animation-delay: -4s; }
+  .btn::before { opacity: 1; background: conic-gradient(from var(--sweep), transparent 0deg, transparent 260deg, rgba(255,255,255,.9) 330deg, transparent 360deg); animation: sweep 4s linear infinite; }
+  @keyframes sweep { to { --sweep: 360deg; } }
+  .chip.ch1, .chip.ch4 { display: block; }
+  .chip.ch1 { left: -6px; top: -64px; } .chip.ch4 { right: -6px; left: auto; bottom: -64px; }
+  .chip .bob { max-width: 230px; padding: 9px 12px 9px 9px; }
+  .stage { margin-top: 40px; margin-bottom: 40px; }
+}
+@supports (animation-timeline: view()) {
+  @media (hover: none) {
+    @keyframes tiltIn { from { transform: perspective(1200px) rotateX(16deg) scale(.94); } to { transform: perspective(1200px) rotateX(0) scale(1); } }
+    .tilt { animation: tiltIn linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+    @keyframes floatUp { from { translate: 0 60px; opacity: .3; } to { translate: 0 0; opacity: 1; } }
+    .gcard, .demo, .paso, .plan { animation: floatUp linear both; animation-timeline: view(); animation-range: entry 0% entry 80%; }
+  }
 }
