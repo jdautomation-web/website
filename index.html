@@ -19,8 +19,7 @@
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/fonts.css?v=20261227">
 <link rel="stylesheet" href="css/colors.css?v=20261227">
-<link rel="stylesheet" href="css/home.css?v=20261227">
-<link rel="preload" as="image" href="assets/hero/hero-dark.webp" media="(prefers-reduced-motion: reduce)">
+<link rel="stylesheet" href="css/home.css?v=20261228">
 </head>
 <body>
 
@@ -42,6 +41,9 @@
   <symbol id="i-cube" viewBox="0 0 24 24"><path class="f1" d="M12 2 21 7 12 12 3 7z"/><path class="f2" d="M3 7 12 12 12 22 3 17z"/><path class="f3" d="M21 7 12 12 12 22 21 17z"/></symbol>
   <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2-7-8-1z"/></symbol>
   <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></symbol>
+  <symbol id="i-hx-chat" viewBox="0 0 24 24"><path d="M5 6h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-7l-4 3v-3H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-hx-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.8 2.8M14.9 14.9l2.8 2.8M6.3 17.7l2.8-2.8M14.9 9.1l2.8-2.8"/></symbol>
+  <symbol id="i-hx-done" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M8.5 14l2.5 2.5L16 11.5"/></symbol>
 </svg>
 
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -67,63 +69,37 @@
 </div></nav>
 
 <main id="contenido">
-<header class="hero" id="inicio" data-gl-host>
-  <canvas class="gl-ribbons hero-gl" data-cy="0.66" aria-hidden="true"></canvas>
-  <div class="hero-still" aria-hidden="true"></div>
-  <div class="hero-veil" aria-hidden="true"></div>
-  <div class="spotlight" aria-hidden="true"></div>
-  <svg class="cube px3 c1" aria-hidden="true"><use href="#i-cube"/></svg>
-  <svg class="cube px2 c2" aria-hidden="true"><use href="#i-cube"/></svg>
-  <svg class="cube px1 c3" aria-hidden="true"><use href="#i-cube"/></svg>
-  <svg class="cube px1 c4" aria-hidden="true"><use href="#i-cube"/></svg>
-  <svg class="cube px3 c5" aria-hidden="true"><use href="#i-cube"/></svg>
-  <svg class="cube px2 c6" aria-hidden="true"><use href="#i-cube"/></svg>
+<header class="hero hx" id="inicio">
+  <div class="hx-card">
+    <picture class="hx-img">
+      <source media="(max-width: 760px)" srcset="assets/hero/hero-fabrica-movil.webp" width="900" height="820">
+      <img src="assets/hero/hero-fabrica-1440.webp" srcset="assets/hero/hero-fabrica-1440.webp 1440w, assets/hero/hero-fabrica-2400.webp 2400w" sizes="calc(100vw - 32px)" width="1440" height="810" alt="Mensajes de WhatsApp entran por dos bandas a la máquina del agente y salen convertidos en una cita, un reporte y una factura" fetchpriority="high" decoding="async">
+    </picture>
+    <div class="hx-scrim" aria-hidden="true"></div>
 
-  <div class="wrap hero-in">
-    <div class="hero-copy">
-      <a class="pill lift" href="#demos"><span class="live"><span class="pulse"></span>En vivo</span><span class="pl-long">Laura, Camila y Mateo ya están atendiendo. Pruébalos</span><span class="pl-short">Prueba a nuestros agentes</span><svg class="ic"><use href="#i-arrow"/></svg></a>
-      <h1>Tu negocio<br><span class="rot"><span class="rot-in"><span>responde</span><span aria-hidden="true">agenda</span><span aria-hidden="true">cobra</span><span aria-hidden="true">reporta</span><span aria-hidden="true">responde</span></span></span><br class="br-m"> solo.</h1>
-      <p class="lede">Creamos agentes de IA, automatizaciones y reportes para pymes. Ellos atienden, agendan y te cuentan cómo va el día.<span class="lede-more"> Tú te quedas con lo que sí necesita a una persona.</span></p>
-      <div class="ctas">
-        <a class="btn lift" href="#demos">Habla con un agente en vivo<svg class="ic"><use href="#i-arrow"/></svg></a>
-        <a class="btn ghost lift" href="#cotizar">Cuéntanos tu proceso</a>
+    <div class="hx-copy">
+      <p class="hx-eyebrow">Agentes de IA · Automatizaciones · Reportes</p>
+      <h1>Tu negocio<br><span class="rot"><span class="rot-in"><span>responde</span><span aria-hidden="true">agenda</span><span aria-hidden="true">cobra</span><span aria-hidden="true">reporta</span><span aria-hidden="true">responde</span></span></span><br>solo.</h1>
+      <p class="hx-lede"><span class="hx-long">Creamos agentes de IA, automatizaciones y reportes para pymes. Tú te quedas con lo que sí necesita a una persona.</span><span class="hx-short">Cada mensaje sale convertido en una cita, un pedido o un reporte.</span></p>
+      <div class="hx-ctas">
+        <a class="btn hx-main" href="#demos"><span class="hx-long">Habla con un agente en vivo</span><span class="hx-short">Habla con un agente</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+        <a class="hx-link hx-wide" href="demos/">Ver las demos</a>
+        <a class="hx-link hx-narrow" href="#cotizar">Cuéntanos tu proceso</a>
       </div>
     </div>
 
-    <div class="stage glow-group">
-      <div class="chip px1 ch1" aria-hidden="true"><div class="bob"><span class="av">L</span><div><small>Laura · Piel Clara</small><b>Cita agendada y confirmada por correo</b></div></div></div>
-      <div class="chip px2 ch2" aria-hidden="true"><div class="bob"><span class="av">M</span><div><small>Mateo · Casa Norte</small><b>Visita agendada el sábado, 10:00</b></div></div></div>
-      <div class="chip px3 ch3" aria-hidden="true"><div class="bob"><span class="av">JD</span><div><small>Cierre del día</small><b>Reporte enviado al dueño, 6:00 p. m.</b></div></div></div>
-      <div class="chip px1 ch4" aria-hidden="true"><div class="bob"><span class="av">JD</span><div><small>Cartera</small><b>Recordatorio de pago enviado a 3 clientes</b></div></div></div>
-
-      <div class="window tilt glow" role="img" aria-label="Demo de Don Hogar: un cliente pide por WhatsApp, Camila responde, y el sistema crea la orden, valida el stock, comprueba el pago, crea la factura, agenda la entrega y actualiza el reporte.">
-        <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span class="win-title">Demo · Don Hogar · un pedido de punta a punta, sin que nadie toque nada</span><span class="live"><span class="pulse"></span>En vivo</span></div>
-        <div class="win-body" id="live-demo">
-          <div class="pane chat">
-            <p class="lbl">WhatsApp · Camila atiende</p>
-            <div class="chat-log">
-              <p class="msg me" data-step="0">Hola, quiero 2 sábanas queen y una toalla de baño. ¿Envían a Suba?</p>
-              <p class="msg" data-step="1" data-type>¡Claro! Hay stock de todo. Te llega mañana entre 9 y 12. Aquí tienes el link de pago.</p>
-              <p class="msg me" data-step="2">Listo, ya pagué</p>
-              <p class="msg" data-step="3" data-type>Pago confirmado. La factura ya está en tu correo y el pedido sale mañana.</p>
-              <p class="typing"><span></span><span></span><span></span><em>Camila está escribiendo</em></p>
-            </div>
-          </div>
-          <div class="pane pipe">
-            <p class="lbl">Lo que pasó solo</p>
-            <div class="rail-track"><div class="rail"></div></div>
-            <ol>
-              <li class="step"><span class="node"><svg class="ic"><use href="#i-box"/></svg></span><div><b>Orden creada</b><small>Pedido #1042 · 2 sábanas queen y 1 toalla</small></div><span class="tm">0 s</span></li>
-              <li class="step"><span class="node"><svg class="ic"><use href="#i-db"/></svg></span><div><b>Información procesada</b><small>Stock validado en bodega, cliente y dirección guardados en el CRM</small></div><span class="tm">2 s</span></li>
-              <li class="step"><span class="node"><svg class="ic"><use href="#i-card"/></svg></span><div><b>Cobro comprobado</b><small>Pago confirmado con la pasarela</small></div><span class="tm">al pagar</span></li>
-              <li class="step"><span class="node"><svg class="ic"><use href="#i-doc"/></svg></span><div><b>Factura creada en tu sistema de facturación</b><small>Enviada al correo del cliente desde el software que ya usas</small></div><span class="tag hide-xs">FAC-1042</span><span class="tm">+2 s</span></li>
-              <li class="step"><span class="node"><svg class="ic"><use href="#i-truck"/></svg></span><div><b>Entrega agendada</b><small>Mañana, 9:00 a 12:00 · bodega y repartidor avisados</small></div><span class="tm">+3 s</span></li>
-              <li class="step"><span class="node"><svg class="ic"><use href="#i-chart"/></svg></span><div><b>Reporte generado</b><small>Ventas del día actualizadas en tu tablero</small></div><svg class="spark hide-xs" viewBox="0 0 74 30"><path d="M2 26 L14 20 L26 22 L38 13 L50 15 L62 6 L72 3"/></svg><span class="tm">+4 s</span></li>
-            </ol>
-          </div>
-        </div>
-      </div>
+    <div class="hx-bar">
+      <ol class="hx-steps">
+        <li><span class="hx-node"><svg class="ic"><use href="#i-hx-chat"/></svg></span><div><small>01 · Entra</small><b>Llega el mensaje</b><span>WhatsApp, Instagram o web</span></div></li>
+        <li><span class="hx-node"><svg class="ic"><use href="#i-hx-spark"/></svg></span><div><small>02 · Resuelve</small><b>El agente lo entiende</b><span>Con la información de tu negocio</span></div></li>
+        <li><span class="hx-node"><svg class="ic"><use href="#i-hx-done"/></svg></span><div><small>03 · Sale</small><b>Queda el trabajo hecho</b><span>Cita, pedido, cobro o reporte</span></div></li>
+      </ol>
+      <a class="hx-bar-cta" href="#cotizar">Cuéntanos tu proceso<svg class="ic"><use href="#i-arrow"/></svg></a>
     </div>
+  </div>
+
+  <div class="hx-notch">
+    <a class="hx-pill" href="#demos"><span class="live"><span class="pulse"></span>En vivo</span><span class="hx-long">Laura, Camila y Mateo ya están atendiendo</span><span class="hx-short">Prueba a nuestros agentes</span></a>
   </div>
 </header>
 
