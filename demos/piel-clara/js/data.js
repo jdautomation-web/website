@@ -122,6 +122,7 @@ window.PIEL_CLARA_DATA = {
   specialists: [
     {
       id: 'morales',
+      avatar: 'assets/av-morales.svg',
       name: 'Dra. Morales',
       specialty: 'Dermatología clínica',
       notes: '', // EDITAR: notas de horario si aplica
@@ -129,6 +130,7 @@ window.PIEL_CLARA_DATA = {
     },
     {
       id: 'rios',
+      avatar: 'assets/av-rios.svg',
       name: 'Dra. Ríos',
       specialty: 'Dermatología estética',
       notes: '',
@@ -136,6 +138,7 @@ window.PIEL_CLARA_DATA = {
     },
     {
       id: 'vega',
+      avatar: 'assets/av-vega.svg',
       name: 'Dra. Vega',
       specialty: 'Procedimientos cutáneos',
       notes: '',

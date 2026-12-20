@@ -260,3 +260,43 @@ button { font: inherit; color: inherit; }
   max-width: 34rem; margin: 4rem auto; padding: 2rem;
   border: 1px solid var(--cn-line);
 }
+
+/* Retrato de Mateo en el botón y en la cabecera del chat */
+img.launcher-avatar { display: block; object-fit: cover; padding: 0; }
+.panel-who { display: flex; align-items: center; gap: 0.75rem; padding-right: 2.8rem; }
+.panel-avatar { width: 2.9rem; height: 2.9rem; flex: none; border: 1px solid var(--cn-bronze); }
+.panel-who strong { display: block; line-height: 1.1; }
+.panel-status { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cn-bronze); }
+.panel-status i { width: 0.4rem; height: 0.4rem; border-radius: 50%; background: var(--cn-bronze); }
+.panel-head > p { margin-top: 0.55rem; }
+
+/* Plantas y fichas */
+.listing-art { padding: 0; }
+.listing-art svg { display: block; }
+.listing .specs { margin-top: 0.15rem; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cn-bronze); }
+.elevation .win { animation: cnWin 7s ease-in-out infinite; }
+.elevation .win:nth-of-type(3n) { animation-delay: 2.3s; } .elevation .win:nth-of-type(4n) { animation-delay: 4.6s; }
+@keyframes cnWin { 0%, 80%, 100% { fill: transparent; } 88% { fill: rgba(196, 165, 116, 0.35); } }
+
+/* Zonas: mapa sobre la Carrera 7 al lado de la lista */
+.zones-layout { display: grid; gap: 1.5rem; margin-top: 2rem; }
+.zones-layout .zones { margin-top: 0; }
+.zone-map { margin: 0; max-width: 300px; }
+.zone-map svg { display: block; width: 100%; height: auto; }
+@media (min-width: 900px) { .zones-layout { grid-template-columns: 300px 1fr; align-items: center; gap: 3rem; } .zone { grid-template-columns: 4rem 10rem 1fr; } }
+@media (max-width: 899px) { .zone-map { display: none; } }
+
+/* Visita: cómo propone Mateo */
+.visit-side { display: grid; gap: 1rem; }
+.propose { background: var(--cn-bone); color: var(--cn-ink); padding: 1.3rem; border: 1px solid var(--cn-bronze); }
+.propose-head { display: flex; align-items: center; gap: 0.7rem; }
+.propose-head img { width: 2.5rem; height: 2.5rem; border: 1px solid var(--cn-bronze); }
+.propose-head strong { display: block; font-family: var(--cn-serif); font-size: 1.25rem; line-height: 1; }
+.propose-head span { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cn-muted); }
+.propose p { margin: 0.9rem 0 0; color: var(--cn-body); }
+.slots { list-style: none; margin: 0.8rem 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+.slots li { border: 1px solid var(--cn-line); padding: 0.7rem 0.8rem; font-size: 0.9rem; transition: border-color .2s, background-color .2s; }
+.slots li:first-child { border-color: var(--cn-bronze); background: rgba(166, 124, 82, 0.08); }
+.slots b { display: block; font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cn-bronze); font-weight: 500; }
+.propose small { color: var(--cn-muted); font-size: 0.78rem; }
+@media (prefers-reduced-motion: reduce) { .elevation .win { animation: none; } }
