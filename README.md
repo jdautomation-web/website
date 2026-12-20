@@ -2,9 +2,9 @@
 
 Sitio estático de [JD Agents](https://jdautomation-web.github.io/website/) (Bogotá). Agentes de IA y automatizaciones para pymes, construidos sobre [Satia](https://satia.so).
 
-Todo el sitio está en español. La home tiene modo oscuro (por defecto) y modo claro.
+Todo el sitio está en español. Todas las páginas de JD Agents comparten un solo diseño, con modo oscuro (por defecto) y modo claro.
 
-Sin paso de build. Rutas relativas para GitHub Pages bajo `/website/`.
+Sin paso de build para publicar. Rutas relativas para GitHub Pages bajo `/website/`.
 
 **Caché:** GitHub Pages deja que el navegador guarde CSS y JS unos 10 minutos. Las páginas los piden con `?v=AAAAMMDD`; cuando cambies un `.css` o `.js`, sube esa versión en todas las páginas (búsqueda y reemplazo de `?v=`) para que nadie vea estilos viejos con el HTML nuevo.
 
@@ -14,21 +14,24 @@ Sin paso de build. Rutas relativas para GitHub Pages bajo `/website/`.
 python3 -m http.server 8080 --bind 127.0.0.1
 ```
 
-Abre `http://127.0.0.1:8080/`, `http://127.0.0.1:8080/automatizaciones/` y las tres demos.
+Abre `http://127.0.0.1:8080/`, las subpáginas y las tres demos.
 
 ## Estructura
 
 ```
 index.html                 # Home JD Agents (modo oscuro/claro, fondo vivo)
 soluciones/ casos/ demos/  # Subpáginas con el mismo diseño (el menú lleva a páginas completas)
-planes/ nosotros/
-automatizaciones/          # «El hilo» — relato editorial + vitrina + planes
+automatizaciones/ planes/  # Las genera tools/build-pages.py a partir de index.html
+nosotros/
+tools/build-pages.py       # Regenera las subpáginas: python3 tools/build-pages.py
+tools/partials/equipo.html # Tarjetas del equipo (Nosotros)
 demos/piel-clara/          # Sitio completo del consultorio (Origin, adaptado)
 demos/don-hogar/           # Tienda de barrio (marca propia)
 demos/casa-norte/          # Inmobiliaria (marca propia)
+css/colors.css             # COLORES DE MARCA: el único lugar donde se definen
 css/fonts.css              # Fuentes autoalojadas (woff2)
-css/home.css               # Home: variables de los dos modos, efectos y parallax
-css/hilo.css               # Dirección de arte de Automatizaciones
+css/home.css               # Diseño de todas las páginas: tonos de cada modo, efectos y parallax
+css/jd-ribbon.css          # Franja «Demo de JD Agents» arriba de cada demo
 js/plans.data.js           # Planes (sin precios) — también los pinta la home
 js/theme-init.js           # Aplica el modo guardado antes de pintar
 js/ribbons.js              # Fondo vivo en WebGL (hero, proceso y cierre)
@@ -40,40 +43,54 @@ assets/cards/              # Portadas de las demos
 js/demos.config.js         # URLs de embed Satia — único archivo de chats
 js/satia-embed.js          # Iframes: origen, sandbox, allow
 js/access.js               # Flag de acceso a demos (desactivado)
-js/hilo.js                 # Pliego de planes + cursor-hilo
+assets/brand/              # Marca sage, logo con nombre, avatar de LinkedIn y favicon
 assets/fonts/
 ```
 
-## Dirección de arte: Home
+## Colores
 
-Paleta: Deep Forest Black `#0E1613`, Forest Charcoal `#1B2A24`, Muted Sage `#52796F`, Sage Mint `#84A98C`, Mist White `#F1F5F2`. Space Grotesk para titulares e Inter para texto.
+Todos los colores de JD Agents salen de `css/colors.css`:
 
-- **Dos modos con las mismas piezas.** `data-theme` en `<html>`; los colores viven en variables de `css/home.css`. El botón del menú cambia el modo y lo recuerda (`localStorage`, clave `jd-theme`).
+| Variable | Color | Uso |
+| --- | --- | --- |
+| `--c-ink` | Deep Forest Black `#0E1613` | Fondo en oscuro, texto en claro |
+| `--c-charcoal` | Forest Charcoal `#1B2A24` | Superficies en oscuro |
+| `--c-sage` | Muted Sage `#52796F` | Acento profundo |
+| `--c-mint` | Sage Mint `#84A98C` | Acento principal y botones |
+| `--c-mist` | Mist White `#F1F5F2` | Fondo en claro, texto en oscuro |
+| `--c-glint` | `#C9F0D4` | Brillo de bordes vivos y destellos |
+| `--c-warm`, `--c-warm-strong`, `--c-alert` | ámbar y rojo tierra | Estados «vence hoy» y «vencida» |
+| `--c-fx-1` a `--c-fx-3` | durazno, azul, rosa | Tintes del fondo animado del inicio en modo claro |
+
+Cambia un valor ahí y cambia todo: los tonos de cada modo en `css/home.css` se calculan a partir de esas variables (con `color-mix`), el fondo animado de `js/ribbons.js` las lee al cargar y al cambiar de modo, la barra del navegador toma el fondo del modo activo y la franja de las demos usa los mismos colores. No escribas colores sueltos en `home.css`: usa una variable o un `color-mix` sobre ellas. Las imágenes (logo, portadas de demos, fondos fijos de `assets/hero/`) no cambian solas.
+
+## Dirección de arte
+
+Space Grotesk para titulares e Inter para texto. Colores en `css/colors.css` (ver arriba).
+
+- **Dos modos con las mismas piezas.** `data-theme` en `<html>`; los tonos de cada modo viven en `css/home.css` y salen de `css/colors.css`. El botón del menú cambia el modo y lo recuerda (`localStorage`, clave `jd-theme`).
 - **Fondo vivo.** Cintas de vidrio, hilos y partículas que reaccionan al cursor, dibujadas en WebGL (`js/ribbons.js`) a resolución reducida y máximo 40 cuadros por segundo. Cada lienzo se detiene fuera de pantalla o con la pestaña oculta. Sin WebGL o con `prefers-reduced-motion`, se ve la imagen fija de `assets/hero/`.
 - **Sin cortes en bloque.** Las secciones se funden con degradados. Entre ellas hay elementos vivos distintos: manchas de luz que derivan, una rejilla de puntos que se enciende alrededor del cursor y un hilo punteado que cruza el borde.
 - **Borde vivo.** Las tarjetas iluminan solo la zona del borde por donde pasa el cursor (`.glow` dentro de `.glow-group`).
 - **Parallax de scroll nativo.** `animation-timeline: view()` en CSS, sin JavaScript; donde el navegador no lo soporta, las secciones solo entran con una animación simple.
 - **Navbar.** A ras arriba; al hacer scroll se separa y flota como píldora, igual que el portafolio.
-- **Subpáginas.** Soluciones, Casos de uso, Demos, Planes y Nosotros son páginas propias; las genera el mismo marcado de la home (nav, agente y pie compartidos).
+- **Subpáginas.** Soluciones, Casos de uso, Demos, Automatizaciones, Planes y Nosotros son páginas propias. `tools/build-pages.py` las genera con el mismo marcado de la home (cabecera, menú, agente y pie compartidos): si cambias algo compartido en `index.html`, vuelve a correrlo.
 - **Pestañas de soluciones.** Agentes, Automatizaciones, Reportes y Procesos cambian las tarjetas de vidrio sin mover la página. Cada tarjeta trae una ilustración de su contexto hecha en HTML (sigue el modo claro/oscuro) y deja ver desenfocadas las cintas vivas que pasan detrás. Al pasar el cursor (o tocar en celular) se ve el texto completo.
 - **Casos de uso.** La sección de servicios queda fija y la de casos sube por encima como una tarjeta, con una banda viva en forma de lente en su borde.
 - **Agente del cierre.** Reemplaza el formulario. Sin `chatEmbedUrl` corre un agente guiado que recomienda un plan con `js/plans.data.js` y no envía nada; con la URL del agente de Satia, lo embebe.
 - **Ventana del hero.** El chat se escribe en vivo y cada paso del flujo se enciende a su ritmo: orden, información procesada, cobro, factura creada en el sistema de facturación del cliente, entrega y reporte.
 
-## Dirección de arte: El hilo
+## Automatizaciones
 
-La sección `/automatizaciones/` no es un listado SaaS. El concepto es **el hilo de un mensaje**: un WhatsApp que, al tirar, se convierte en cita, pedido o visita.
+`/automatizaciones/` usa el mismo diseño que el resto: cómo corre un mensaje hasta el trabajo hecho (entra → entiende → ejecuta → sigue), las tarjetas de automatizaciones, las tres demos y los planes.
 
-- Relato editorial en cuatro tiempos (entra → entiende → escribe → sigue).
-- Cursor que deja un hilo de tinta (solo `hover: hover` + `pointer: fine`; se apaga con `prefers-reduced-motion`). Al pasar por cada cartel, el hilo toma el color de esa marca.
-- Vitrina de tres carteles: cada uno anticipa la piel de su sitio (sage de Piel Clara, arcilla de Don Hogar, bronce de Casa Norte).
-- Planes como pliego tipográfico, no tarjetas. Sin precios.
+## Demos
 
 Cada demo es un sitio de marca, no una plantilla JD:
 
 | Demo | Agente | Piel |
 | --- | --- | --- |
-| Piel Clara | Laura | Fraunces + Jakarta, sage/blush, gota ilustrada. Port del sitio Origin `jorge-naranjo/piel-clara` (`cursor/piel-clara-site-8db0`), con CSP, rutas bajo `/website/demos/piel-clara/` y una cinta «Demo de JD Agents · volver». |
+| Piel Clara | Laura | Fraunces + Jakarta, sage/blush, gota ilustrada. Port del sitio Origin `jorge-naranjo/piel-clara` (`cursor/piel-clara-site-8db0`), con CSP, rutas bajo `/website/demos/piel-clara/` y la franja «Demo de JD Agents · volver a las demos» (`css/jd-ribbon.css`). |
 | Don Hogar | Camila | Newsreader + Figtree, arcilla y madera. Tienda de barrio en Chapinero: catálogo, envíos, mostrador y bodega. |
 | Casa Norte | Mateo | Cormorant + Outfit, carbón y bronce. Inmobiliaria de venta y arriendo: alzados, inmuebles, zonas, visitas. |
 
@@ -113,12 +130,13 @@ Cuando exista backend: códigos de un solo uso en servidor, endpoint que los con
 
 ## Motion
 
-Vanilla. Respeta `prefers-reduced-motion`. El cursor-hilo y los hovers 3D solo con puntero fino.
+Vanilla. Respeta `prefers-reduced-motion`. Los hovers y el borde vivo siguen el cursor con puntero fino; en pantallas táctiles el borde da la vuelta solo.
 
 ## Iterar
 
-1. Alcance de un plan → `js/plans.data.js` (se refleja en la home y en Automatizaciones).
-2. URL de un chat → `js/demos.config.js`.
-3. Gate de demos → servidor primero, luego `js/access.js`.
-4. Relato / vitrina → `css/hilo.css` y `js/hilo.js`.
-5. Piel de una demo → CSS/HTML de esa carpeta, no una plantilla compartida.
+1. Colores → `css/colors.css`.
+2. Alcance de un plan → `js/plans.data.js` (se refleja en la home, Planes y Automatizaciones).
+3. URL de un chat → `js/demos.config.js`.
+4. Gate de demos → servidor primero, luego `js/access.js`.
+5. Texto o secciones de una subpágina → `tools/build-pages.py`, y luego correrlo.
+6. Piel de una demo → CSS/HTML de esa carpeta, no una plantilla compartida.

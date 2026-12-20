@@ -42,14 +42,6 @@ button { font: inherit; color: inherit; }
 }
 .wrap { width: min(100% - 2.2rem, 72rem); margin-inline: auto; }
 
-.jd-ribbon {
-  position: sticky; top: 0; z-index: 80;
-  height: 2rem; display: flex; align-items: center; justify-content: center;
-  font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase;
-  background: #1a1916; color: #e8e2d6;
-}
-.jd-ribbon a { color: inherit; text-decoration: none; }
-.jd-ribbon a:hover { color: var(--cn-bronze); }
 
 .site-header {
   position: sticky; top: 2rem; z-index: 40;
