@@ -4,6 +4,13 @@
 import os, re
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 src=open(os.path.join(ROOT,'index.html')).read()
+
+# Color de la barra del navegador en celular: el HTML no lee variables de CSS, así que se copia
+# de --c-ink en css/colors.css a index.html (y de ahí a las subpáginas). Así la paleta vive en un solo archivo.
+ink=re.search(r'--c-ink:\s*(#[0-9A-Fa-f]{3,8})', open(os.path.join(ROOT,'css','colors.css')).read()).group(1)
+synced=re.sub(r'<meta name="theme-color" content="[^"]*">', f'<meta name="theme-color" content="{ink}">', src)
+if synced!=src:
+    src=synced; open(os.path.join(ROOT,'index.html'),'w').write(src)
 def between(a,b,inc=True):
     i=src.index(a); j=src.index(b,i)
     return src[i:j]
