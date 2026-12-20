@@ -83,14 +83,16 @@ var W = 0, H = 0, SC = 1, fixedSC = cv.getAttribute('data-scale');
 function size() { var b = cv.getBoundingClientRect(); W = b.width; H = b.height;
   if (fixedSC) SC = parseFloat(fixedSC); else { var dpr = Math.min(window.devicePixelRatio || 1, 2); SC = Math.max(0.75, Math.min(dpr, Math.sqrt(1800000 / Math.max(1, W * H)))); } cv.width = Math.max(1, Math.round(W * SC)); cv.height = Math.max(1, Math.round(H * SC)); gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(U.R, W, H); }
 size();
-var ro = window.ResizeObserver ? new ResizeObserver(size) : null; if (ro) ro.observe(cv);
+var ro = window.ResizeObserver ? new ResizeObserver(function () { size(); rect = null; }) : null; if (ro) ro.observe(cv);
+function dirty() { rect = null; } window.addEventListener('scroll', dirty, { passive: true }); window.addEventListener('resize', dirty);
 var host = cv.closest('[data-gl-host]') || cv.parentElement;
 var m = { x: -9999, y: 0, tx: -9999, ty: 0, i: 0, v: 0 };
-function pm(e) { var b = cv.getBoundingClientRect(); var nx = e.clientX - b.left, ny = e.clientY - b.top; if (m.tx > -999) m.v = Math.min(1, m.v + Math.hypot(nx - m.tx, ny - m.ty) / 500); m.tx = nx; m.ty = ny; kick(); }
+var rect = null; function box() { if (!rect) rect = cv.getBoundingClientRect(); return rect; }
+function pm(e) { var b = box(); var nx = e.clientX - b.left, ny = e.clientY - b.top; if (m.tx > -999) m.v = Math.min(1, m.v + Math.hypot(nx - m.tx, ny - m.ty) / 500); m.tx = nx; m.ty = ny; kick(); }
 function pl() { m.tx = -9999; }
 host.addEventListener('pointermove', pm, { passive: true }); host.addEventListener('pointerleave', pl);
 var touch = { on: false, t: 0 };
-function tm(e) { var p = e.touches && e.touches[0]; if (!p) return; var b = cv.getBoundingClientRect(); m.tx = p.clientX - b.left; m.ty = p.clientY - b.top; m.v = Math.min(1, m.v + 0.15); touch.on = true; touch.t = performance.now(); kick(); }
+function tm(e) { var p = e.touches && e.touches[0]; if (!p) return; var b = box(); m.tx = p.clientX - b.left; m.ty = p.clientY - b.top; m.v = Math.min(1, m.v + 0.15); touch.on = true; touch.t = performance.now(); kick(); }
 host.addEventListener('touchstart', tm, { passive: true }); host.addEventListener('touchmove', tm, { passive: true });
 var lastY = window.scrollY;
 function sc() { var dy = Math.abs(window.scrollY - lastY); lastY = window.scrollY; if (running) m.v = Math.min(1, m.v + dy / 600); }
@@ -120,13 +122,15 @@ cv.classList.add('gl-on');
 var io = window.IntersectionObserver ? new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) start(); else stop(); }, { rootMargin: '100px' }) : null;
 if (io) io.observe(cv); else start();
 cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); stop(); cv.classList.add('gl-off'); });
-var api = { theme: function () { dark = isDark(); gl.uniform1f(U.D, dark); paintBg(); draw(); }, sync: function () { if (want()) start(); else { stop(); draw(); } }, destroy: function () { stop(); if (io) io.disconnect(); if (ro) ro.disconnect(); host.removeEventListener('pointermove', pm); host.removeEventListener('pointerleave', pl); host.removeEventListener('touchstart', tm); host.removeEventListener('touchmove', tm); window.removeEventListener('scroll', sc); } };
+var api = { theme: function () { dark = isDark(); gl.uniform1f(U.D, dark); paintBg(); draw(); }, sync: function () { if (want()) start(); else { stop(); draw(); } }, destroy: function () { stop(); if (io) io.disconnect(); if (ro) ro.disconnect(); host.removeEventListener('pointermove', pm); host.removeEventListener('pointerleave', pl); host.removeEventListener('touchstart', tm); host.removeEventListener('touchmove', tm); window.removeEventListener('scroll', sc); window.removeEventListener('scroll', dirty); window.removeEventListener('resize', dirty); } };
 return api;
 
 }
 function init() {
 var list = [];
-document.querySelectorAll('canvas.gl-ribbons').forEach(function (cv) { if (rm.matches) { return; } var g = makeGL(cv); if (g) list.push(g); });
+// Cada lienzo crea su contexto WebGL recién cuando se acerca a la pantalla
+var near = window.IntersectionObserver ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) return; near.unobserve(e.target); var g = makeGL(e.target); if (g) list.push(g); }); }, { rootMargin: '400px 0px' }) : null;
+document.querySelectorAll('canvas.gl-ribbons').forEach(function (cv) { if (rm.matches) { return; } if (near) near.observe(cv); else { var g = makeGL(cv); if (g) list.push(g); } });
 var sync = function () { list.forEach(function (g) { g.sync(); }); };
 if (rm.addEventListener) rm.addEventListener('change', function () { if (!list.length && !rm.matches) { document.querySelectorAll('canvas.gl-ribbons').forEach(function (cv) { var g = makeGL(cv); if (g) list.push(g); }); } sync(); });
 document.addEventListener('visibilitychange', sync);

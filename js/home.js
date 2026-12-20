@@ -95,11 +95,13 @@
   /* Borde vivo de las tarjetas */
   document.querySelectorAll('.glow-group').forEach(function (grp) {
     track(grp, function (x, y) {
-      grp.querySelectorAll('.glow').forEach(function (c) {
-        var b = c.getBoundingClientRect();
-        c.style.setProperty('--x', Math.round(x - b.left) + 'px');
-        c.style.setProperty('--y', Math.round(y - b.top) + 'px');
-      });
+      // primero todas las lecturas, después todas las escrituras (un solo cálculo de diseño)
+      var cards = grp.querySelectorAll('.glow'), boxes = [];
+      for (var i = 0; i < cards.length; i++) boxes.push(cards[i].getBoundingClientRect());
+      for (var j = 0; j < cards.length; j++) {
+        cards[j].style.setProperty('--x', Math.round(x - boxes[j].left) + 'px');
+        cards[j].style.setProperty('--y', Math.round(y - boxes[j].top) + 'px');
+      }
     });
   });
 
