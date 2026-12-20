@@ -137,6 +137,9 @@ h2 { font-family: var(--f-display); font-size: clamp(34px, 4.6vw, 60px); line-he
 .hero-copy { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 26px; padding: 40px 0 120px; }
 .hero-in { padding-bottom: 130px; }
 .pill { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px 0 8px; border-radius: 999px; border: 1px solid var(--ln); background: var(--sf); font-size: 14px; text-decoration: none; }
+.pl-short { display: none; }
+.br-m { display: none; }
+@media (max-width: 760px) { .pl-short { display: inline; } }
 .pill .ic { width: 18px; height: 18px; color: var(--ac); }
 .hero h1 { font-family: var(--f-display); font-weight: 700; font-size: clamp(46px, 7.4vw, 104px); line-height: 1.16; letter-spacing: -0.04em; }
 .rot { display: inline-block; position: relative; height: 1.2em; width: var(--w, auto); overflow: hidden; vertical-align: -0.2em; background: var(--mint); color: var(--dk); border-radius: 999px; padding: 0 .42em; line-height: 1.2; transition: width .55s var(--ease-nav); }
@@ -557,8 +560,24 @@ h2 { font-family: var(--f-display); font-size: clamp(34px, 4.6vw, 60px); line-he
 @media (max-width: 760px) {
   .svc-gl { top: 420px; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 20%, #000 85%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 20%, #000 85%, transparent); }
   .hero { padding-top: 64px; }
-  .hero-copy { padding: 18px 0 96px; gap: 22px; }
+  .hero > .wrap { padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); }
+  .hero-copy { min-height: calc(100svh - 64px); justify-content: center; padding: 20px 0 64px; gap: 30px; }
+  .hero h1 { font-size: 48px; line-height: 1.18; }
+  .br-m { display: inline; }
+  .lede { font-size: 16.5px; line-height: 1.65; max-width: 30ch; }
+  .lede-more { display: none; }
+  .pill { font-size: 13.5px; padding-right: 14px; white-space: nowrap; }
+  .pl-long { display: none; }
+  .ctas { flex-direction: column; align-items: stretch; width: 100%; max-width: 320px; gap: 14px; margin-top: 6px; }
+  .ctas .btn { justify-content: center; white-space: nowrap; padding-left: 20px; padding-right: 20px; font-size: 15.5px; }
   .page-hero { padding-top: 120px; }
+}
+@media (max-width: 370px) {
+  .hero > .wrap { padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+  .hero h1 { font-size: 42px; }
+  .pill { font-size: 12.5px; gap: 8px; padding-right: 12px; }
+  .pill .ic { display: none; }
+  .ctas .btn { font-size: 14.5px; padding-left: 16px; padding-right: 16px; }
 }
 /* Sin cursor, el borde vivo da la vuelta solo */
 @property --sweep { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
