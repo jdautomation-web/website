@@ -16,8 +16,13 @@
   var url = (CFG.chatEmbedUrl || '').trim();
   var satia = window.JD_SATIA, demosCfg = window.JD_DEMOS || {};
   if (url && satia && satia.isAllowedUrl(url)) {
-    [log, chips, form, resetBtn].forEach(function (n) { n.remove(); });
-    card.appendChild(satia.makeIframe(url, 'Chat con ' + (CFG.name || 'el agente de JD Agents'), demosCfg));
+    /* El embed ya trae cabecera, estado y reinicio: se quita el cromado local para no duplicarlo. */
+    var head = card.querySelector('.agent-head');
+    [head, log, chips, form].forEach(function (n) { if (n) n.remove(); });
+    var iframe = satia.makeIframe(url, 'Chat con ' + (CFG.name || 'el agente de JD Agents'), demosCfg);
+    iframe.setAttribute('loading', 'eager');
+    card.classList.add('is-live');
+    card.appendChild(iframe);
     return;
   }
 

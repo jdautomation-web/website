@@ -5,13 +5,12 @@
  * navegador: hace las preguntas de diagnóstico y recomienda un plan con js/plans.data.js.
  * No envía nada a ningún lado.
  *
- * Cuando exista el agente de ventas en Satia, pon aquí su vista compartida de solo chat:
- *   chatEmbedUrl: "https://satia.so/shared/view/<id>?embed=1&layout=fill&view=chat"
- * y la home lo embebe en su lugar (mismo sandbox y origen que las demos).
+ * Con la vista compartida de solo chat, la home embebe el agente real de Satia
+ * (mismo sandbox y origen que las demos).
  *
  * No pongas tokens, correos ni datos de clientes aquí.
  */
 window.JD_AGENT = {
-  chatEmbedUrl: "",
+  chatEmbedUrl: "https://satia.so/shared/view/e9aab59a9df45bc2fb0a638f?embed=1&layout=fill",
   name: "Agente de JD Agents"
 };
