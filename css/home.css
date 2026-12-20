@@ -515,8 +515,7 @@ h2 { font-family: var(--f-display); font-size: clamp(34px, 4.6vw, 60px); line-he
 .agent-form input:focus { outline: none; border-color: var(--mint); box-shadow: 0 0 0 4px var(--glow); }
 .agent-send { width: 48px; height: 48px; flex: none; border-radius: 50%; border: 0; background: var(--btn); color: var(--btn-tx); cursor: pointer; display: flex; align-items: center; justify-content: center; }
 .agent-card iframe { flex: 1 1 auto; width: 100%; height: 100%; min-height: 0; border: 0; display: block; background: var(--bg); }
-.agent-card.is-live { background: var(--bg); }
-[data-theme="light"] .agent-card.is-live { background: var(--c-ink); }
+.agent-card.is-live { background: var(--bg); border-color: var(--ln); }
 @media (max-width: 760px) {
   .agent-sec { padding: 88px 0 100px; }
   .agent-card { height: min(640px, calc(100svh - 96px)); min-height: 520px; border-radius: 24px; }
