@@ -515,7 +515,18 @@ h2 { font-family: var(--f-display); font-size: clamp(34px, 4.6vw, 60px); line-he
 .agent-form input:focus { outline: none; border-color: var(--mint); box-shadow: 0 0 0 4px var(--glow); }
 .agent-send { width: 48px; height: 48px; flex: none; border-radius: 50%; border: 0; background: var(--btn); color: var(--btn-tx); cursor: pointer; display: flex; align-items: center; justify-content: center; }
 .agent-card iframe { flex: 1 1 auto; width: 100%; height: 100%; min-height: 0; border: 0; display: block; background: var(--bg); }
-.agent-card.is-live { background: var(--bg); border-color: var(--ln); }
+/* Chat real de Satia: su interior es oscuro, así que la tarjeta va en tonos oscuros en los dos modos.
+   Su cabecera (con la X) queda recortada arriba; la que se ve es la nuestra. */
+.agent-card.is-live {
+  --tx: var(--c-mist); --mu: color-mix(in srgb, var(--c-mist) 50%, var(--c-sage)); --ln: color-mix(in srgb, var(--c-mint) 15%, var(--c-charcoal));
+  --satia-head: 58px;
+  background: var(--c-ink); color: var(--tx); border-color: color-mix(in srgb, var(--c-mint) 22%, var(--c-ink));
+}
+.agent-card.is-live .agent-head { position: relative; z-index: 1; background: var(--c-ink); }
+.av-logo { background: var(--c-charcoal); }
+.av-logo img { width: 26px; height: auto; display: block; }
+.agent-frame { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; background: var(--c-ink); }
+.agent-card .agent-frame iframe { position: absolute; left: 0; top: calc(-1 * var(--satia-head)); width: 100%; height: calc(100% + var(--satia-head)); border: 0; }
 @media (max-width: 760px) {
   .agent-sec { padding: 88px 0 100px; }
   .agent-card { height: min(640px, calc(100svh - 96px)); min-height: 520px; border-radius: 24px; }
