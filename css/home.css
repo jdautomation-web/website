@@ -520,7 +520,7 @@ h2 { font-family: var(--f-display); font-size: clamp(34px, 4.6vw, 60px); line-he
 .agent-card.is-live {
   --satia-head: 62px;
   /* Caja de texto de Satia, medida en su chat: márgenes, alto y radio */
-  --satia-box-x: 13px; --satia-box-b: 11px; --satia-box-h: 86px; --satia-box-r: 22px;
+  --satia-box-x: 14px; --satia-box-b: 14px; --satia-box-h: 81px; --satia-box-r: 22px;
   --chat-bg: var(--c-ink);
   background: var(--chat-bg); color: var(--tx); border-color: var(--ln);
 }
@@ -529,16 +529,18 @@ h2 { font-family: var(--f-display); font-size: clamp(34px, 4.6vw, 60px); line-he
    llevarlo a claro (el fondo verde bosque queda en niebla y el texto blanco en verde oscuro). */
 [data-theme="light"] .agent-card.is-live { --chat-bg: color-mix(in srgb, var(--c-mist) 93%, var(--c-sage)); }
 [data-theme="light"] .agent-card .agent-frame iframe { filter: invert(1) hue-rotate(180deg); }
-/* El filtro deja negra la caja de texto (Satia la pinta blanca). Una capa encima, que no recibe
-   toques, le vuelve a aplicar el mismo filtro a lo que tiene detrás: la caja recupera su blanco
-   y el borde de 2 px que sobra queda en verde bosque, como un contorno. */
-.agent-frame::after { content: none; }
-[data-theme="light"] .agent-card.is-live .agent-frame::after {
-  content: ""; position: absolute; pointer-events: none; z-index: 1;
-  left: calc(var(--satia-box-x) - 2px); right: calc(var(--satia-box-x) - 2px); bottom: calc(var(--satia-box-b) - 2px);
-  height: calc(var(--satia-box-h) + 4px); border-radius: calc(var(--satia-box-r) + 2px);
-  -webkit-backdrop-filter: invert(1) hue-rotate(180deg); backdrop-filter: invert(1) hue-rotate(180deg);
+/* Caja de texto de Satia (siempre blanca). Dos capas encima que no reciben toques:
+   ::before le invierte lo que tiene detrás y ::after (solo en oscuro) la tiñe con el verde carbón.
+   - Oscuro: blanco → negro → carbón, con el texto claro.
+   - Claro: el chat ya va invertido, así que ::before la devuelve a blanco. */
+.agent-card.is-live .agent-frame::before, .agent-card.is-live .agent-frame::after {
+  content: ""; position: absolute; pointer-events: none;
+  left: var(--satia-box-x); right: var(--satia-box-x); bottom: var(--satia-box-b);
+  height: var(--satia-box-h); border-radius: var(--satia-box-r);
 }
+.agent-card.is-live .agent-frame::before { z-index: 1; -webkit-backdrop-filter: invert(1) hue-rotate(180deg); backdrop-filter: invert(1) hue-rotate(180deg); box-shadow: 0 0 0 1px var(--ln); }
+.agent-card.is-live .agent-frame::after { z-index: 2; background: var(--c-charcoal); mix-blend-mode: screen; }
+[data-theme="light"] .agent-card.is-live .agent-frame::after { content: none; }
 .av-logo { background: var(--c-charcoal); }
 [data-theme="light"] .av-logo { background: var(--c-ink); }
 .av-logo img { width: 26px; height: auto; display: block; }
