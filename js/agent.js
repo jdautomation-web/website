@@ -50,7 +50,8 @@
 
     /* Saludo en medio del chat antes de escribir, como en los asistentes de IA. Es nuestro (va
        encima del iframe y no recibe toques) y se va en cuanto la persona entra al chat: al tocar
-       el iframe, la página pierde el foco. Si ya conversó, no vuelve a salir hasta reiniciar. */
+       el iframe, la página pierde el foco. No vuelve en esta visita (sessionStorage): Satia borra la
+       conversación con el tiempo, así que en una visita nueva el saludo vuelve a salir. */
     var HELLO_KEY = 'jd-agent-hello-off';
     var hello = document.createElement('div');
     hello.className = 'agent-hello';
@@ -62,9 +63,9 @@
     frame.appendChild(hello);
     function helloOff() {
       hello.classList.add('is-off');
-      try { localStorage.setItem(HELLO_KEY, '1'); } catch (e) {}
+      try { sessionStorage.setItem(HELLO_KEY, '1'); } catch (e) {}
     }
-    try { if (localStorage.getItem(HELLO_KEY) === '1') hello.classList.add('is-off'); } catch (e) {}
+    try { localStorage.removeItem(HELLO_KEY); if (sessionStorage.getItem(HELLO_KEY) === '1') hello.classList.add('is-off'); } catch (e) {}
     window.addEventListener('blur', function () {
       setTimeout(function () { if (document.activeElement === iframe) helloOff(); }, 0);
     });
@@ -86,7 +87,7 @@
     if (resetBtn) resetBtn.addEventListener('click', function () {
       if (resetLock) return;
       hello.classList.remove('is-off');
-      try { localStorage.removeItem(HELLO_KEY); } catch (e) {}
+      try { sessionStorage.removeItem(HELLO_KEY); } catch (e) {}
       resetLock = 1;
       var sent = false;
       try {
