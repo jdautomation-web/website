@@ -520,7 +520,10 @@ h2 { font-family: var(--f-display); font-size: clamp(34px, 4.6vw, 60px); line-he
 .agent-card.is-live {
   --satia-head: 62px;
   /* Caja de texto de Satia, medida en su chat: márgenes, alto y radio */
-  --satia-box-x: 13.5px; --satia-box-b: 13.5px; --satia-box-h: 87.5px; --satia-box-r: 20.5px;
+  --satia-box-x: 14px; --satia-box-b: 14px; --satia-box-h: 86.5px; --satia-box-r: 20px;
+  /* La capa va 3 px por dentro de la caja real y un anillo del color del chat tapa el borde:
+     así no se asoma nada aunque la caja de Satia se corra un par de píxeles. */
+  --satia-box-in: 3px; --satia-box-ring: 9px;
   --chat-bg: var(--c-ink);
   background: var(--chat-bg); color: var(--tx); border-color: var(--ln);
 }
@@ -539,11 +542,12 @@ h2 { font-family: var(--f-display); font-size: clamp(34px, 4.6vw, 60px); line-he
    - Claro: el chat ya va invertido, así que ::before la devuelve a blanco. */
 .agent-card.is-live .agent-frame::before, .agent-card.is-live .agent-frame::after {
   content: ""; position: absolute; pointer-events: none;
-  left: var(--satia-box-x); right: var(--satia-box-x); bottom: var(--satia-box-b);
-  height: var(--satia-box-h); border-radius: var(--satia-box-r);
+  left: calc(var(--satia-box-x) + var(--satia-box-in)); right: calc(var(--satia-box-x) + var(--satia-box-in));
+  bottom: calc(var(--satia-box-b) + var(--satia-box-in));
+  height: calc(var(--satia-box-h) - 2 * var(--satia-box-in)); border-radius: calc(var(--satia-box-r) - var(--satia-box-in));
 }
-.agent-card.is-live .agent-frame::before { z-index: 1; -webkit-backdrop-filter: invert(1) hue-rotate(180deg); backdrop-filter: invert(1) hue-rotate(180deg); }
-.agent-card.is-live .agent-frame::after { z-index: 2; background: var(--c-charcoal); mix-blend-mode: screen; }
+.agent-card.is-live .agent-frame::before { z-index: 1; -webkit-backdrop-filter: invert(1) hue-rotate(180deg); backdrop-filter: invert(1) hue-rotate(180deg); box-shadow: 0 0 0 var(--satia-box-ring) var(--chat-bg); outline: 4px solid var(--chat-bg); outline-offset: -2px; }
+.agent-card.is-live .agent-frame::after { z-index: 2; background: var(--c-charcoal) padding-box; border: 2.5px solid transparent; mix-blend-mode: screen; box-sizing: border-box; }
 [data-theme="light"] .agent-card.is-live .agent-frame::after { content: none; }
 .av-logo { background: var(--c-charcoal); }
 [data-theme="light"] .av-logo { background: var(--c-ink); }
