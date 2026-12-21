@@ -546,9 +546,13 @@ h2 { font-family: var(--f-display); font-size: clamp(34px, 4.6vw, 60px); line-he
   bottom: calc(var(--satia-box-b) + var(--satia-box-in));
   height: calc(var(--satia-box-h) - 2 * var(--satia-box-in)); border-radius: calc(var(--satia-box-r) - var(--satia-box-in));
 }
-.agent-card.is-live .agent-frame::before { z-index: 1; -webkit-backdrop-filter: invert(1) hue-rotate(180deg); backdrop-filter: invert(1) hue-rotate(180deg); box-shadow: 0 0 0 var(--satia-box-ring) var(--chat-bg); outline: 4px solid var(--chat-bg); outline-offset: -2px; }
+/* Satia escribe la letra casi blanca (~#ECF0EB) sobre su caja blanca: casi no se ve. Como la letra es
+   apenas más oscura que la caja, el filtro invierte y multiplica esa diferencia (brightness 12):
+   oscuro → caja carbón y letra clara; claro → caja blanca y letra oscura. */
+.agent-card.is-live .agent-frame::before { z-index: 1; -webkit-backdrop-filter: grayscale(1) invert(1) brightness(12); backdrop-filter: grayscale(1) invert(1) brightness(12); box-shadow: 0 0 0 var(--satia-box-ring) var(--chat-bg); outline: 4px solid var(--chat-bg); outline-offset: -2px; }
 .agent-card.is-live .agent-frame::after { z-index: 2; background: var(--c-charcoal) padding-box; border: 2.5px solid transparent; mix-blend-mode: screen; box-sizing: border-box; }
 [data-theme="light"] .agent-card.is-live .agent-frame::after { content: none; }
+[data-theme="light"] .agent-card.is-live .agent-frame::before { -webkit-backdrop-filter: grayscale(1) brightness(12) invert(1); backdrop-filter: grayscale(1) brightness(12) invert(1); }
 .av-logo { background: var(--c-charcoal); }
 [data-theme="light"] .av-logo { background: var(--c-ink); }
 .av-logo img { width: 26px; height: auto; display: block; }
