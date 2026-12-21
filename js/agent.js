@@ -47,8 +47,32 @@
     frame.appendChild(iframe);
     card.classList.add('is-live');
     card.appendChild(frame);
-    /* Empezar de nuevo: recarga el chat. */
-    if (resetBtn) resetBtn.addEventListener('click', function () { iframe.src = themedUrl(url); });
+    /* Empezar de nuevo: el iframe de Satia guarda otro iframe srcdoc con el chat.
+       Recargar solo la URL de fuera no basta: Satia recupera la conversación.
+       Se pide el reinicio al iframe interno y, por si esa vista aún no escucha,
+       se recarga el embed un momento después. '*' porque el srcdoc tiene origen opaco. */
+    var resetLock = 0;
+    function reloadChat() { iframe.src = themedUrl(url); }
+    function unlockAfterLoad() {
+      var token = resetLock;
+      function done() {
+        iframe.removeEventListener('load', done);
+        if (resetLock === token) resetLock = 0;
+      }
+      iframe.addEventListener('load', done);
+      setTimeout(done, 4000);
+    }
+    if (resetBtn) resetBtn.addEventListener('click', function () {
+      if (resetLock) return;
+      resetLock = 1;
+      var sent = false;
+      try {
+        iframe.contentWindow.frames[0].postMessage({ type: 'jd:agent-reset' }, '*');
+        sent = true;
+      } catch (e) {}
+      if (!sent) { unlockAfterLoad(); reloadChat(); return; }
+      resetLock = setTimeout(function () { unlockAfterLoad(); reloadChat(); }, 700);
+    });
     /* Si el visitante cambia de modo, se le avisa al chat sin recargarlo (para no borrar la conversación). */
     new MutationObserver(function () {
       var t = theme();
