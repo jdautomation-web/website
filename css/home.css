@@ -536,12 +536,28 @@ h2 { font-family: var(--f-display); font-size: clamp(34px, 4.6vw, 60px); line-he
    llevarlo a claro (el fondo verde bosque queda en niebla y el texto blanco en verde oscuro). */
 [data-theme="light"] .agent-card.is-live { --chat-bg: color-mix(in srgb, var(--c-mist) 93%, var(--c-sage)); }
 [data-theme="light"] .agent-card .agent-frame iframe { filter: invert(1) hue-rotate(180deg); }
-/* Antes había dos capas sobre la caja de texto de Satia para recolorearla, pero el navegador no
-   las actualiza cuando el chat cambia por dentro y el texto que se escribía no se veía. Se quitaron. */
+/* Caja de texto de Satia (siempre blanca). Dos capas encima que no reciben toques:
+   ::before le invierte lo que tiene detrás y ::after (solo en oscuro) la tiñe con el verde carbón.
+   - Oscuro: blanco → negro → carbón, con el texto claro.
+   - Claro: el chat ya va invertido, así que ::before la devuelve a blanco. */
+.agent-card.is-live .agent-frame::before, .agent-card.is-live .agent-frame::after {
+  content: ""; position: absolute; pointer-events: none;
+  left: calc(var(--satia-box-x) + var(--satia-box-in)); right: calc(var(--satia-box-x) + var(--satia-box-in));
+  bottom: calc(var(--satia-box-b) + var(--satia-box-in));
+  height: calc(var(--satia-box-h) - 2 * var(--satia-box-in)); border-radius: calc(var(--satia-box-r) - var(--satia-box-in));
+}
+.agent-card.is-live .agent-frame::before { z-index: 1; -webkit-backdrop-filter: invert(1) hue-rotate(180deg); backdrop-filter: invert(1) hue-rotate(180deg); box-shadow: 0 0 0 var(--satia-box-ring) var(--chat-bg); outline: 4px solid var(--chat-bg); outline-offset: -2px; }
+.agent-card.is-live .agent-frame::after { z-index: 2; background: var(--c-charcoal) padding-box; border: 2.5px solid transparent; mix-blend-mode: screen; box-sizing: border-box; }
+[data-theme="light"] .agent-card.is-live .agent-frame::after { content: none; }
 .av-logo { background: var(--c-charcoal); }
 [data-theme="light"] .av-logo { background: var(--c-ink); }
 .av-logo img { width: 26px; height: auto; display: block; }
 .agent-frame { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; background: var(--chat-bg); }
+/* Satia pinta su caja de texto de blanco pero deja el color de la letra al navegador. Con la página
+   en modo oscuro (color-scheme: dark) el iframe lo hereda y la letra sale blanca sobre blanco. Se
+   fija el esquema claro solo para el iframe: la letra sale oscura, y el resto del chat no cambia
+   porque Satia lo pinta con sus propios colores. */
+.agent-card .agent-frame iframe { color-scheme: light; }
 .agent-card .agent-frame iframe { position: absolute; left: 0; top: calc(-1 * var(--satia-head)); width: 100%; height: calc(100% + var(--satia-head)); border: 0; }
 @media (max-width: 760px) {
   .agent-sec { padding: 88px 0 100px; }
