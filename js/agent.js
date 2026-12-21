@@ -28,18 +28,10 @@
       bg: v('--bg'), surface: v('--sf'), text: v('--tx'), muted: v('--mu'), border: v('--ln'), accent: v('--btn'), accentText: v('--btn-tx')
     };
   }
-  /* Parámetros de tema en la URL del embed. Satia ignora los que no reconozca. */
-  function themedUrl(u) {
-    try {
-      var t = theme(), q = new URL(u);
-      q.searchParams.set('theme', t.theme);
-      q.searchParams.set('bg', t.bg); q.searchParams.set('surface', t.surface); q.searchParams.set('text', t.text);
-      q.searchParams.set('muted', t.muted); q.searchParams.set('border', t.border);
-      q.searchParams.set('accent', t.accent); q.searchParams.set('accentText', t.accentText);
-      q.searchParams.set('font', 'Inter');
-      return q.toString();
-    } catch (e) { return u; }
-  }
+  /* Antes se le pasaban a Satia colores por la URL (text, bg, accent…). No cambiaba el chat, pero al
+     parecer sí tomaba "text" para el texto que se escribe: claro sobre su caja blanca, invisible.
+     Se le pasa solo el enlace original. */
+  function themedUrl(u) { return u; }
 
   /* ---- Agente real de Satia, si está configurado ---- */
   var url = (CFG.chatEmbedUrl || '').trim();
