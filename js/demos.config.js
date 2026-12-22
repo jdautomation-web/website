@@ -8,6 +8,10 @@
  * Si una URL queda vacía, la página muestra un estado de carga elegante
  * (no un iframe roto).
  *
+ * views: vistas de Satia para la sección «Lo que hizo el agente» de cada demo
+ *   (agenda, pedidos, tableros). Pon la URL de la vista compartida con ?embed=1.
+ *   Mientras una quede vacía, la demo muestra su maqueta con datos de demostración.
+ *
  * No pongas tokens, emails ni datos de pacientes aquí.
  */
 window.JD_DEMOS = {
@@ -38,6 +42,7 @@ window.JD_DEMOS = {
       staffUrl: "https://satia.so/views/agenda-del-dia-piel-clara",
       staffLabel: "Acceso consultorio",
       postMessageEvent: "piel_clara_horario",
+      views: { agenda: "", resumen: "" },
       features: [
         "Agenda una cita conversando con Laura",
         "Correo de confirmación automático",
@@ -65,6 +70,7 @@ window.JD_DEMOS = {
       chatEmbedUrl:
         "https://satia.so/shared/view/588334915c801bd9b97bf800?embed=1&layout=fill",
       availabilityEmbedUrl: "",
+      views: { pedidos: "", stock: "", resumen: "" },
       staffUrl: "",
       staffLabel: "",
       postMessageEvent: "",
@@ -95,6 +101,7 @@ window.JD_DEMOS = {
       chatEmbedUrl:
         "https://satia.so/shared/view/88ace9a4db372d383ac3b0f3?embed=1&layout=fill",
       availabilityEmbedUrl: "",
+      views: { visitas: "", clientes: "", resumen: "" },
       staffUrl: "",
       staffLabel: "",
       postMessageEvent: "",

@@ -27,7 +27,9 @@
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="assets/favicon.svg" />
     <link rel="stylesheet" href="../../css/fonts.css" />
-    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="../../css/demo-views.css?v=20270131" />
+    <link rel="stylesheet" href="css/styles.css?v=20270131" />
+    <link rel="stylesheet" href="css/redesign.css?v=20270131" />
     <link rel="stylesheet" href="../../css/colors.css?v=20261227" />
     <link rel="stylesheet" href="../../css/jd-ribbon.css?v=20261227" />
   </head>
@@ -53,11 +55,10 @@
         </a>
 
         <nav class="nav-primary" aria-label="Principal">
+          <a href="#hecho" data-scroll>Lo que hace Laura</a>
           <a href="#servicios" data-scroll>Servicios</a>
           <a href="#especialistas" data-scroll>Especialistas</a>
-          <a href="#como-funciona" data-scroll>Cómo funciona</a>
           <a href="#disponibilidad" data-scroll>Disponibilidad</a>
-          <a href="#ubicacion" data-scroll>Ubicación</a>
           <a href="#preguntas" data-scroll>Preguntas</a>
         </nav>
 
@@ -80,36 +81,93 @@
     </div>
 
     <main id="contenido">
-      <section id="inicio" class="container hero">
-        <div class="rv" data-reveal>
-          <h1 class="font-display">Tu cita de dermatología, en minutos</h1>
-          <p class="hero-lead">
-            Consultorio de dermatología clínica y estética en Bogotá. Escríbele a Laura, nuestra
-            asistente virtual de agenda: te muestra horarios reales, te propone especialista y deja
-            tu cita lista, sin llamadas ni formularios largos.
-          </p>
-          <div class="hero-actions">
-            <button type="button" class="btn btn-primary btn-lg" data-open-chat>
-              Agenda con Laura
-            </button>
-            <a href="#servicios" class="btn btn-secondary btn-lg" data-scroll
-              >Ver servicios y precios</a
-            >
-          </div>
-          <p class="hero-address">Calle 100 #19-20, consultorio 502, Bogotá</p>
-        </div>
-
-        <div class="hero-visual rv" data-reveal>
-          <svg class="hero-illustration" viewBox="0 0 440 460" role="img" aria-label="Gotero, crema y hojas sobre una repisa, con una cita confirmada para el martes 14 a las 10:00" preserveAspectRatio="xMidYMid slice"><rect width="440" height="460" fill="#F3E5DC"/><circle cx="370" cy="80" r="52" fill="#E8D3C6"/><g transform="translate(140 60) scale(.75)"><path d="M90 560 V190 a130 130 0 0 1 260 0 V560 Z" fill="#E4ECE8"/><g transform="rotate(-28 150 330)"><path d="M150 330 C98 273.0 108.4 178.0 150 140 C191.6 178.0 202 273.0 150 330 Z" fill="#2F5D50"/><path d="M150 326 V150" stroke="#FAF8F5" stroke-width="1.6" opacity=".55" stroke-linecap="round"/></g><g transform="rotate(24 290 330)"><path d="M290 330 C244 279.0 253.2 194.0 290 160 C326.8 194.0 336 279.0 290 330 Z" fill="#7FA392"/><path d="M290 326 V170" stroke="#FAF8F5" stroke-width="1.6" opacity=".55" stroke-linecap="round"/></g><g transform="rotate(-4 220 320)"><path d="M220 320 C180 254.0 188.0 144.0 220 100 C252.0 144.0 260 254.0 220 320 Z" fill="#234A40"/><path d="M220 316 V110" stroke="#FAF8F5" stroke-width="1.6" opacity=".55" stroke-linecap="round"/></g><g transform="rotate(-55 110 360)"><path d="M110 360 C80 327.0 86.0 272.0 110 250 C134.0 272.0 140 327.0 110 360 Z" fill="#7FA392"/><path d="M110 356 V260" stroke="#FAF8F5" stroke-width="1.6" opacity=".55" stroke-linecap="round"/></g><g transform="rotate(52 330 350)"><path d="M330 350 C300 314.0 306.0 254.0 330 230 C354.0 254.0 360 314.0 330 350 Z" fill="#2F5D50"/><path d="M330 346 V240" stroke="#FAF8F5" stroke-width="1.6" opacity=".55" stroke-linecap="round"/></g><rect x="60" y="352" width="320" height="16" rx="8" fill="#FAF8F5"/><rect x="60" y="364" width="320" height="10" rx="5" fill="#E8D3C6"/><rect x="132" y="262" width="56" height="90" rx="14" fill="#B97A4E"/><rect x="140" y="272" width="10" height="58" rx="5" fill="#fff" opacity=".35"/><rect x="138" y="296" width="44" height="34" rx="4" fill="#FAF8F5"/><path d="M146 308 h28 M146 318 h20" stroke="#2F5D50" stroke-width="2.5" stroke-linecap="round"/><rect x="146" y="238" width="28" height="26" rx="4" fill="#1B2724"/><path d="M151 238 c0 -26 18 -26 18 0" fill="#1B2724"/><rect x="214" y="306" width="84" height="46" rx="10" fill="#fff"/><rect x="208" y="292" width="96" height="20" rx="8" fill="#2F5D50"/><path d="M228 330 h56" stroke="#E8D3C6" stroke-width="3" stroke-linecap="round"/><circle cx="256" cy="330" r="0" /><path d="M318 352 v-66 a8 8 0 0 1 8 -8 h22 a8 8 0 0 1 8 8 v66 z" fill="#FAF8F5" stroke="#E8D3C6" stroke-width="2"/><rect x="322" y="268" width="30" height="12" rx="3" fill="#7FA392"/><path d="M328 300 h18 M328 310 h12" stroke="#7FA392" stroke-width="2.5" stroke-linecap="round"/></g><g class="appt" transform="translate(-226 -100)"><rect x="250" y="150" width="160" height="78" rx="16" fill="#fff"/><rect x="266" y="166" width="38" height="44" rx="9" fill="#E4ECE8"/><text x="285" y="182" text-anchor="middle" font-size="10" font-weight="700" fill="#2F5D50" font-family="Figtree, system-ui, sans-serif">MAR</text><text x="285" y="202" text-anchor="middle" font-size="18" font-weight="700" fill="#1B2724" font-family="Figtree, system-ui, sans-serif">14</text><text x="316" y="184" font-size="12.5" font-weight="700" fill="#1B2724" font-family="Figtree, system-ui, sans-serif">10:00 a. m.</text><text x="316" y="202" font-size="11" fill="#56625d" font-family="Figtree, system-ui, sans-serif">Valoración</text><circle cx="392" cy="166" r="11" fill="#2F5D50"/><path d="M386.5 166 l4 4 l7 -8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g><circle cx="64" cy="96" r="4" fill="#2F5D50" opacity=".6"/><circle cx="392" cy="300" r="5" fill="#2F5D50"/></svg>
-
-          <div class="status-card">
+      <section id="inicio" class="hero-x">
+        <div class="hx-card">
+          <p class="hx-word" aria-hidden="true">Piel Clara</p>
+          <figure class="hx-still">
+            <img src="assets/img/productos.webp" alt="Frasco gotero, crema y toalla verde sobre piedra clara con hojas de eucalipto" width="1024" height="768" fetchpriority="high" decoding="async" />
+          </figure>
+          <span class="hx-tag t1"><span class="hx-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Horarios reales</span>
+          <span class="hx-tag t2"><span class="hx-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg></span>Confirmación por correo</span>
+          <span class="hx-tag t3"><span class="hx-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Cambios con 12 horas</span>
+          <div class="hx-bottom">
+            <div class="hx-copy">
+              <p class="hx-kicker">Dermatología clínica y estética · Bogotá</p>
+              <h1 class="font-display">Tu cita de dermatología, en minutos</h1>
+              <p class="hero-lead">Escríbele a Laura, nuestra asistente de agenda: te muestra horarios reales, te propone especialista y deja tu cita lista, sin llamadas ni formularios largos.</p>
+              <div class="hero-actions">
+                <button type="button" class="btn btn-primary btn-lg" data-open-chat>Agenda con Laura</button>
+                <a href="#servicios" class="btn btn-secondary btn-lg" data-scroll>Ver servicios y precios</a>
+              </div>
+            </div>
+            <div class="hx-side">
+              <div class="status-card">
             <div class="status-row">
               <span id="pc-open-dot" class="status-dot" aria-hidden="true"></span>
               <span id="pc-open-label">Consultorio</span>
             </div>
             <p id="pc-open-note" class="status-note">Horario de atención en hora de Bogotá.</p>
             <dl class="status-hours" id="pc-status-hours"></dl>
+            </div>
+              <p class="hero-address">Calle 100 #19-20, consultorio 502, Bogotá</p>
+            </div>
           </div>
+        </div>
+      </section>
+
+      <section id="hecho" class="section done-pc">
+        <div class="container">
+          <div class="split-head">
+            <div><p class="eyebrow-pc">Lo que hizo Laura</p><h2 class="section-title">La agenda se llena sola, y bien.</h2></div>
+            <p class="section-lead">Laura agenda, confirma por correo y avisa cuando alguien cancela. Esto es lo que ve el consultorio al empezar el día.</p>
+          </div>
+          <div class="dv" data-demo="piel-clara">
+            <div class="dv-shell">
+              <div class="dv-bar">
+                <span class="dv-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <div class="dv-tabs" role="tablist" aria-label="Vistas del consultorio">
+                  <button type="button" class="dv-tab" role="tab" data-view="agenda" aria-selected="true">Agenda del día</button>
+                  <button type="button" class="dv-tab" role="tab" data-view="resumen" aria-selected="false">Resumen del día</button>
+                </div>
+                <span class="dv-live">Actualizado por Laura</span>
+              </div>
+              <div class="dv-panel" role="tabpanel" data-view="agenda" aria-label="Agenda del día">
+                <div class="dv-mock">
+                  <div class="dv-head"><h4>Agenda de hoy</h4><small>Por especialista · hora de Bogotá</small></div>
+                  <div class="dv-cols">
+                    <div class="dv-col"><h5>Dra. Morales · clínica</h5><div class="dv-slot"><b>8:00 a. m. · Valoración de primera vez</b><small>Paciente M. R. · confirmada por correo</small></div><div class="dv-slot"><b>9:00 a. m. · Control de acné</b><small>Paciente J. C. · confirmada</small></div><div class="dv-slot free"><b>10:00 a. m.</b><small>Libre · se liberó por cancelación</small></div></div>
+                    <div class="dv-col"><h5>Dra. Ríos · estética</h5><div class="dv-slot"><b>8:30 a. m. · Limpieza facial</b><small>Paciente A. G. · confirmada</small></div><div class="dv-slot"><b>11:00 a. m. · Seguimiento estético</b><small>Paciente L. P. · reprogramada</small></div></div>
+                    <div class="dv-col"><h5>Dra. Vega · procedimientos</h5><div class="dv-slot"><b>2:00 p. m. · Evaluación de manchas</b><small>Paciente S. T. · confirmada</small></div><div class="dv-slot free"><b>3:30 p. m.</b><small>Libre</small></div></div>
+                  </div>
+                </div>
+                <span class="dv-mock-tag">Maqueta · datos de demostración</span>
+              </div>
+              <div class="dv-panel" role="tabpanel" data-view="resumen" aria-label="Resumen del día" hidden>
+                <div class="dv-mock">
+                  <div class="dv-head"><h4>Resumen del día</h4><small>Le llega al consultorio al cierre</small></div>
+                  <div class="dv-kpis">
+                    <div class="dv-kpi"><small>Citas agendadas por Laura</small><b>11</b><em>7 de primera vez</em></div>
+                    <div class="dv-kpi"><small>Confirmaciones enviadas</small><b>11</b><em>por correo</em></div>
+                    <div class="dv-kpi"><small>Reprogramadas a tiempo</small><b>2</b><em>con más de 12 horas</em></div>
+                    <div class="dv-kpi"><small>Pasadas al equipo</small><b>1</b><em>pregunta médica</em></div>
+                  </div>
+                  <div class="dv-split">
+                    <div><h5 class="dv-sub">Citas por día de la semana</h5><div class="dv-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+                    <div class="dv-col"><h5>Para mañana</h5><div class="dv-slot"><b>3 recordatorios</b><small>Salen a las 8:00 a. m.</small></div><div class="dv-slot"><b>1 cupo libre</b><small>Dra. Morales · 10:00 a. m.</small></div></div>
+                  </div>
+                </div>
+                <span class="dv-mock-tag">Maqueta · datos de demostración</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="container section place">
+        <div class="place-grid">
+          <figure class="place-photo big"><img src="assets/img/recepcion.webp" alt="Recepción del consultorio con mostrador de madera clara, plantas y espejo redondo" width="1024" height="768" loading="lazy" decoding="async" /><figcaption>Recepción · Calle 100, piso 5</figcaption></figure>
+          <div class="place-card"><span class="hx-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/></svg></span><h3 class="font-display">Un consultorio tranquilo, sin filas.</h3><p>Llegas a tu hora: Laura agenda solo en los cupos libres de cada especialista y te confirma por correo.</p><button type="button" class="btn btn-primary" data-open-chat>Agenda con Laura</button></div>
+          <figure class="place-photo"><img src="assets/img/tratamiento.webp" alt="Sala de procedimientos con camilla, lámpara de aumento y carrito con productos" width="1024" height="768" loading="lazy" decoding="async" /><figcaption>Sala de procedimientos</figcaption></figure>
         </div>
       </section>
 
@@ -298,6 +356,7 @@
           publicamos datos de pacientes.
         </p>
       </div>
+          <p class="footer-word" aria-hidden="true">Piel Clara</p>
     </footer>
 
     <button
@@ -356,10 +415,11 @@
     </div>
 
     <script src="../../js/access.js"></script>
-    <script src="../../js/demos.config.js"></script>
+    <script src="../../js/demos.config.js?v=20270131"></script>
     <script src="../../js/satia-embed.js"></script>
     <script src="js/config.js"></script>
+    <script src="../../js/demo-views.js?v=20270131" defer></script>
     <script src="js/data.js"></script>
-    <script src="js/main.js" defer></script>
+    <script src="js/main.js?v=20270131" defer></script>
   </body>
 </html>
