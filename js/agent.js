@@ -70,13 +70,16 @@
         return '<filter id="' + id + '" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">' +
           '<feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .2126 .7152 .0722 0 0"/>' +
           '<feComponentTransfer result="bright"><feFuncA type="discrete" tableValues="' + lumTable + '"/></feComponentTransfer>' +
-          /* apertura: borra lo delgado (letra de los mensajes, bordes de las sugerencias, scroll) */
-          '<feMorphology operator="erode" radius="3"/><feMorphology operator="dilate" radius="3" result="open"/>' +
-          /* cierre: rellena los huecos dentro de la caja (texto gris de ayuda y botón de enviar), así el
-             recoloreo es continuo y los bordes del botón y las letras quedan suaves */
-          '<feMorphology operator="dilate" radius="22"/><feMorphology operator="erode" radius="22"/>' +
-          /* el cierre se come lo que queda a menos de 22 px del borde de la capa: se devuelve con la apertura */
-          '<feComposite in2="open" operator="over"/>' +
+          /* 1. cierre horizontal: rellena, fila por fila, los huecos de la caja (texto gris de ayuda y
+                botón de enviar). Cerca de los bordes de la capa se come unos px: se devuelven. */
+          '<feMorphology operator="dilate" radius="22 0"/><feMorphology operator="erode" radius="22 0"/>' +
+          '<feComposite in2="bright" operator="over"/>' +
+          /* 2. solo filas que ocupan casi todo el ancho (la caja mide 260 px o más): descarta las
+                sugerencias de Satia, también la que tiene el mouse encima y se pinta clara */
+          '<feMorphology operator="erode" radius="120 0"/><feMorphology operator="dilate" radius="120 0"/>' +
+          /* 3. y solo lo que mide 41 px o más de alto (la caja, 86 px o más): descarta las líneas de
+                texto de los mensajes, que en el paso 1 quedan como franjas */
+          '<feMorphology operator="erode" radius="0 20"/><feMorphology operator="dilate" radius="0 20"/>' +
           /* el borde de 2 px (antialias de la caja) va con el tono plano del anillo */
           '<feMorphology operator="erode" radius="2" result="box"/>' +
           '<feMorphology in="box" operator="dilate" radius="5" result="box2"/>' +
@@ -94,10 +97,11 @@
           '<feFuncG type="linear" slope="' + (1 - tint[1]) + '" intercept="' + tint[1] + '"/>' +
           '<feFuncB type="linear" slope="' + (1 - tint[2]) + '" intercept="' + tint[2] + '"/></feComponentTransfer>' +
           '<feOffset result="soft"/>' +
-          /* contraste de cada píxel frente a la caja (0 = caja), su máximo a 2 px, y de ahí la mezcla */
+          /* contraste de cada píxel frente a la caja (0 = caja), su máximo a 2 px, y de ahí la mezcla:
+             la letra de Satia queda por debajo de 0.09; el botón gris (sin texto) ya pasa de 0.14 */
           '<feColorMatrix in="SourceGraphic" type="matrix" values="' + l + l + l + '0 0 0 0 1"/>' +
           '<feMorphology operator="dilate" radius="2"/>' +
-          '<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 8 0 0 0 -.96" result="mix"/>' +
+          '<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 20 0 0 0 -1.8" result="mix"/>' +
           '<feComposite in="soft" in2="mix" operator="in"/><feComposite in2="hard" operator="over"/>' +
           '<feComposite in2="box" operator="in" result="inbox"/>' +
           '<feFlood flood-color="' + flood + '"/><feComposite in2="box2" operator="in" result="ring"/>' +
