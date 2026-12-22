@@ -16,7 +16,7 @@
     />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="../../css/fonts.css" />
-    <link rel="stylesheet" href="../../css/demo-views.css?v=20270133" />
+    <link rel="stylesheet" href="../../css/demo-views.css?v=20270134" />
     <link rel="stylesheet" href="css/styles.css?v=20270133" />
     <link rel="stylesheet" href="../../css/colors.css?v=20261227" />
     <link rel="stylesheet" href="../../css/jd-ribbon.css?v=20261227" />
@@ -79,58 +79,22 @@
         <div class="wrap">
           <div class="split-head">
             <div><p class="kicker">Lo que hizo Mateo</p><h2>Cada conversación termina en una visita o en un no claro.</h2></div>
-            <p class="section-lead">Mateo califica, propone horarios con asesores reales y deja todo anotado. Esto es lo que ve el equipo de Casa Norte.</p>
+            <p class="section-lead">Mateo califica, propone horarios con asesores reales y deja todo anotado. El panel se actualiza en vivo: visitas y clientes.</p>
           </div>
           <div class="dv" data-demo="casa-norte">
             <div class="dv-shell">
               <div class="dv-bar">
                 <span class="dv-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                <div class="dv-tabs" role="tablist" aria-label="Vistas del equipo">
-                  <button type="button" class="dv-tab" role="tab" data-view="visitas" aria-selected="true">Visitas agendadas</button>
-                  <button type="button" class="dv-tab" role="tab" data-view="clientes" aria-selected="false">Clientes calificados</button>
-                  <button type="button" class="dv-tab" role="tab" data-view="resumen" aria-selected="false">Resumen del día</button>
-                </div>
+                <p class="dv-title">Visitas y clientes</p>
                 <span class="dv-live">Actualizado por Mateo</span>
               </div>
-              <div class="dv-panel" role="tabpanel" data-view="visitas" aria-label="Visitas agendadas">
+              <div class="dv-panel" data-view="panel" aria-label="Panel en vivo de Casa Norte: visitas y clientes">
                 <div class="dv-mock">
                   <div class="dv-head"><h4>Visitas de esta semana</h4><small>Agenda de asesores · norte de Bogotá</small></div>
                   <div class="dv-cols">
                     <div class="dv-col"><h5>Jueves 11</h5><div class="dv-slot"><b>5:30 p. m. · Usaquén 2 hab.</b><small>Asesora Paula · cliente Andrés V.</small></div><div class="dv-slot free"><b>6:30 p. m.</b><small>Libre</small></div></div>
                     <div class="dv-col"><h5>Viernes 12</h5><div class="dv-slot"><b>9:00 a. m. · Cedritos casa</b><small>Asesor Felipe · cliente Natalia R.</small></div><div class="dv-slot"><b>4:00 p. m. · Chapinero Alto</b><small>Asesora Paula · cliente Diego S.</small></div></div>
                     <div class="dv-col"><h5>Sábado 13</h5><div class="dv-slot"><b>10:00 a. m. · Usaquén 2 hab.</b><small>Asesor Felipe · cliente Laura M.</small></div><div class="dv-slot free"><b>11:30 a. m.</b><small>Libre</small></div></div>
-                  </div>
-                </div>
-                <span class="dv-mock-tag">Maqueta · datos de demostración</span>
-              </div>
-              <div class="dv-panel" role="tabpanel" data-view="clientes" aria-label="Clientes calificados" hidden>
-                <div class="dv-mock">
-                  <div class="dv-head"><h4>Clientes calificados por Mateo</h4><small>Lo que busca cada uno</small></div>
-                  <table class="dv-table">
-                    <thead><tr><th>Cliente</th><th>Busca</th><th class="hide-sm">Zona</th><th>Interés</th></tr></thead>
-                    <tbody>
-                      <tr><td><span class="dv-who"><span class="dv-av">A</span>Andrés V.</span></td><td>Arriendo · 2 hab.</td><td class="hide-sm">Usaquén</td><td><span class="dv-pill">Alto · visita jueves</span></td></tr>
-                      <tr><td><span class="dv-who"><span class="dv-av">N</span>Natalia R.</span></td><td>Compra · casa con patio</td><td class="hide-sm">Cedritos</td><td><span class="dv-pill">Alto · visita viernes</span></td></tr>
-                      <tr><td><span class="dv-who"><span class="dv-av">D</span>Diego S.</span></td><td>Arriendo · estudio</td><td class="hide-sm">Chapinero Alto</td><td><span class="dv-pill">Medio</span></td></tr>
-                      <tr><td><span class="dv-who"><span class="dv-av">S</span>Sofía L.</span></td><td>Arriendo · 3 hab.</td><td class="hide-sm">Suba</td><td><span class="dv-pill mute">Fuera de zona · se le dijo</span></td></tr>
-                      <tr><td><span class="dv-who"><span class="dv-av">R</span>Ricardo P.</span></td><td>Compra · apartamento</td><td class="hide-sm">Usaquén</td><td><span class="dv-pill warn">Pasado a asesor</span></td></tr>
-                    </tbody>
-                  </table>
-                </div>
-                <span class="dv-mock-tag">Maqueta · datos de demostración</span>
-              </div>
-              <div class="dv-panel" role="tabpanel" data-view="resumen" aria-label="Resumen del día" hidden>
-                <div class="dv-mock">
-                  <div class="dv-head"><h4>Resumen del día</h4><small>Le llega al dueño al cierre</small></div>
-                  <div class="dv-kpis">
-                    <div class="dv-kpi"><small>Conversaciones</small><b>23</b><em>18 calificadas</em></div>
-                    <div class="dv-kpi"><small>Visitas agendadas</small><b>6</b><em>4 con asesor el sábado</em></div>
-                    <div class="dv-kpi"><small>Visitas canceladas</small><b>1</b><em>avisada al equipo</em></div>
-                    <div class="dv-kpi"><small>Pasados a asesor</small><b>3</b><em>negociación y papeles</em></div>
-                  </div>
-                  <div class="dv-split">
-                    <div><h5 class="dv-sub">Interés por zona</h5><div class="dv-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-                    <div class="dv-col"><h5>Para mañana</h5><div class="dv-slot"><b>Confirmar visita de Laura M.</b><small>Sábado 10:00 a. m.</small></div><div class="dv-slot"><b>Fotos nuevas · Cedritos</b><small>Las pidió Natalia R.</small></div></div>
                   </div>
                 </div>
                 <span class="dv-mock-tag">Maqueta · datos de demostración</span>
@@ -298,10 +262,10 @@
     </div>
 
     <script src="../../js/access.js"></script>
-    <script src="../../js/demos.config.js?v=20270131"></script>
+    <script src="../../js/demos.config.js?v=20270134"></script>
     <script src="../../js/satia-embed.js"></script>
     <script src="js/config.js"></script>
-    <script src="../../js/demo-views.js?v=20270133" defer></script>
+    <script src="../../js/demo-views.js?v=20270134" defer></script>
     <script src="js/main.js?v=20270131" defer></script>
   </body>
 </html>
