@@ -1,26 +1,21 @@
-# JD Agents: todo el sitio se puede rastrear.
-# Las demos (negocios ficticios) no se bloquean aquí: llevan <meta name="robots" content="noindex">,
-# y el buscador tiene que poder leer la página para ver esa etiqueta.
+# JD Agents: todo el sitio se puede rastrear, menos las plantillas de correo (/emails/) y las vistas
+# previas de los PR (/pr-preview/). Las demos (negocios ficticios) no se bloquean aquí: llevan
+# <meta name="robots" content="noindex">, y el buscador tiene que poder leer la página para ver esa etiqueta.
+# Cada rastreador con grupo propio ignora el grupo «*», por eso las exclusiones se repiten en cada uno.
 
 User-agent: *
 Allow: /
-# Plantillas de correo de las demos: no son páginas del sitio
 Disallow: /emails/
+Disallow: /pr-preview/
 
-# Buscadores con IA: permitidos de forma explícita
+# Buscadores con IA y buscadores principales: permitidos de forma explícita
 User-agent: OAI-SearchBot
-Allow: /
-
 User-agent: PerplexityBot
-Allow: /
-
 User-agent: Claude-SearchBot
-Allow: /
-
 User-agent: Bingbot
-Allow: /
-
 User-agent: Googlebot
 Allow: /
+Disallow: /emails/
+Disallow: /pr-preview/
 
 Sitemap: https://jdagents.online/sitemap.xml

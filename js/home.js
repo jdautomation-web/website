@@ -348,4 +348,14 @@
   }
   var notes = document.getElementById('plan-notes');
   if (notes && window.JD_PLAN_NOTES && !notes.querySelector('li')) window.JD_PLAN_NOTES.forEach(function (t) { notes.appendChild(el('li', '', t)); });
+
+  /* ---- 404: los números giran un poco hacia el cursor ---- */
+  var nf = document.querySelector('.nf'), num = nf && nf.querySelector('.nf-num');
+  if (num && window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+    nf.addEventListener('pointermove', function (e) {
+      num.style.setProperty('--mx', (e.clientX / window.innerWidth * 2 - 1).toFixed(3));
+      num.style.setProperty('--my', (e.clientY / window.innerHeight * 2 - 1).toFixed(3));
+    });
+    nf.addEventListener('pointerleave', function () { num.style.setProperty('--mx', 0); num.style.setProperty('--my', 0); });
+  }
 })();
