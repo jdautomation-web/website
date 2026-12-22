@@ -509,9 +509,10 @@ h2 { font-family: var(--f-display); font-size: clamp(34px, 4.6vw, 60px); line-he
 .plan-notes { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 24px; color: var(--mu); font-size: 14px; }
 
 /* ---------- Nosotros ---------- */
-.team { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+.team { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 20px; }
 .person { padding: 28px; display: flex; gap: 20px; }
 .avatar { width: 64px; height: 64px; flex: none; border-radius: 50%; background: var(--mint); color: var(--dk); font: 700 26px var(--f-display); display: flex; align-items: center; justify-content: center; }
+.avatar .ic { width: 28px; height: 28px; }
 .person h3 { font: 700 24px var(--f-display); }
 .person .role { color: var(--ac); font-weight: 600; margin: 2px 0 10px; }
 .person p:last-child { color: var(--mu); font-size: 15px; }
