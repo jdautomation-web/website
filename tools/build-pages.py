@@ -86,9 +86,7 @@ LD={
    svc('Reportes','Los números de la operación llegan listos, sin que nadie arme el informe.','reportes'),
    svc('Procesos','Entender cómo trabaja el negocio y elegir qué conviene automatizar primero.','procesos')],
  'planes':[{"@type":"OfferCatalog","name":"Planes de JD Agents","itemListElement":[{"@type":"Service","name":"Plan "+p["name"],"description":p["subtitle"]+". Para: "+p["who"]+".","provider":ORG} for p in PL['p']]}],
- 'nosotros':[{"@type":"AboutPage","url":"https://jdagents.online/nosotros/","about":ORG},
-   {"@type":"Person","name":"Diana Camila","jobTitle":"Producto, UX/UI y web","worksFor":ORG},
-   {"@type":"Person","name":"Jorge Naranjo","jobTitle":"Product builder, IA y diseño","worksFor":ORG}],
+ 'nosotros':[{"@type":"AboutPage","url":"https://jdagents.online/nosotros/","about":ORG}],
 }
 
 def page(slug,title,desc,eyebrow,h1,lede,body,cy='0.8',robots=None,outfile=None,depth='../',with_agent=True,hero=None):
@@ -231,13 +229,13 @@ team=open(os.path.join(ROOT,'tools','partials','equipo.html')).read().strip()
 body=f'''<section class="sec sec-dots">
   <div class="dots-bg" aria-hidden="true"></div>
   <div class="wrap rv">
-    <h2>Dos personas de producto detrás de tu proyecto</h2>
-    <p class="sub">Diseñamos y construimos productos digitales en Latinoamérica. Ahora ponemos ese oficio al servicio de negocios que quieren crecer sin sumar trabajo manual.</p>
+    <h2>Los perfiles detrás de tu proyecto</h2>
+    <p class="sub">Un equipo pequeño que ha diseñado y construido productos digitales en Latinoamérica, con experiencia en fintech y proptech. Estos son los perfiles que ponemos en cada proyecto.</p>
     {team}
   </div>
 </section>
 '''+proceso
-page('nosotros','Nosotros','Diana Camila y Jorge Naranjo: dos personas de producto que diseñan y construyen agentes de IA y automatizaciones para pymes.','Nosotros','Hecho por gente de <span class="hl">producto</span>','Venimos de diseñar y construir productos digitales. Usamos ese oficio para que cada agente tenga sentido para tu negocio, no solo para la tecnología.',body,'0.84')
+page('nosotros','Nosotros','Un equipo de producto, diseño e inteligencia artificial que construye agentes de IA y automatizaciones para pymes de Latinoamérica.','Nosotros','Hecho por gente de <span class="hl">producto</span>','Venimos de diseñar y construir productos digitales. Usamos ese oficio para que cada agente tenga sentido para tu negocio, no solo para la tecnología.',body,'0.84')
 # ---------- Privacidad ----------
 mail=re.search(r'href="mailto:([^"]+)"',footer).group(1)
 body=f'''<section class="sec legal-sec">
