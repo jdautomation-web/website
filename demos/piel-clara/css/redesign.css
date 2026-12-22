@@ -86,3 +86,9 @@
 /* Menú en una línea */
 .nav-primary a, .logo-text, .staff-link { white-space: nowrap; }
 @media (max-width: 760px) { .hx-tag.t1 { display: none; } .hx-tag.t2 { right: 6%; top: 4.6rem; } }
+
+/* ---------- Unión hero ↔ «Lo que hizo Laura»: la niebla del hero sigue y una píldora de vidrio las une ---------- */
+.done-pc.stack-over { margin-inline: 10px; border-radius: 2rem; background: linear-gradient(180deg, #f6f2ec 0%, #eef3ef 30%, var(--pc-sage-soft) 100%); border: 1px solid var(--pc-sage-border); }
+.done-pc .stack-tab { background: color-mix(in srgb, #fff 80%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border: 1px solid var(--pc-sage-border); color: var(--pc-sage); box-shadow: 0 14px 30px -14px rgba(27, 39, 36, .4); }
+.stack-under.place { background: var(--pc-paper); }
+@media (max-width: 760px) { .done-pc.stack-over { margin-inline: 8px; } }

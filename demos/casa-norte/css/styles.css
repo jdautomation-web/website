@@ -285,3 +285,12 @@ img.launcher-avatar { display: block; object-fit: cover; padding: 0; }
 #cn-launcher .launcher-avatar { border-radius: 50%; }
 #cn-launcher .launcher-label { text-transform: none; letter-spacing: 0; font-size: 0.92rem; font-weight: 500; }
 @media (max-width: 760px) { .hero-card::after { background: linear-gradient(0deg, rgba(22, 17, 12, .92) 0%, rgba(22, 17, 12, .72) 45%, rgba(22, 17, 12, 0) 72%); } }
+
+/* ---------- Unión hero ↔ «Lo que hizo Mateo»: la sección sigue el tono oscuro del pie del hero ---------- */
+.done.stack-over { margin-inline: 10px; border-radius: 2rem; background: linear-gradient(180deg, #221c16 0%, var(--cn-char) 40%, #2f2b26 100%); color: var(--cn-bone); }
+.done .split-head { border-color: color-mix(in srgb, var(--cn-bone) 16%, transparent); }
+.done .section-lead { color: #d5cec2; }
+.done .kicker { color: #c9a476; }
+.done .dv-shell { box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .7); }
+.done .stack-tab { left: clamp(2rem, 5vw, 4rem); transform: translateY(-50%); background: #c9a476; color: var(--cn-ink); box-shadow: 0 12px 26px -10px rgba(0, 0, 0, .5); }
+@media (max-width: 760px) { .done.stack-over { margin-inline: 8px; } .done .stack-tab { left: 1.2rem; } }
