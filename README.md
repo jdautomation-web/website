@@ -94,7 +94,7 @@ Cada demo es un sitio de marca, no una plantilla JD:
 | Don Hogar | Camila | Newsreader + Figtree, arcilla y madera. Tienda de barrio en Chapinero: catálogo, envíos, mostrador y bodega. |
 | Casa Norte | Mateo | Cormorant + Outfit, carbón y bronce. Inmobiliaria de venta y arriendo: alzados, inmuebles, zonas, visitas. |
 
-Las tres llevan chat flotante. Las URLs viven **solo** en `js/demos.config.js`.
+Las tres llevan chat flotante y, en «Lo que hizo el agente», el panel en vivo de Satia (un iframe por demo, con las pestañas internas de Calendario/Pedidos y Clientes). Las URLs viven **solo** en `js/demos.config.js` (`views.panel` y `views.clientes`).
 
 Piel Clara: disponibilidad pública embebida y `postMessage` `piel_clara_horario` con origen `https://satia.so` / `https://www.satia.so`. «Acceso consultorio» abre Satia en pestaña nueva; **no se embebe** (datos de pacientes). El mapa de Google no va en iframe (la CSP no lo permite): hay ilustración y enlace.
 

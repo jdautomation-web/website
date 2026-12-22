@@ -1,6 +1,7 @@
-/* «Lo que hizo el agente»: vistas de Satia (agenda, pedidos, tableros) embebidas en las demos.
-   Cada demo pone sus colores con --dv-*; aquí va solo la estructura. Mientras una vista no tenga
-   URL en js/demos.config.js, se ve su maqueta (datos de demostración). */
+/* «Lo que hizo el agente»: panel en vivo de Satia embebido en las demos.
+   Cada demo pone sus colores con --dv-*; aquí va solo la estructura. Mientras el panel no tenga
+   URL en js/demos.config.js, se ve su maqueta (datos de demostración).
+   Las pestañas internas (Calendario/Pedidos y Clientes) viven dentro del iframe de Satia. */
 .dv { --dv-ink: #1b1b1b; --dv-muted: #6b6b6b; --dv-line: #e3ded6; --dv-surface: #fff; --dv-soft: #f5f2ec; --dv-accent: #2f5d50; --dv-on-accent: #fff; --dv-radius: 1.6rem; }
 .dv-shell { position: relative; border-radius: var(--dv-radius); background: var(--dv-surface); border: 1px solid var(--dv-line); box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .28); overflow: hidden; }
 .dv-bar { display: flex; align-items: center; gap: 0.8rem; padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--dv-line); background: var(--dv-soft); }
@@ -8,15 +9,18 @@
 .dv-dots i { width: 0.65rem; height: 0.65rem; border-radius: 50%; background: var(--dv-line); }
 .dv-tabs { display: flex; gap: 0.3rem; overflow-x: auto; scrollbar-width: none; flex: 1; min-width: 0; }
 .dv-tabs::-webkit-scrollbar { display: none; }
+.dv-tabs[hidden], .dv-tab[hidden] { display: none; }
+.dv-title { flex: 1; min-width: 0; margin: 0; font-size: 0.85rem; font-weight: 600; color: var(--dv-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .dv-tab { flex: none; display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.5rem 0.9rem; border-radius: 999px; border: 1px solid transparent; background: transparent; color: var(--dv-muted); font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; white-space: nowrap; transition: background-color .2s, color .2s, border-color .2s; }
 .dv-tab:hover { color: var(--dv-ink); }
 .dv-tab[aria-selected="true"] { background: var(--dv-surface); color: var(--dv-ink); border-color: var(--dv-line); box-shadow: 0 1px 2px rgba(0, 0, 0, .06); }
 .dv-live { flex: none; display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.75rem; font-weight: 700; color: var(--dv-muted); }
 .dv-live::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--dv-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--dv-accent) 22%, transparent); }
-.dv-panel { position: relative; height: clamp(26rem, 62vh, 38rem); }
+.dv-panel { position: relative; height: clamp(28rem, 68vh, 42rem); }
 .dv-panel[hidden] { display: none; }
 .dv-panel iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: var(--dv-surface); }
 .dv-mock { position: absolute; inset: 0; overflow: auto; padding: 1.2rem; color: var(--dv-ink); font-size: 0.9rem; }
+.dv-mock[hidden], .dv-mock-tag[hidden] { display: none; }
 .dv-mock-tag { position: absolute; right: 0.9rem; bottom: 0.9rem; z-index: 2; padding: 0.3rem 0.7rem; border-radius: 999px; background: color-mix(in srgb, var(--dv-ink) 82%, transparent); color: #fff; font-size: 0.72rem; font-weight: 600; pointer-events: none; }
 /* Piezas de las maquetas */
 .dv-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap; }
@@ -50,7 +54,7 @@
 .dv-sub { margin: 0 0 0.5rem; font-size: 0.8rem; color: var(--dv-muted); text-transform: uppercase; letter-spacing: .06em; }
 .dv-split { display: grid; gap: 0.8rem; grid-template-columns: 1.4fr 1fr; }
 @media (max-width: 760px) {
-  .dv-panel { height: 34rem; }
+  .dv-panel { height: 36rem; }
   .dv-split { grid-template-columns: 1fr; }
   .dv-table .hide-sm { display: none; }
   .dv-live { display: none; }
