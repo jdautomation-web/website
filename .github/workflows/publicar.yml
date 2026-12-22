@@ -1,0 +1,35 @@
+# Publica jdagents.online: cada vez que algo llega a main, copia el sitio a la rama gh-pages,
+# que es la que sirve GitHub Pages. No toca las vistas previas de los PR (carpeta pr-preview).
+name: Publicar sitio
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gh-pages
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Armar la carpeta del sitio
+        run: |
+          mkdir _site
+          rsync -a --exclude .git --exclude .github --exclude tools --exclude _site --exclude README.md ./ _site/
+          touch _site/.nojekyll
+
+      - uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          folder: _site
+          branch: gh-pages
+          clean-exclude: pr-preview
+          force: false
+          commit-message: "Publicar ${{ github.sha }}"

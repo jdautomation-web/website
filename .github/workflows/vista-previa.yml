@@ -1,0 +1,36 @@
+# Vista previa de cada PR en jdagents.online/pr-preview/pr-<número>/.
+# Se publica al abrir o actualizar el PR, deja el enlace como comentario y se borra al cerrarlo.
+# Las vistas previas llevan noindex para que no salgan en Google.
+name: Vista previa del PR
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, closed]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: gh-pages
+  cancel-in-progress: false
+
+jobs:
+  vista-previa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Armar la vista previa (sin indexar)
+        if: github.event.action != 'closed'
+        run: |
+          mkdir _site
+          rsync -a --exclude .git --exclude .github --exclude tools --exclude _site --exclude README.md --exclude CNAME ./ _site/
+          find _site -name '*.html' -exec sed -i '0,/<head>/s//<head>\n<meta name="robots" content="noindex, nofollow">/' {} +
+
+      - uses: rossjrw/pr-preview-action@v1
+        with:
+          source-dir: _site
+          umbrella-dir: pr-preview
+          pages-base-url: jdagents.online
+          qr-code: false
