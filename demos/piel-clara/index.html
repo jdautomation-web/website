@@ -27,9 +27,9 @@
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="assets/favicon.svg" />
     <link rel="stylesheet" href="../../css/fonts.css" />
-    <link rel="stylesheet" href="../../css/demo-views.css?v=20270131" />
-    <link rel="stylesheet" href="css/styles.css?v=20270131" />
-    <link rel="stylesheet" href="css/redesign.css?v=20270132" />
+    <link rel="stylesheet" href="../../css/demo-views.css?v=20270133" />
+    <link rel="stylesheet" href="css/styles.css?v=20270133" />
+    <link rel="stylesheet" href="css/redesign.css?v=20270133" />
     <link rel="stylesheet" href="../../css/colors.css?v=20261227" />
     <link rel="stylesheet" href="../../css/jd-ribbon.css?v=20261227" />
   </head>
@@ -81,7 +81,8 @@
     </div>
 
     <main id="contenido">
-      <section id="inicio" class="hero-x">
+      <div class="stack">
+      <section id="inicio" class="stack-hero hero-x">
         <div class="hx-card">
           <p class="hx-word" aria-hidden="true">Piel Clara</p>
           <figure class="hx-still">
@@ -115,7 +116,8 @@
         </div>
       </section>
 
-      <section id="hecho" class="section done-pc">
+      <section id="hecho" class="stack-over section done-pc">
+        <a class="stack-tab" href="#hecho"><span>Lo que hizo Laura</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
         <div class="container">
           <div class="split-head">
             <div><p class="eyebrow-pc">Lo que hizo Laura</p><h2 class="section-title">La agenda se llena sola, y bien.</h2></div>
@@ -163,7 +165,9 @@
         </div>
       </section>
 
-      <section class="container section place">
+      </div>
+
+      <section class="stack-under container section place">
         <div class="place-grid">
           <figure class="place-photo big"><img src="assets/img/recepcion.webp" alt="Recepción del consultorio con mostrador de madera clara, plantas y espejo redondo" width="1280" height="960" loading="lazy" decoding="async" /><figcaption>Recepción · Calle 100, piso 5</figcaption></figure>
           <div class="place-card"><span class="hx-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/></svg></span><h3 class="font-display">Un consultorio tranquilo, sin filas.</h3><p>Llegas a tu hora: Laura agenda solo en los cupos libres de cada especialista y te confirma por correo.</p><button type="button" class="btn btn-primary" data-open-chat>Agenda con Laura</button></div>
@@ -418,7 +422,7 @@
     <script src="../../js/demos.config.js?v=20270131"></script>
     <script src="../../js/satia-embed.js"></script>
     <script src="js/config.js"></script>
-    <script src="../../js/demo-views.js?v=20270131" defer></script>
+    <script src="../../js/demo-views.js?v=20270133" defer></script>
     <script src="js/data.js"></script>
     <script src="js/main.js?v=20270131" defer></script>
   </body>

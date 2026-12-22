@@ -366,3 +366,12 @@ img.launcher-avatar { display: block; object-fit: cover; box-shadow: 0 0 0 2px #
 .done .dv { --dv-ink: var(--dh-ink); --dv-muted: var(--dh-muted); --dv-line: var(--dh-line); --dv-surface: #fffdf9; --dv-soft: #f8efe4; --dv-accent: var(--dh-clay); }
 .done .dv-shell { box-shadow: 0 40px 80px -40px rgba(58, 36, 24, .45); }
 @media (max-width: 760px) { .tile-bubble { display: none; } }
+
+/* ---------- Unión hero ↔ «Lo que hizo Camila»: pestaña de carpeta que sale de la sección ---------- */
+.done.stack-over { margin-inline: 10px; background: var(--dh-paper); border-radius: 2rem; }
+.done .stack-tab { --r: 1.4rem; top: 1px; transform: translate(-50%, -100%); border-radius: 1.4rem 1.4rem 0 0; padding: 0.75rem 1.4rem 0.55rem; background: var(--dh-paper); color: var(--dh-clay-deep); }
+.done .stack-tab::before, .done .stack-tab::after { content: ""; position: absolute; bottom: 0; width: var(--r); height: var(--r); background: radial-gradient(circle at var(--cx) 0, transparent calc(var(--r) - .5px), var(--dh-paper) var(--r)); }
+.done .stack-tab::before { --cx: 0; right: calc(100% - 1px); }
+.done .stack-tab::after { --cx: 100%; left: calc(100% - 1px); }
+.stack-under.intro { background: var(--dh-paper); }
+@media (max-width: 760px) { .done.stack-over { margin-inline: 8px; } }

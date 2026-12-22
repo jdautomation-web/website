@@ -413,9 +413,9 @@ h2 { font-family: var(--f-display); font-size: clamp(34px, 4.6vw, 60px); line-he
 .dimg { position: relative; height: 200px; background-size: cover; background-position: top center; transition: transform .8s var(--ease); transform-origin: top; }
 .dimg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 35%, var(--sf)), radial-gradient(ellipse at 50% 0%, transparent 40%, color-mix(in srgb, var(--sf) 50%, transparent)); }
 .demo:hover .dimg { transform: scale(1.06); }
-.img-demo-piel-clara { background-image: url("../assets/cards/demo-piel-clara.webp"); }
-.img-demo-don-hogar { background-image: url("../assets/cards/demo-don-hogar.webp"); }
-.img-demo-casa-norte { background-image: url("../assets/cards/demo-casa-norte.webp"); }
+.img-demo-piel-clara { background-image: url("../assets/cards/demo-piel-clara.webp?v=20270133"); }
+.img-demo-don-hogar { background-image: url("../assets/cards/demo-don-hogar.webp?v=20270133"); }
+.img-demo-casa-norte { background-image: url("../assets/cards/demo-casa-norte.webp?v=20270133"); }
 .demo-in { position: relative; display: flex; flex-direction: column; gap: 14px; padding: 4px 28px 26px; margin-top: -30px; flex: 1; }
 .demo-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--mu); }
 .demo h3 { font: 700 54px/.95 var(--f-display); letter-spacing: -.03em; text-transform: uppercase; }
