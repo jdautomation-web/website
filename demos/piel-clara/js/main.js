@@ -24,7 +24,7 @@
   const money = (n) =>
     new Intl.NumberFormat('es-CO', {
       style: 'currency',
-      currency: 'USD',
+      currency: 'COP',
       maximumFractionDigits: 0,
     }).format(Number(n) || 0);
 
@@ -305,7 +305,7 @@
               (r, i) => `
             <button type="button" role="tab" id="svc-tab-${i}" aria-selected="${i === sel}" aria-controls="svc-panel" data-i="${i}" tabindex="${i === sel ? 0 : -1}" class="service-tab">
               <span>${esc(r.name)}</span>
-              <span class="service-tab-price">${esc(money(r.priceUsd))}</span>
+              <span class="service-tab-price">${esc(money(r.priceCop))}</span>
             </button>`
             )
             .join('')}
@@ -320,7 +320,7 @@
             </div>
             <div>
               <dt>Tarifa</dt>
-              <dd>${esc(money(s.priceUsd))}</dd>
+              <dd>${esc(money(s.priceCop))}</dd>
             </div>
           </dl>
           ${
