@@ -910,6 +910,8 @@ button {
   line-height: 1.65;
 }
 
+.loc-zone { margin: 0 0 0.6rem; font-family: var(--pc-font-display); font-size: 1.6rem; font-weight: 600; color: var(--pc-sage); }
+
 .location-note {
   margin: 0.75rem 0 0;
   color: var(--pc-muted);
@@ -1448,4 +1450,7 @@ img.specialist-avatar { display: block; object-fit: cover; }
 
 /* Ventana del chat: esquinas redondeadas que también recortan el chat de Satia; en celular deja 8 px de margen */
 #pc-panel { border-radius: 1.4rem; overflow: hidden; z-index: 90; }
-@media (max-width: 639px) { #pc-panel { inset: 8px; border: 1px solid var(--pc-line); } }
+/* Celular: la ventana deja libre abajo el botón flotante, que dice «Cerrar chat» (igual que en computador).
+   Sin la × propia: quedaba montada sobre el encabezado del chat de Satia. */
+@media (max-width: 639px) { #pc-panel { inset: 8px 8px 5.4rem; border: 1px solid var(--pc-line); } #pc-panel .panel-close-mobile { display: none; }
+  #pc-panel:not(.pc-closed) { box-shadow: 0 0 0 100vmax rgba(14, 12, 10, .5); } #pc-launcher[aria-expanded="true"] { z-index: 95; } }

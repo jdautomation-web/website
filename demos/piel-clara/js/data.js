@@ -8,12 +8,10 @@ window.PIEL_CLARA_DATA = {
   clinic: {
     name: 'Piel Clara',
     tagline: 'Dermatología clínica y estética en Bogotá.',
-    addressLines: [
-      'Calle 100 #19-20, consultorio 502',
-      'Torre norte, piso 5 · Bogotá, Colombia',
-    ],
-    addressShort: 'Calle 100 #19-20, consultorio 502, Bogotá',
-    parkingNote: 'Entrada por la torre norte, piso 5. El edificio tiene parqueadero pago.',
+    // Demo ficticia: sin dirección física publicada
+    addressLines: ['Norte de Bogotá'],
+    addressShort: 'Norte de Bogotá',
+    parkingNote: '',
     hours: [
       {
         days: [1, 2, 3, 4, 5],

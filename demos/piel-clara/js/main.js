@@ -219,8 +219,8 @@
     launcher.setAttribute('aria-expanded', 'true');
     const label = $('#pc-launcher-label');
     if (label) label.textContent = 'Cerrar chat';
+    // En celular el botón flotante sigue visible debajo de la ventana: es el que dice «Cerrar chat»
     if (window.matchMedia('(max-width: 639px)').matches) {
-      launcher.classList.add('is-hidden');
       document.body.style.overflow = 'hidden';
     }
     ensureChat();
@@ -588,15 +588,6 @@
     el.appendChild(iframe);
   }
 
-  // ---------- Map (enlace externo; el iframe de Google Maps no entra en la CSP) ----------
-  function setupMap() {
-    const link = $('#pc-maps-link');
-    if (link && CONFIG.MAP_LINK_URL) {
-      link.href = CONFIG.MAP_LINK_URL;
-      link.rel = 'noopener noreferrer';
-      link.target = '_blank';
-    }
-  }
 
   function gateIfNeeded() {
     const access = window.JD_DEMO_ACCESS || { enabled: false };
@@ -691,7 +682,6 @@
     renderSteps();
     renderFaq();
     renderAgenda();
-    setupMap();
     renderOpenState();
     setInterval(renderOpenState, 60000);
     bindEvents();

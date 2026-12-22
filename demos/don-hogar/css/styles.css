@@ -364,4 +364,7 @@ img.launcher-avatar { display: block; object-fit: cover; box-shadow: 0 0 0 2px #
 
 /* Ventana del chat: esquinas redondeadas que también recortan el chat de Satia; en celular deja 8 px de margen */
 #dh-panel { border-radius: 1.4rem; overflow: hidden; z-index: 90; }
-@media (max-width: 639px) { #dh-panel { inset: 8px; border: 1px solid var(--dh-line); } }
+/* Celular: la ventana deja libre abajo el botón flotante, que dice «Cerrar chat» (igual que en computador).
+   Sin la × propia: quedaba montada sobre el encabezado del chat de Satia. */
+@media (max-width: 639px) { #dh-panel { inset: 8px 8px 5.4rem; border: 1px solid var(--dh-line); } #dh-panel .panel-close { display: none; }
+  #dh-panel:not(.dh-closed) { box-shadow: 0 0 0 100vmax rgba(14, 12, 10, .5); } #dh-launcher[aria-expanded="true"] { z-index: 95; } }
