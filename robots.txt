@@ -4,6 +4,8 @@
 
 User-agent: *
 Allow: /
+# Plantillas de correo de las demos: no son páginas del sitio
+Disallow: /emails/
 
 # Buscadores con IA: permitidos de forma explícita
 User-agent: OAI-SearchBot

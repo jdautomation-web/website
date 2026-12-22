@@ -272,6 +272,8 @@ open(os.path.join(ROOT,'robots.txt'),'w').write(f'''# JD Agents: todo el sitio s
 
 User-agent: *
 Allow: /
+# Plantillas de correo de las demos: no son páginas del sitio
+Disallow: /emails/
 
 # Buscadores con IA: permitidos de forma explícita
 User-agent: OAI-SearchBot
