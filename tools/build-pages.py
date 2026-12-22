@@ -266,33 +266,23 @@ SITE='https://jdagents.online/'
 urls=['','soluciones/','casos/','automatizaciones/','demos/','planes/','nosotros/','privacidad/']
 open(os.path.join(ROOT,'sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
   +''.join(f'  <url><loc>{SITE}{u}</loc><lastmod>2026-12-22</lastmod></url>\n' for u in urls)+'</urlset>\n')
-open(os.path.join(ROOT,'robots.txt'),'w').write(f'''# JD Agents: todo el sitio se puede rastrear.
-# Las demos (negocios ficticios) no se bloquean aquí: llevan <meta name="robots" content="noindex">,
-# y el buscador tiene que poder leer la página para ver esa etiqueta.
+DISALLOW="Disallow: /emails/\nDisallow: /pr-preview/\n"
+open(os.path.join(ROOT,'robots.txt'),'w').write(f'''# JD Agents: todo el sitio se puede rastrear, menos las plantillas de correo (/emails/) y las vistas
+# previas de los PR (/pr-preview/). Las demos (negocios ficticios) no se bloquean aquí: llevan
+# <meta name="robots" content="noindex">, y el buscador tiene que poder leer la página para ver esa etiqueta.
+# Cada rastreador con grupo propio ignora el grupo «*», por eso las exclusiones se repiten en cada uno.
 
 User-agent: *
 Allow: /
-# Plantillas de correo de las demos: no son páginas del sitio
-Disallow: /emails/
-# Vistas previas de los PR: copias de prueba del sitio
-Disallow: /pr-preview/
-
-# Buscadores con IA: permitidos de forma explícita
+{DISALLOW}
+# Buscadores con IA y buscadores principales: permitidos de forma explícita
 User-agent: OAI-SearchBot
-Allow: /
-
 User-agent: PerplexityBot
-Allow: /
-
 User-agent: Claude-SearchBot
-Allow: /
-
 User-agent: Bingbot
-Allow: /
-
 User-agent: Googlebot
 Allow: /
-
+{DISALLOW}
 Sitemap: {SITE}sitemap.xml
 ''')
 open(os.path.join(ROOT,'llms.txt'),'w').write(f'''# JD Agents
