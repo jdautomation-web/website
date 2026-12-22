@@ -27,9 +27,9 @@
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="assets/favicon.svg" />
     <link rel="stylesheet" href="../../css/fonts.css" />
-    <link rel="stylesheet" href="../../css/demo-views.css?v=20270137" />
-    <link rel="stylesheet" href="css/styles.css?v=20270136" />
-    <link rel="stylesheet" href="css/redesign.css?v=20270136" />
+    <link rel="stylesheet" href="../../css/demo-views.css?v=20270138" />
+    <link rel="stylesheet" href="css/styles.css?v=20270139" />
+    <link rel="stylesheet" href="css/redesign.css?v=20270140" />
     <link rel="stylesheet" href="../../css/colors.css?v=20261227" />
     <link rel="stylesheet" href="../../css/jd-ribbon.css?v=20261227" />
   </head>
@@ -150,36 +150,31 @@
         </div>
       </section>
 
-      <section id="servicios" class="band-white section">
+      <section id="servicios" class="pc-sec section">
         <div class="container">
-          <div class="rv" data-reveal>
-            <h2 class="section-title">Servicios con duración y tarifa claras</h2>
-            <p class="section-lead">
-              Elige un servicio para ver cuánto dura, cuánto cuesta y cómo prepararte. Todas las
-              tarifas están en dólares estadounidenses (USD).
-            </p>
+          <div class="split-head rv" data-reveal>
+            <div><p class="eyebrow-pc">Servicios</p><h2 class="section-title">Servicios con duración y tarifa claras</h2></div>
+            <p class="section-lead">Elige un servicio para ver cuánto dura, cuánto cuesta y cómo prepararte. Las tarifas están en dólares (USD).</p>
           </div>
           <div id="pc-services" class="services-grid" aria-live="polite"></div>
         </div>
       </section>
 
-      <section id="especialistas" class="container section">
-        <div class="specialists-layout">
-          <div class="rv" data-reveal>
-            <h2 class="section-title">Quién te atiende</h2>
-            <p class="section-lead">
-              Puedes elegir especialista cuando tenga un cupo libre. Laura revisa la agenda real
-              antes de ofrecerte un horario.
-            </p>
+      <section id="especialistas" class="pc-sec section">
+        <div class="container">
+          <div class="split-head rv" data-reveal>
+            <div><p class="eyebrow-pc">Especialistas</p><h2 class="section-title">Quién te atiende</h2></div>
+            <p class="section-lead">Puedes elegir especialista cuando tenga un cupo libre. Laura revisa la agenda real antes de ofrecerte un horario.</p>
           </div>
           <div id="pc-specialists" class="specialist-list" aria-live="polite"></div>
         </div>
       </section>
 
-      <section id="como-funciona" class="band-blush section">
+      <section id="como-funciona" class="pc-sec pc-steps section">
         <div class="container">
-          <div class="rv" data-reveal>
-            <h2 class="section-title">Agendar es una conversación de cuatro pasos</h2>
+          <div class="split-head rv" data-reveal>
+            <div><p class="eyebrow-pc">Cómo agendar</p><h2 class="section-title">Agendar es una conversación de cuatro pasos</h2></div>
+            <p class="section-lead">Sin formularios ni llamadas: le escribes a Laura y ella hace el resto.</p>
           </div>
           <ol class="steps" id="pc-steps"></ol>
           <div class="steps-cta">
@@ -190,21 +185,25 @@
         </div>
       </section>
 
-      <section id="disponibilidad" class="container section">
-        <div class="rv" data-reveal>
-          <h2 class="section-title">Disponibilidad</h2>
-          <p class="section-lead">
-            Consulta cupos públicos aquí. Si prefieres conversar, escríbele a Laura y ella te ofrece
-            horarios reales.
-          </p>
+      <section id="disponibilidad" class="pc-sec section">
+        <div class="container">
+          <div class="split-head rv" data-reveal>
+            <div><p class="eyebrow-pc">Disponibilidad</p><h2 class="section-title">Mira los cupos libres de la semana</h2></div>
+            <p class="section-lead">Elige un horario aquí y Laura te ayuda a terminar la cita. Si prefieres conversar, escríbele y ella te ofrece horarios reales.</p>
+          </div>
+          <div id="pc-agenda" class="agenda-frame-wrap rv" data-reveal></div>
         </div>
-        <div id="pc-agenda" class="agenda-frame-wrap rv" data-reveal></div>
       </section>
 
-      <section id="ubicacion" class="container section">
+      <section id="ubicacion" class="pc-sec section">
+        <div class="container">
+        <div class="split-head rv" data-reveal>
+            <div><p class="eyebrow-pc">Ubicación</p><h2 class="section-title">Consultorio Piel Clara</h2></div>
+            <p class="section-lead">Calle 100 con Carrera 19, torre norte. Te esperamos a tu hora.</p>
+          </div>
         <div class="location-grid">
-          <div class="rv" data-reveal>
-            <h2 class="section-title">Consultorio Piel Clara</h2>
+          <div class="loc-card rv" data-reveal>
+            <h3 class="loc-title">Cómo llegar</h3>
             <address>
               Calle 100 #19-20, consultorio 502<br />
               Torre norte, piso 5<br />
@@ -243,7 +242,7 @@
             </div>
           </div>
 
-          <div class="rv" data-reveal>
+          <div class="loc-card rv" data-reveal>
             <h3 class="hours-heading">Horario de atención</h3>
             <p class="hours-subhead">Hora de Bogotá (UTC−5)</p>
             <table class="hours-table">
@@ -258,11 +257,12 @@
             </p>
           </div>
         </div>
+        </div>
       </section>
 
-      <section id="politica" class="band-sage section-tight">
+      <section id="politica" class="pc-sec section-tight">
         <div class="container policy-grid">
-          <h2 class="section-title rv" data-reveal>Avísanos 12 horas antes</h2>
+          <div class="rv" data-reveal><p class="eyebrow-pc">Cambios y cancelaciones</p><h2 class="section-title">Avísanos 12 horas antes</h2></div>
           <div class="rv" data-reveal>
             <ul class="policy-list">
               <li>
@@ -286,9 +286,10 @@
         </div>
       </section>
 
-      <section id="preguntas" class="container section">
-        <div class="faq-grid">
+      <section id="preguntas" class="pc-sec section">
+        <div class="container faq-grid">
           <div class="rv" data-reveal>
+            <p class="eyebrow-pc">Preguntas</p>
             <h2 class="section-title">Preguntas frecuentes</h2>
             <p class="section-lead">
               ¿Algo más? Pregúntaselo a Laura; si necesita a una persona del equipo, te lo dirá.
@@ -390,7 +391,7 @@
     <script src="../../js/demos.config.js?v=20270136"></script>
     <script src="../../js/satia-embed.js"></script>
     <script src="js/config.js?v=20270136"></script>
-    <script src="../../js/demo-views.js?v=20270137" defer></script>
+    <script src="../../js/demo-views.js?v=20270139" defer></script>
     <script src="js/data.js"></script>
     <script src="js/main.js?v=20270136" defer></script>
   </body>

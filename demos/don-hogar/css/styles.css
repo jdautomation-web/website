@@ -186,6 +186,7 @@ button { font: inherit; color: inherit; }
   .facts-row b { font-size: 1.25rem; white-space: nowrap; }
   .ask { font-size: 0.72rem; padding: 0.42rem 0.7rem; }
   .ask svg { display: none; }
+  .ask-who { display: none; }
 }
 @media (min-width: 980px) { .catalog { grid-template-columns: repeat(3, 1fr); gap: 1.3rem; } }
 .product { display: flex; flex-direction: column; border-radius: 1.4rem; background: var(--dh-cream); border: 1px solid var(--dh-line); overflow: hidden; transition: transform .3s var(--dh-ease), box-shadow .3s; }

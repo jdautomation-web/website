@@ -25,6 +25,19 @@ proceso=between('<section class="sec proceso"','<section class="sec sec-aurora" 
 panels=between('<div class="panels glow-group">','<a class="more" href="soluciones/">')
 scripts=src[src.index('<script src="js/plans.data.js'):src.index('</body>')]
 
+def jump(*cards):
+    # Atajo corto hacia un bloque que vive completo en otra página, en lugar de repetirlo entero
+    items=''.join(f'''<a class="jump glow" href="{href}"><span class="jump-k">{k}</span><span class="jump-t">{t}</span><span class="jump-go">{go} <svg class="ic"><use href="#i-arrow"/></svg></span></a>''' for k,t,go,href in cards)
+    return f'''<section class="sec jump-sec">
+  <div class="wrap rv">
+    <div class="jumps glow-group">{items}</div>
+  </div>
+</section>
+'''
+J_PROCESO=('Cómo trabajamos','Del primer mensaje al proceso andando, en cuatro pasos.','Ver el proceso','nosotros/#proceso')
+J_DEMOS=('Demos en vivo','Laura, Camila y Mateo: tres negocios con su agente funcionando.','Probar las demos','demos/')
+J_PLANES=('Planes','Entrada, Inicia, Crece y Escala, con lo que incluye cada uno.','Ver los planes','planes/')
+
 def fix(html,depth='../'):
     # rutas de recursos y páginas desde una subcarpeta
     html=re.sub(r'(href|src)="(?!https?:|#|\.\./|mailto:)([^"]*)"', lambda m: f'{m.group(1)}="{depth}{m.group(2)}"', html)
@@ -85,8 +98,8 @@ for i,(k,cards) in enumerate(cats):
   </div>
 </section>
 '''
-body+=proceso
-page('soluciones','Soluciones','Agentes de IA, automatizaciones, reportes y diseño de procesos para pymes de Latinoamérica.','Soluciones','Cuatro formas de <span class="hl">quitarte trabajo</span> de encima','Agentes que atienden, automatizaciones que mueven el trabajo, reportes que llegan solos y procesos pensados contigo. Pasa el cursor por cada tarjeta para ver el detalle.',body)
+body+=jump(J_PROCESO,J_DEMOS)
+page('soluciones','Soluciones','Agentes de IA, automatizaciones, reportes y diseño de procesos para pymes de Latinoamérica.','Soluciones','Cuatro formas de <span class="hl hl-long">quitarte trabajo</span> de encima','Agentes que atienden, automatizaciones que mueven el trabajo, reportes que llegan solos y procesos pensados contigo. Pasa el cursor por cada tarjeta para ver el detalle.',body)
 
 # ---------- Casos de uso ----------
 body=f'''<section class="sec casos-page sec-dots">
@@ -96,15 +109,7 @@ body=f'''<section class="sec casos-page sec-dots">
     {casos_list}
   </div>
 </section>
-<section class="sec sec-aurora">
-  <div class="aurora a3" aria-hidden="true"></div>
-  <div class="wrap rv">
-    <h2>Así se ve en <span class="hl">tres negocios</span></h2>
-    <p class="sub">Un consultorio, una tienda y una inmobiliaria, cada uno con su agente funcionando. Entra y pregunta lo que preguntaría un cliente.</p>
-    {demo_grid}
-  </div>
-</section>
-'''
+'''+jump(J_DEMOS,J_PROCESO)
 page('casos','Casos de uso','Ventas, reservas, soporte, cobranza, operación interna y compras: lo que un agente de IA puede hacer en cada parte de tu negocio.','Casos de uso','Lo que un agente <span class="hl">hace por ti</span>','Ventas, reservas, soporte, cobranza, operación interna y compras. Mira qué resuelve en cada parte del negocio y cómo se ve en uno parecido al tuyo.',body,'0.84')
 
 # ---------- Demos ----------
@@ -142,26 +147,8 @@ body=f'''<section class="sec proceso" data-gl-host>
     <div class="panel glow-group">{auto_cards}</div>
   </div>
 </section>
-<section class="sec sec-aurora">
-  <div class="aurora a2" aria-hidden="true"></div>
-  <div class="wrap rv">
-    <h2>Cada demo es un negocio con <span class="hl">su propio agente</span></h2>
-    <p class="sub">Entra, pregunta lo que preguntaría un cliente y mira cómo se agenda la cita, se arma el pedido o se programa la visita.</p>
-    {demo_grid}
-    <p class="fine">Negocios de demostración, no clientes publicados.</p>
-  </div>
-</section>
-<section class="sec sec-aurora">
-  <div class="aurora a4" aria-hidden="true"></div>
-  <div class="wrap rv">
-    <h2>El alcance, claro desde el inicio</h2>
-    <p class="sub">Una implementación al inicio y una mensualidad que cubre operación, ajustes y soporte. El precio te lo damos en la llamada, según lo que necesites.</p>
-    <div class="plan-grid glow-group" id="plan-grid"></div>
-    <ul class="plan-notes" id="plan-notes"></ul>
-  </div>
-</section>
-'''
-page('automatizaciones','Automatizaciones','Un mensaje de WhatsApp se convierte en cita, pedido o visita: automatizaciones y agentes de IA para pymes.','Automatizaciones','Un mensaje se vuelve <span class="hl">cita, pedido o visita</span>','No montamos un chatbot genérico. Seguimos la conversación hasta que el trabajo queda hecho: el cupo tomado, el pedido armado, la visita agendada.',body,'0.84')
+'''+jump(J_DEMOS,J_PLANES)
+page('automatizaciones','Automatizaciones','Un mensaje de WhatsApp se convierte en cita, pedido o visita: automatizaciones y agentes de IA para pymes.','Automatizaciones','Un mensaje se vuelve <span class="hl hl-long">cita, pedido o visita</span>','No montamos un chatbot genérico. Seguimos la conversación hasta que el trabajo queda hecho: el cupo tomado, el pedido armado, la visita agendada.',body,'0.84')
 
 # ---------- Planes ----------
 body=f'''<section class="sec sec-aurora">
@@ -173,7 +160,7 @@ body=f'''<section class="sec sec-aurora">
     <ul class="plan-notes" id="plan-notes"></ul>
   </div>
 </section>
-'''+proceso
+'''+jump(J_PROCESO,J_DEMOS)
 page('planes','Planes','Entrada, Inicia, Crece y Escala: planes mensuales de agentes de IA y automatizaciones según el tamaño de tu negocio.','Planes','Empieza pequeño, <span class="hl">crece</span> cuando quieras','Cuatro planes con implementación al inicio y una mensualidad. Sin permanencia mínima: subes de plan cuando lo necesites.',body,'0.84')
 
 # ---------- Nosotros ----------
