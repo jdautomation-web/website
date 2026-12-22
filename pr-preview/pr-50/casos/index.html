@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Casos de uso · JD Agents</title>
+<meta name="description" content="Ventas, reservas, soporte, cobranza, operación interna y compras: lo que un agente de IA puede hacer en cada parte de tu negocio.">
+<meta name="theme-color" content="#0E1613">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; frame-src https://satia.so https://www.satia.so; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Casos de uso · JD Agents">
+<meta property="og:description" content="Agentes de IA, automatizaciones y reportes para pymes de Latinoamérica.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" href="../assets/brand/favicon.png?v=20261227">
+<link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png?v=20261227">
+<script src="../js/theme-init.js?v=20261227"></script>
+<link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/fonts.css?v=20261227">
+<link rel="stylesheet" href="../css/colors.css?v=20261227">
+<link rel="stylesheet" href="../css/home.css?v=20270133">
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14A8 8 0 1 1 10 4a6.5 6.5 0 0 0 10 10z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9 16h6"/></symbol>
+  <symbol id="i-flow" viewBox="0 0 24 24"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="5" cy="18" r="2"/><path d="M7 6h5a3 3 0 0 1 3 3 3 3 0 0 0 2 3M7 18h5a3 3 0 0 0 3-3"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+  <symbol id="i-cube" viewBox="0 0 24 24"><path class="f1" d="M12 2 21 7 12 12 3 7z"/><path class="f2" d="M3 7 12 12 12 22 3 17z"/><path class="f3" d="M21 7 12 12 12 22 21 17z"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2-7-8-1z"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></symbol>
+  <symbol id="i-hx-chat" viewBox="0 0 24 24"><path d="M5 6h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-7l-4 3v-3H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-hx-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.8 2.8M14.9 14.9l2.8 2.8M6.3 17.7l2.8-2.8M14.9 9.1l2.8-2.8"/></symbol>
+  <symbol id="i-hx-done" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M8.5 14l2.5 2.5L16 11.5"/></symbol>
+</svg>
+
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<nav class="nav" aria-label="Principal"><div class="nav-in">
+  <a class="logo" href="../" aria-label="JD Agents, inicio"><span class="logo-mark"><img src="../assets/brand/jd-agents-mark-nav.webp" alt="" width="37" height="26"></span></a>
+  <div class="menu" id="menu">
+    <ul>
+      <li><a href="../soluciones/">Soluciones</a></li>
+      <li><a href="../casos/" aria-current="page">Casos de uso</a></li>
+      <li><a href="../demos/">Demos</a></li>
+      <li><a href="../automatizaciones/">Automatizaciones</a></li>
+      <li><a href="../planes/">Planes</a></li>
+      <li><a href="../nosotros/">Nosotros</a></li>
+    </ul>
+  </div>
+  <div class="nav-actions">
+    <span class="nav-sep" aria-hidden="true"></span>
+    <button class="theme-btn" type="button" aria-pressed="true" aria-label="Cambiar a modo claro"><svg class="ic ic-sun"><use href="#i-sun"/></svg><svg class="ic ic-moon"><use href="#i-moon"/></svg></button>
+    <a class="btn btn-sm" href="#cotizar">Hablar con el agente</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><svg class="ic"><use href="#i-menu"/></svg></button>
+  </div>
+</div></nav>
+
+
+<main id="contenido">
+<header class="page-hero" data-gl-host>
+  <canvas class="gl-ribbons" data-cy="0.84" data-amp="0.85" aria-hidden="true"></canvas>
+  <div class="hero-veil" aria-hidden="true"></div>
+  <div class="wrap page-hero-in">
+    <h1>Lo que un agente <span class="hl">hace por ti</span></h1>
+    <p class="lede">Ventas, reservas, soporte, cobranza, operación interna y compras. Mira qué resuelve en cada parte del negocio y cómo se ve en uno parecido al tuyo.</p>
+  </div>
+</header>
+<section class="sec casos-page sec-dots">
+  <div class="dots-bg" aria-hidden="true"></div>
+  <div class="wrap rv">
+    <h2>Un agente para cada parte del negocio</h2>
+    <div class="casos">
+      <div class="caso"><span class="n">01</span><div><h3>Ventas</h3><p>Responde al instante, califica el interés y deja al cliente listo para cerrar con tu equipo.</p></div></div>
+      <div class="caso"><span class="n">02</span><div><h3>Reservas y citas</h3><p>Mira la agenda real, ofrece cupos, confirma por correo y maneja cambios y cancelaciones.</p></div></div>
+      <div class="caso"><span class="n">03</span><div><h3>Soporte</h3><p>Resuelve las preguntas de siempre y escala a una persona lo que de verdad lo necesita.</p></div></div>
+      <div class="caso"><span class="n">04</span><div><h3>Cobranza</h3><p>Recuerda pagos y facturas vencidas sobre el sistema que ya usas, y te muestra cómo va la cartera.</p></div></div>
+      <div class="caso"><span class="n">05</span><div><h3>Operación interna</h3><p>Inventario, alertas de stock bajo, tareas entre mostrador y bodega, resúmenes de cierre.</p></div></div>
+      <div class="caso"><span class="n">06</span><div><h3>Compras</h3><p>Hace seguimiento a pedidos y proveedores, y avisa cuando hay que reponer.</p></div></div>
+    </div>
+    
+  </div>
+</section>
+<section class="sec sec-aurora">
+  <div class="aurora a3" aria-hidden="true"></div>
+  <div class="wrap rv">
+    <h2>Así se ve en <span class="hl">tres negocios</span></h2>
+    <p class="sub">Un consultorio, una tienda y una inmobiliaria, cada uno con su agente funcionando. Entra y pregunta lo que preguntaría un cliente.</p>
+    <div class="demo-grid glow-group">
+      <a class="card demo lift glow" href="../demos/piel-clara/"><div class="dimg img-demo-piel-clara" aria-hidden="true"></div><div class="demo-in"><div class="demo-top"><span class="live">En vivo</span><span>Consultorio · Piel Clara</span></div><h3><span class="pxs-b">Laura</span></h3><p>Agenda citas con horarios reales, confirma por correo y explica la regla de las 12 horas.</p><div class="demo-chat" aria-hidden="true"><p class="msg me">¿Hay cita para valoración esta semana?</p><p class="msg reply" data-text="Sí. Dra. Morales, jueves 10:30. ¿Te la dejo lista?"></p></div><span class="go">Probar a Laura<svg class="ic"><use href="#i-arrow"/></svg></span></div></a>
+      <a class="card demo lift glow" href="../demos/don-hogar/"><div class="dimg img-demo-don-hogar" aria-hidden="true"></div><div class="demo-in"><div class="demo-top"><span class="live">En vivo</span><span>Tienda · Don Hogar</span></div><h3><span class="pxs-b">Camila</span></h3><p>Resuelve catálogo, existencias y envíos, toma pedidos y avisa cuando el stock está bajo.</p><div class="demo-chat" aria-hidden="true"><p class="msg me">¿Tienen ollas de 24 cm y envían a Suba?</p><p class="msg reply" data-text="Sí, hay en stock. El envío a Suba llega al día siguiente. ¿Te la aparto?"></p></div><span class="go">Probar a Camila<svg class="ic"><use href="#i-arrow"/></svg></span></div></a>
+      <a class="card demo lift glow" href="../demos/casa-norte/"><div class="dimg img-demo-casa-norte" aria-hidden="true"></div><div class="demo-in"><div class="demo-top"><span class="live">En vivo</span><span>Inmobiliaria · Casa Norte</span></div><h3><span class="pxs-b">Mateo</span></h3><p>Califica lo que busca el cliente, muestra inmuebles y agenda la visita con un asesor.</p><div class="demo-chat" aria-hidden="true"><p class="msg me">Busco arriendo de 2 habitaciones en Usaquén</p><p class="msg reply" data-text="Tengo opciones en Usaquén. ¿Cuál es tu presupuesto mensual?"></p></div><span class="go">Probar a Mateo<svg class="ic"><use href="#i-arrow"/></svg></span></div></a>
+    </div>
+    
+  </div>
+</section>
+
+<section class="sec agent-sec" id="cotizar" data-gl-host>
+  <canvas class="gl-ribbons" data-cy="0.96" data-amp="0.7" aria-hidden="true"></canvas>
+  <div class="wrap grid rv">
+    <div class="aside">
+      <h2>¿Qué es lo que más tiempo te quita?</h2>
+      <p class="sub">Cuéntaselo a nuestro agente. Te hace unas pocas preguntas y te dice qué se puede automatizar y qué plan encaja con tu negocio.</p>
+      <ul class="asks">
+        <li><span class="ok"><svg class="ic"><use href="#i-check"/></svg></span>Qué tipo de negocio tienes</li>
+        <li><span class="ok"><svg class="ic"><use href="#i-check"/></svg></span>Qué te quita más tiempo hoy</li>
+        <li><span class="ok"><svg class="ic"><use href="#i-check"/></svg></span>Cuántas personas son y qué herramientas usan</li>
+      </ul>
+    </div>
+    <div class="agent glow-group" id="agent">
+      <div class="agent-card glow">
+        <div class="agent-head"><span class="av av-lg av-logo"><img src="../assets/brand/jd-agents-mark-sage.png" alt="" width="26" height="18" loading="lazy" decoding="async"></span><div><b>Agente de JD Agents</b><small><span class="dot-on"></span>En línea</small></div><button class="agent-reset" type="button" aria-label="Empezar de nuevo la conversación"><svg class="ic"><use href="#i-refresh"/></svg></button></div>
+        <div class="agent-log" id="agent-log" role="log" aria-live="polite" aria-label="Conversación con el agente"></div>
+        <div class="agent-chips" id="agent-chips"></div>
+        <form class="agent-form" id="agent-form" autocomplete="off">
+          <label class="sr" for="agent-input">Tu mensaje</label>
+          <input id="agent-input" placeholder="Escribe tu respuesta" maxlength="400">
+          <button class="agent-send" type="submit" aria-label="Enviar"><svg class="ic"><use href="#i-send"/></svg></button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot-card">
+    <div class="foot-glow" aria-hidden="true"></div>
+    <div class="foot-main">
+      <div class="foot-lead">
+        <a class="foot-logo" href="../" aria-label="JD Agents, inicio"><img src="../assets/brand/jd-agents-mark-nav.webp" alt="" width="111" height="79" loading="lazy" decoding="async"></a>
+        <p class="foot-title">Que tu negocio <span class="foot-mark">responda</span> solo.</p>
+        <p class="foot-sub">Agentes de IA, automatizaciones y reportes para pymes de Latinoamérica.</p>
+        <div class="foot-ctas">
+          <a class="btn" href="#cotizar">Hablar con el agente<svg class="ic"><use href="#i-arrow"/></svg></a>
+          <a class="btn ghost" href="../demos/">Ver las demos</a>
+        </div>
+      </div>
+      <nav class="foot-links" aria-label="Pie de página">
+        <div>
+          <p class="foot-h">Explora</p>
+          <ul><li><a href="../soluciones/">Soluciones</a></li><li><a href="../casos/">Casos de uso</a></li><li><a href="../demos/">Demos</a></li><li><a href="../automatizaciones/">Automatizaciones</a></li></ul>
+        </div>
+        <div>
+          <p class="foot-h">JD Agents</p>
+          <ul><li><a href="../planes/">Planes</a></li><li><a href="../nosotros/">Nosotros</a></li><li><a href="#cotizar">Cuéntanos tu proceso</a></li></ul>
+        </div>
+      </nav>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 JD Agents · Bogotá</span>
+      <span class="foot-status"><span class="dot-on"></span>Agentes en línea</span>
+    </div>
+  </div>
+  <div class="foot-notch"><a class="foot-top" href="#top">Volver arriba<svg class="ic"><use href="#i-arrow"/></svg></a></div>
+</footer>
+
+<script src="../js/plans.data.js?v=20270125" defer></script>
+<script src="../js/demos.config.js?v=20270134" defer></script>
+<script src="../js/agent.config.js?v=20270125" defer></script>
+<script src="../js/satia-embed.js?v=20261227" defer></script>
+<script src="../js/ribbons.js?v=20261227" defer></script>
+<script src="../js/home.js?v=20270128" defer></script>
+<script src="../js/agent.js?v=20270125" defer></script>
+</body>
+</html>
