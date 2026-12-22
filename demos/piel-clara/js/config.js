@@ -9,7 +9,6 @@
     CHAT_EMBED_URL: demo.chatEmbedUrl || "",
     AGENDA_EMBED_URL: demo.availabilityEmbedUrl || "",
     AGENDA_EMBED_ORIGINS: bundle.allowedOrigins || ["https://satia.so", "https://www.satia.so"],
-    CONSULTORIO_URL: demo.staffUrl || "",
     MAP_LINK_URL:
       "https://www.google.com/maps/search/?api=1&query=Calle+100+%2319-20+Bogot%C3%A1+Colombia",
     TIMEZONE: "America/Bogota",
