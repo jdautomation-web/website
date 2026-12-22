@@ -25,18 +25,6 @@
     return false;
   }
 
-  function paintChips() {
-    var box = $("#cn-chips");
-    var intro = $("#cn-intro");
-    if (intro && CFG.intro) intro.textContent = CFG.intro;
-    if (!box) return;
-    box.textContent = "";
-    (CFG.tryPrompts || []).forEach(function (text) {
-      var span = document.createElement("span");
-      span.textContent = text;
-      box.appendChild(span);
-    });
-  }
 
   function mount() {
     if (!host) return;
@@ -73,7 +61,6 @@
 
   function boot() {
     if (!gateIfNeeded()) return;
-    paintChips();
     if (launcher) launcher.addEventListener("click", function () { open ? closeChat() : openChat(); });
     var closeBtn = $("#cn-panel-close");
     if (closeBtn) closeBtn.addEventListener("click", closeChat);
