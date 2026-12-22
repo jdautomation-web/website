@@ -47,6 +47,54 @@
     frame.appendChild(iframe);
     card.classList.add('is-live');
     card.appendChild(frame);
+    /* Caja de texto de Satia: es blanca y escribe la letra casi blanca (~#ECF0EB). Las capas de
+       home.css (::before/::after) la recolorean, pero tienen alto fijo: al escribir varias líneas la
+       caja crece hacia arriba y lo nuevo queda blanco, con la letra invisible. Donde el navegador
+       acepta filtros SVG en backdrop-filter (Chrome, Edge, Firefox), una capa encima la encuentra sola
+       en cada cuadro, mida lo que mida: toma lo muy claro (caja y letra), borra lo delgado (texto de
+       los mensajes, bordes de las sugerencias, barra de scroll) y se queda con la zona grande,
+       esquinas incluidas. Ahí
+       invierte y amplifica la diferencia entre letra y fondo (como brightness 12) y un anillo del
+       mismo tono tapa el borde. En claro el chat ya viene invertido, así que busca lo muy oscuro. Safari no
+       aplica estos filtros: ahí siguen las capas de alto fijo. */
+    var ua = navigator.userAgent;
+    var svgBox = window.CSS && CSS.supports && CSS.supports('backdrop-filter', 'url(#a)') &&
+      !(/AppleWebKit/.test(ua) && !/Chrome\//.test(ua));
+    if (svgBox && !document.getElementById('jd-satia-filters')) {
+      function table(from, to) { var v = []; for (var k = 0; k < 64; k++) v.push(k >= from && k < to ? 1 : 0); return v.join(' '); }
+      function boxFilter(id, lumTable, base, flood, tint) {
+        var g = '-2.5512 -8.5824 -0.8664 0 ' + base + ' ';
+        return '<filter id="' + id + '" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">' +
+          '<feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .2126 .7152 .0722 0 0"/>' +
+          '<feComponentTransfer result="bright"><feFuncA type="discrete" tableValues="' + lumTable + '"/></feComponentTransfer>' +
+          '<feMorphology operator="erode" radius="3"/><feMorphology operator="dilate" radius="3"/>' +
+          /* recupera las esquinas redondeadas que la apertura deja por fuera */
+          '<feMorphology operator="dilate" radius="4"/><feComposite in2="bright" operator="in"/>' +
+          /* el borde de 2 px (antialias de la caja, más gris que la letra) va con el tono plano del anillo */
+          '<feMorphology operator="erode" radius="2" result="box"/>' +
+          '<feMorphology in="box" operator="dilate" radius="5" result="box2"/>' +
+          '<feColorMatrix in="SourceGraphic" type="matrix" values="' + g + g + g + '0 0 0 0 1"/>' +
+          '<feComponentTransfer><feFuncR type="linear" slope="' + (1 - tint[0]) + '" intercept="' + tint[0] + '"/>' +
+          '<feFuncG type="linear" slope="' + (1 - tint[1]) + '" intercept="' + tint[1] + '"/>' +
+          '<feFuncB type="linear" slope="' + (1 - tint[2]) + '" intercept="' + tint[2] + '"/></feComponentTransfer>' +
+          '<feComposite in2="box" operator="in" result="inbox"/>' +
+          '<feFlood flood-color="' + flood + '"/><feComposite in2="box2" operator="in" result="ring"/>' +
+          '<feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="ring"/><feMergeNode in="inbox"/></feMerge></filter>';
+      }
+      var svgWrap = document.createElement('div');
+      svgWrap.innerHTML = '<svg id="jd-satia-filters" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">' +
+        /* Oscuro: lo más claro que ~0.9; blanco → carbón (#1B2A24), letra → clara */
+        boxFilter('jd-satia-box-dark', table(58, 64), 12, '#1B2A24', [27 / 255, 42 / 255, 36 / 255]) +
+        /* Claro (chat invertido): lo más oscuro que ~0.1; negro → blanco, letra → oscura */
+        boxFilter('jd-satia-box-light', table(0, 6), 1, '#FFFFFF', [0, 0, 0]) + '</svg>';
+      document.body.appendChild(svgWrap.firstChild);
+    }
+    if (svgBox) {
+      var boxFix = document.createElement('div');
+      boxFix.className = 'agent-boxfix';
+      frame.appendChild(boxFix);
+      card.classList.add('svg-box');
+    }
 
     /* Saludo en medio del chat antes de escribir, como en los asistentes de IA. Es nuestro (va
        encima del iframe y no recibe toques) y se va en cuanto la persona entra al chat: al tocar
