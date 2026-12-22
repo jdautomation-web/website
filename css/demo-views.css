@@ -55,3 +55,27 @@
   .dv-table .hide-sm { display: none; }
   .dv-live { display: none; }
 }
+
+/* ---------- Apilado del hero y «Lo que hizo el agente» (como los casos de uso de jdagents.online) ----------
+   <div class="stack"> envuelve el hero (.stack-hero) y la sección del agente (.stack-over):
+   - el hero se queda fijo y se atenúa mientras la sección del agente sube y lo tapa;
+   - la sección siguiente (.stack-under) sale por debajo cuando la del agente sigue subiendo.
+   js/demo-views.js calcula --stick-top para que el hero quede fijo sin cortarse en pantallas bajas. */
+.stack { position: relative; z-index: 2; }
+.stack-hero { position: sticky; top: var(--stick-top, 0px); z-index: 0; }
+.stack-over { position: relative; z-index: 2; margin-top: 1.4rem; border-radius: 2.2rem; box-shadow: 0 -40px 80px -40px rgba(0, 0, 0, .35), 0 40px 80px -40px rgba(0, 0, 0, .3); view-timeline-name: --dv-over; }
+.stack-under { position: relative; z-index: 1; }
+main { timeline-scope: --dv-over; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .stack-hero > * { transform-origin: 50% 100%; animation: dvDim linear both; animation-timeline: --dv-over; animation-range: entry 0% entry 100%; }
+    .stack-under { animation: dvRise linear both; animation-timeline: view(); animation-range: entry 0% entry 80%; }
+  }
+}
+@keyframes dvDim { to { transform: scale(.93); filter: brightness(.72) saturate(.9); } }
+@keyframes dvRise { from { transform: translateY(-22vh); } to { transform: none; } }
+/* Pieza de unión entre el hero y la sección del agente: cada demo le da su forma */
+.stack-tab { position: absolute; z-index: 3; left: 50%; top: 0; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.6rem 1.1rem; border-radius: 999px; font-size: 0.85rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.stack-tab svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; animation: dvNudge 2.4s ease-in-out infinite; }
+@keyframes dvNudge { 50% { transform: translateY(3px); } }
+@media (prefers-reduced-motion: reduce) { .stack-tab svg { animation: none; } }

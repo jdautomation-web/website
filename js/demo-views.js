@@ -42,7 +42,26 @@
     });
     if (tabs.length) show(tabs[0].getAttribute("data-view"));
   }
-  function boot() { [].forEach.call(document.querySelectorAll(".dv[data-demo]"), init); }
+  /* Hero fijo: queda pegado donde empieza (debajo del menú) o, si es más alto que la pantalla,
+     donde su borde de abajo toca el borde de abajo de la pantalla, para que nunca se corte. */
+  function stickHero() {
+    var hero = document.querySelector(".stack-hero");
+    if (!hero) return;
+    var start = 0, header = document.querySelector(".site-header"), ribbon = document.querySelector(".jd-ribbon");
+    [ribbon, header].forEach(function (el) {
+      if (!el) return;
+      var pos = getComputedStyle(el).position;
+      if (pos === "sticky" || pos === "fixed") start = Math.max(start, (parseFloat(getComputedStyle(el).top) || 0) + el.offsetHeight);
+    });
+    var top = Math.min(start, window.innerHeight - hero.offsetHeight);
+    hero.style.setProperty("--stick-top", top + "px");
+  }
+  function boot() {
+    [].forEach.call(document.querySelectorAll(".dv[data-demo]"), init);
+    stickHero();
+    window.addEventListener("resize", stickHero);
+    window.addEventListener("load", stickHero);
+  }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
 })();

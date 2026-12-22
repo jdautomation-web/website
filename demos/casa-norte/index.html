@@ -16,8 +16,8 @@
     />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="../../css/fonts.css" />
-    <link rel="stylesheet" href="../../css/demo-views.css?v=20270131" />
-    <link rel="stylesheet" href="css/styles.css?v=20270132" />
+    <link rel="stylesheet" href="../../css/demo-views.css?v=20270133" />
+    <link rel="stylesheet" href="css/styles.css?v=20270133" />
     <link rel="stylesheet" href="../../css/colors.css?v=20261227" />
     <link rel="stylesheet" href="../../css/jd-ribbon.css?v=20261227" />
   </head>
@@ -48,7 +48,8 @@
     </div>
 
     <main id="contenido">
-      <section id="inicio" class="hero">
+      <div class="stack">
+      <section id="inicio" class="stack-hero hero">
         <div class="hero-card">
           <img class="hero-bg" src="assets/img/edificio.webp" alt="Edificio de ladrillo con balcones y plantas, con los cerros orientales al fondo" width="1024" height="1280" fetchpriority="high" decoding="async" />
           <p class="hero-word" aria-hidden="true">Casa Norte</p>
@@ -73,7 +74,8 @@
         </div>
       </section>
 
-      <section id="hecho" class="section done">
+      <section id="hecho" class="stack-over section done">
+        <a class="stack-tab" href="#hecho"><span>Lo que hizo Mateo</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
         <div class="wrap">
           <div class="split-head">
             <div><p class="kicker">Lo que hizo Mateo</p><h2>Cada conversación termina en una visita o en un no claro.</h2></div>
@@ -138,7 +140,9 @@
         </div>
       </section>
 
-      <section id="inmuebles" class="section band-stone">
+      </div>
+
+      <section id="inmuebles" class="stack-under section band-stone">
         <div class="wrap">
           <div class="split-head">
             <div><p class="kicker">Inmuebles destacados</p><h2>Tres direcciones, ninguna real.</h2></div>
@@ -297,7 +301,7 @@
     <script src="../../js/demos.config.js?v=20270131"></script>
     <script src="../../js/satia-embed.js"></script>
     <script src="js/config.js"></script>
-    <script src="../../js/demo-views.js?v=20270131" defer></script>
+    <script src="../../js/demo-views.js?v=20270133" defer></script>
     <script src="js/main.js?v=20270131" defer></script>
   </body>
 </html>
