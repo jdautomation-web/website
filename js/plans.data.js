@@ -2,8 +2,13 @@
  * Planes públicos — edita alcance y CTAs aquí.
  * No publiques precios. Las cifras viven solo en Notion interno.
  *
+ * Cada plan:
+ *   specs     — filas cortas de la tarjeta (agentes, canales, automatizaciones, integraciones, soporte)
+ *   includes  — qué hace, en lenguaje del cliente (el agente guiado de la home usa los tres primeros)
+ *   excludes  — qué no incluye; se muestra tal cual, en una línea
+ *
  * Estados:
- *   approved     — alcance confirmado por Diana (Crece y Escala: 16 dic 2026)
+ *   approved     — alcance confirmado por Diana (Crece y Escala: 16 dic 2026; actualizado 22 dic 2026)
  */
 window.JD_PLANS = [
   {
@@ -13,34 +18,51 @@ window.JD_PLANS = [
     who: "Consultorios y clínicas de agenda en Colombia",
     status: "approved",
     featured: false,
+    specs: [
+      ["Agentes", "1 agente dedicado"],
+      ["Canales", "WhatsApp"],
+      ["Automatizaciones", "1: recordatorio o seguimiento"],
+      ["Integraciones", "Tabla interna de Satia"],
+      ["Soporte", "Básico"]
+    ],
     includes: [
-      "Asistente en WhatsApp que responde preguntas frecuentes con la información del negocio",
-      "Agenda citas en una tabla de Satia",
+      "Agente en WhatsApp entrenado con la información de tu negocio",
+      "Responde preguntas frecuentes y califica a quien pregunta",
+      "Agenda citas o registra solicitudes",
       "Pasa a una persona lo que no puede resolver",
-      "Automatización de recordatorio de cita"
+      "Recordatorio automático de la cita o seguimiento"
     ],
     excludes: [
-      "Segundo canal",
-      "CRM",
-      "Integraciones con calendarios externos",
-      "Facturación, contenido o web"
+      "segundo canal o segundo agente",
+      "integraciones externas (calendario, CRM, tienda)",
+      "reportes avanzados",
+      "facturación, contenido ni web"
     ]
   },
   {
     id: "inicia",
     name: "Inicia",
-    subtitle: "Primer agente + un flujo",
+    subtitle: "Hasta dos canales",
     who: "Emprendedores y equipos de 1 a 5 personas",
     status: "approved",
     featured: false,
-    includes: [
-      "Asistente con IA de preguntas frecuentes en un canal (WhatsApp o web)",
-      "Un flujo de automatización (por ejemplo, aviso de un formulario a una hoja)",
-      "Ajustes menores a tu sitio",
-      "Piezas de contenido puntuales al mes",
-      "Soporte por correo"
+    specs: [
+      ["Agentes", "1 intermedio o hasta 2 simples"],
+      ["Canales", "Hasta 2, por ejemplo WhatsApp y chat web"],
+      ["Automatizaciones", "Hasta 2"],
+      ["Integraciones", "1 externa: calendario, hojas o tu CRM"],
+      ["Soporte", "Básico"]
     ],
-    excludes: []
+    includes: [
+      "Todo lo de Entrada, en hasta dos canales",
+      "Atiende, califica, agenda o toma pedidos",
+      "Por ejemplo: recordatorio de cita y aviso al equipo, o seguimiento a clientes que no respondieron"
+    ],
+    excludes: [
+      "procesos internos de varios pasos",
+      "más de una integración externa",
+      "facturación electrónica, contenido ni web"
+    ]
   },
   {
     id: "crece",
@@ -49,14 +71,24 @@ window.JD_PLANS = [
     who: "Pymes que ya tienen un canal atendido y quieren crecer",
     status: "approved",
     featured: true,
-    includes: [
-      "Agente que conoce el negocio, agenda y califica leads en más de un canal",
-      "Varios flujos: seguimiento, recordatorios y registro de contactos",
-      "Recordatorios de pago y avisos de facturas vencidas sobre el sistema que ya uses (sin emitir factura electrónica)",
-      "Más contenido y cuidado mensual de la web",
-      "Soporte más cercano y una reunión de seguimiento"
+    specs: [
+      ["Agentes", "Hasta 2, uno especializado"],
+      ["Canales", "Hasta 3: WhatsApp, Instagram, chat web o correo"],
+      ["Automatizaciones", "Hasta 4"],
+      ["Integraciones", "Hasta 2 externas: CRM, calendario, tienda o ERP"],
+      ["Soporte", "Estándar"]
     ],
-    excludes: []
+    includes: [
+      "Todo lo de Inicia, en hasta tres canales",
+      "Un segundo agente especializado, por ejemplo en ventas o en cartera",
+      "Recordatorios de pago y avisos de facturas vencidas con los datos de tu sistema",
+      "Reactivación de clientes y reparto de prospectos al equipo"
+    ],
+    excludes: [
+      "emisión de factura electrónica DIAN",
+      "desarrollos a la medida fuera de Satia",
+      "contenido ni web"
+    ]
   },
   {
     id: "escala",
@@ -65,16 +97,32 @@ window.JD_PLANS = [
     who: "Empresas que necesitan agentes conectados a sus sistemas",
     status: "approved",
     featured: false,
-    includes: [
-      "Agente multicanal con paso a una persona y conexión a herramientas internas",
-      "Flujos a la medida y horas de desarrollo cada mes",
-      "Cobros y reporte de cartera a partir de los datos del cliente (sin emitir facturas)",
-      "Más contenido, web y un tablero de indicadores",
-      "Soporte prioritario"
+    specs: [
+      ["Agentes", "3 o más, incluidos agentes de varios pasos"],
+      ["Canales", "Todos los que use tu operación"],
+      ["Automatizaciones", "A la medida de tu flujo"],
+      ["Integraciones", "3 o más: CRM, ERP, pasarelas, bases de datos o APIs"],
+      ["Soporte", "Premium"]
     ],
-    excludes: []
+    includes: [
+      "Procesos internos completos: ventas, cotizaciones, agenda, cobros y reporte de cartera",
+      "Automatizaciones diseñadas según cómo trabaja tu negocio",
+      "Alertas internas para que el equipo actúe a tiempo"
+    ],
+    excludes: [
+      "emisión de factura electrónica DIAN",
+      "licencias de terceros",
+      "contenido ni web"
+    ]
   }
 ];
+
+/* Franja de lanzamiento: oferta temporal para los primeros pilotos. Sin precios. Para quitarla, pon null. */
+window.JD_PLAN_LAUNCH = {
+  tag: "Lanzamiento",
+  text: "Cupos especiales para los primeros pilotos: un agente en WhatsApp con condiciones de lanzamiento.",
+  cta: "Pregunta por un cupo"
+};
 
 window.JD_PLAN_NOTES = [
   "Implementación al inicio y luego mensualidad. El detalle se da en la llamada.",

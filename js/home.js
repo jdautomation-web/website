@@ -96,7 +96,8 @@
   document.querySelectorAll('.glow-group').forEach(function (grp) {
     track(grp, function (x, y) {
       // primero todas las lecturas, después todas las escrituras (un solo cálculo de diseño)
-      var cards = grp.querySelectorAll('.glow'), boxes = [];
+      // un grupo que también es .glow (la barra del hero) se ilumina a sí mismo
+      var cards = grp.matches('.glow') ? [grp] : grp.querySelectorAll('.glow'), boxes = [];
       for (var i = 0; i < cards.length; i++) boxes.push(cards[i].getBoundingClientRect());
       for (var j = 0; j < cards.length; j++) {
         cards[j].style.setProperty('--x', Math.round(x - boxes[j].left) + 'px');
@@ -288,6 +289,15 @@
     s.setAttribute('class', 'ic'); s.setAttribute('aria-hidden', 'true'); u.setAttribute('href', '#' + id); s.appendChild(u); return s;
   }
   var grid = document.getElementById('plan-grid');
+  /* Franja de lanzamiento (temporal, primeros pilotos), encima de las tarjetas */
+  var launch = window.JD_PLAN_LAUNCH;
+  if (grid && launch) {
+    var bar = el('div', 'plan-launch');
+    var tag = el('span', 'live'); tag.appendChild(el('span', 'pulse')); tag.appendChild(document.createTextNode(launch.tag)); bar.appendChild(tag);
+    bar.appendChild(el('p', '', launch.text));
+    var go = el('a', 'plan-launch-go', launch.cta); go.href = '#cotizar'; go.appendChild(icon('i-arrow')); bar.appendChild(go);
+    grid.parentNode.insertBefore(bar, grid);
+  }
   if (grid && window.JD_PLANS) {
     window.JD_PLANS.forEach(function (p) {
       var card = el('article', 'card plan lift glow' + (p.featured ? ' feat' : ''));
@@ -295,10 +305,15 @@
       card.appendChild(el('h3', '', p.name));
       card.appendChild(el('p', 'who', p.subtitle));
       card.appendChild(el('p', '', p.who));
+      if (p.specs && p.specs.length) {
+        var dl = el('dl', 'plan-specs');
+        p.specs.forEach(function (r) { var row = el('div'); row.appendChild(el('dt', '', r[0])); row.appendChild(el('dd', '', r[1])); dl.appendChild(row); });
+        card.appendChild(dl);
+      }
       var ul = el('ul');
       p.includes.forEach(function (t) { var li = el('li'); li.appendChild(icon('i-check')); li.appendChild(el('span', '', t)); ul.appendChild(li); });
       card.appendChild(ul);
-      if (p.excludes && p.excludes.length) card.appendChild(el('p', 'ex', 'No incluye: ' + p.excludes.join(', ').toLowerCase() + '.'));
+      if (p.excludes && p.excludes.length) card.appendChild(el('p', 'ex', 'No incluye: ' + p.excludes.join(', ') + '.'));
       var a = el('a', 'btn' + (p.featured ? ' btn-dark' : ' ghost'), 'Quiero ' + p.name);
       a.href = '#cotizar';
       a.addEventListener('click', function () { document.dispatchEvent(new CustomEvent('jd:plan', { detail: p })); });
