@@ -52,8 +52,8 @@
        caja crece hacia arriba y lo nuevo queda blanco, con la letra invisible. Donde el navegador
        acepta filtros SVG en backdrop-filter (Chrome, Edge, Firefox), una capa encima la encuentra sola
        en cada cuadro, mida lo que mida: toma lo muy claro (caja y letra), borra lo delgado (texto de
-       los mensajes, bordes de las sugerencias, barra de scroll) y se queda con la zona grande,
-       esquinas incluidas. Ahí
+       los mensajes, bordes de las sugerencias, barra de scroll), se queda con la zona grande y le
+       rellena los huecos (texto de ayuda, botón de enviar). Ahí
        invierte y amplifica la diferencia entre letra y fondo (como brightness 12) y un anillo del
        mismo tono tapa el borde. En claro el chat ya viene invertido, así que busca lo muy oscuro. Safari no
        aplica estos filtros: ahí siguen las capas de alto fijo. */
@@ -67,10 +67,14 @@
         return '<filter id="' + id + '" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">' +
           '<feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .2126 .7152 .0722 0 0"/>' +
           '<feComponentTransfer result="bright"><feFuncA type="discrete" tableValues="' + lumTable + '"/></feComponentTransfer>' +
-          '<feMorphology operator="erode" radius="3"/><feMorphology operator="dilate" radius="3"/>' +
-          /* recupera las esquinas redondeadas que la apertura deja por fuera */
-          '<feMorphology operator="dilate" radius="4"/><feComposite in2="bright" operator="in"/>' +
-          /* el borde de 2 px (antialias de la caja, más gris que la letra) va con el tono plano del anillo */
+          /* apertura: borra lo delgado (letra de los mensajes, bordes de las sugerencias, scroll) */
+          '<feMorphology operator="erode" radius="3"/><feMorphology operator="dilate" radius="3" result="open"/>' +
+          /* cierre: rellena los huecos dentro de la caja (texto gris de ayuda y botón de enviar), así el
+             recoloreo es continuo y los bordes del botón y las letras quedan suaves */
+          '<feMorphology operator="dilate" radius="22"/><feMorphology operator="erode" radius="22"/>' +
+          /* el cierre se come lo que queda a menos de 22 px del borde de la capa: se devuelve con la apertura */
+          '<feComposite in2="open" operator="over"/>' +
+          /* el borde de 2 px (antialias de la caja) va con el tono plano del anillo */
           '<feMorphology operator="erode" radius="2" result="box"/>' +
           '<feMorphology in="box" operator="dilate" radius="5" result="box2"/>' +
           '<feColorMatrix in="SourceGraphic" type="matrix" values="' + g + g + g + '0 0 0 0 1"/>' +
@@ -83,10 +87,10 @@
       }
       var svgWrap = document.createElement('div');
       svgWrap.innerHTML = '<svg id="jd-satia-filters" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">' +
-        /* Oscuro: lo más claro que ~0.9; blanco → carbón (#1B2A24), letra → clara */
-        boxFilter('jd-satia-box-dark', table(58, 64), 12, '#1B2A24', [27 / 255, 42 / 255, 36 / 255]) +
-        /* Claro (chat invertido): lo más oscuro que ~0.1; negro → blanco, letra → oscura */
-        boxFilter('jd-satia-box-light', table(0, 6), 1, '#FFFFFF', [0, 0, 0]) + '</svg>';
+        /* Oscuro: lo más claro que ~0.8; blanco → carbón (#1B2A24), letra → clara, botón → claro */
+        boxFilter('jd-satia-box-dark', table(52, 64), 12, '#1B2A24', [27 / 255, 42 / 255, 36 / 255]) +
+        /* Claro (chat invertido): lo más oscuro que ~0.2; negro → blanco, letra y botón → tinta (#0E1613) */
+        boxFilter('jd-satia-box-light', table(0, 13), 1, '#FFFFFF', [14 / 255, 22 / 255, 19 / 255]) + '</svg>';
       document.body.appendChild(svgWrap.firstChild);
     }
     if (svgBox) {
