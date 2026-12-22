@@ -1,0 +1,163 @@
+/* Rediseño de Piel Clara (dic 2026): hero a todo el ancho con la marca gigante, «Lo que hizo Laura»,
+   el consultorio en fotos y la marca en el pie. Va encima de styles.css. */
+
+/* ---------- Hero: sin recuadro, sobre la misma niebla del menú ----------
+   El menú, el fondo de la página y el hero comparten --pc-mist, así arriba todo se ve como una sola pieza.
+   La marca va completa arriba; debajo, el texto, la foto con sus etiquetas y el horario en una fila. */
+:root { --pc-mist: #eef3ef; }
+body { background: var(--pc-mist); }
+.site-header { background: var(--pc-mist); border-bottom-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.hero-x { padding: 0; background: var(--pc-mist); }
+.hx-card {
+  position: relative; isolation: isolate;
+  min-height: calc(100svh - 6rem); padding: clamp(0.6rem, 1.6vw, 1.4rem) clamp(1.2rem, 4vw, 4rem) clamp(1.6rem, 3vw, 2.6rem);
+  display: flex; flex-direction: column;
+  background:
+    radial-gradient(45% 55% at 50% 62%, rgba(255, 255, 255, .85), transparent 70%),
+    radial-gradient(40% 50% at 8% 90%, color-mix(in srgb, var(--pc-sage) 10%, transparent), transparent 70%),
+    radial-gradient(40% 50% at 95% 20%, color-mix(in srgb, #f3e5dc 55%, transparent), transparent 70%),
+    var(--pc-mist);
+}
+.hx-word {
+  margin: 0; text-align: center; padding-top: 0.04em;
+  font-family: var(--pc-font-display); font-weight: 600; letter-spacing: -0.045em; line-height: 1; white-space: nowrap;
+  font-size: clamp(4.4rem, 18.5vw, 19rem);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--pc-sage) 70%, #fff) 10%, color-mix(in srgb, var(--pc-sage) 18%, var(--pc-mist)) 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hx-bottom { margin-top: auto; padding-top: clamp(1rem, 2.4vh, 2rem); display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, .85fr); gap: clamp(1.4rem, 3vw, 3rem); align-items: end; }
+.hx-stage { position: relative; align-self: center; padding: 1.4rem 0; }
+.hx-still { position: relative; margin: 0 auto; width: min(100%, 28rem); border-radius: 2rem; overflow: hidden; box-shadow: 0 50px 80px -40px rgba(27, 39, 36, .45); animation: pcFloat 7s ease-in-out infinite; }
+.hx-still img { width: 100%; height: auto; display: block; }
+@keyframes pcFloat { 50% { transform: translateY(-10px); } }
+.hx-tag { position: absolute; z-index: 2; display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.45rem 0.85rem 0.45rem 0.45rem; border-radius: 999px; background: color-mix(in srgb, #fff 86%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid var(--pc-sage-border); font-size: 0.8rem; font-weight: 600; color: var(--pc-ink); white-space: nowrap; box-shadow: 0 14px 30px -16px rgba(27, 39, 36, .35); animation: pcFloat 6s ease-in-out infinite; }
+.hx-tag.t1 { left: -6%; top: 14%; }
+.hx-tag.t2 { right: -8%; top: 0; animation-delay: -2s; }
+.hx-tag.t3 { right: -4%; bottom: 6%; animation-delay: -4s; }
+.hx-ic { flex: none; width: 1.8rem; height: 1.8rem; border-radius: 50%; display: grid; place-items: center; background: var(--pc-sage-soft); color: var(--pc-sage); }
+.hx-ic svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.hx-kicker { margin: 0 0 0.7rem; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--pc-sage); }
+.hx-copy h1 { margin: 0; font-size: clamp(2rem, 3vw, 3.1rem); line-height: 1.04; letter-spacing: -0.03em; max-width: 16ch; }
+.hx-copy .hero-lead { margin-top: 1rem; max-width: 44ch; }
+.hx-copy .hero-actions { margin-top: 1.4rem; }
+.hx-side { justify-self: end; width: min(100%, 21rem); display: grid; gap: 0.6rem; }
+.hx-side .status-card { position: static; inset: auto; width: 100%; margin: 0; }
+.hx-side .hero-address { margin: 0; font-size: 0.86rem; color: var(--pc-muted); }
+
+/* ---------- Encabezados de sección ---------- */
+.split-head { display: grid; gap: 1rem; align-items: end; margin-bottom: 1.8rem; padding-bottom: 1.4rem; border-bottom: 1px solid var(--pc-line); }
+.split-head .section-lead { margin: 0; }
+@media (min-width: 860px) { .split-head { grid-template-columns: 1.2fr 1fr; } .split-head > :last-child { justify-self: end; } }
+.eyebrow-pc { display: inline-block; margin: 0 0 0.8rem; padding: 0.25rem 0.75rem; border-radius: 999px; background: var(--pc-sage-soft); color: var(--pc-sage); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+
+/* ---------- «Lo que hizo Laura» ---------- */
+.done-pc { background: linear-gradient(180deg, var(--pc-paper), var(--pc-sage-soft)); }
+.done-pc .dv { --dv-ink: var(--pc-ink); --dv-muted: var(--pc-muted); --dv-line: var(--pc-line); --dv-surface: #fff; --dv-soft: #f4f7f5; --dv-accent: var(--pc-sage); }
+
+/* ---------- El consultorio en fotos ---------- */
+.place-grid { display: grid; gap: 1rem; grid-template-columns: 1.4fr 1fr; grid-template-rows: auto auto; }
+.place-photo { position: relative; margin: 0; border-radius: 1.6rem; overflow: hidden; min-height: 14rem; }
+.place-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.place-photo.big { grid-row: 1 / 3; min-height: 26rem; }
+.place-photo figcaption { position: absolute; left: 0.9rem; bottom: 0.9rem; padding: 0.4rem 0.8rem; border-radius: 999px; background: color-mix(in srgb, #fff 86%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); font-size: 0.8rem; font-weight: 600; color: var(--pc-ink); }
+.place-card { display: flex; flex-direction: column; align-items: flex-start; gap: 0.7rem; padding: 1.5rem; border-radius: 1.6rem; background: var(--pc-sage); color: #fff; }
+.place-card h3 { margin: 0.4rem 0 0; font-size: 1.7rem; line-height: 1.1; }
+.place-card p { margin: 0; color: #dfeae5; }
+.place-card .hx-ic { background: color-mix(in srgb, #fff 18%, transparent); color: #fff; }
+.place-card .btn-primary { margin-top: auto; background: #fff; color: var(--pc-sage-deep); }
+
+/* ---------- Pie con la marca gigante ---------- */
+.site-footer { overflow: hidden; }
+.footer-word { margin: 1.6rem 0 0; padding-bottom: .1em; text-align: center; font-family: var(--pc-font-display); font-weight: 600; line-height: 1; letter-spacing: -0.045em; white-space: nowrap; font-size: clamp(4.2rem, 15vw, 16rem); background: linear-gradient(180deg, color-mix(in srgb, var(--pc-sage) 55%, transparent), color-mix(in srgb, var(--pc-sage) 8%, transparent)); -webkit-background-clip: text; background-clip: text; color: transparent; user-select: none; }
+
+/* ---------- Celular ---------- */
+@media (max-width: 1080px) {
+  .hx-bottom { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .hx-stage { grid-row: 1; grid-column: 1 / -1; }
+  .hx-still { width: min(70%, 26rem); }
+  .hx-tag.t1 { left: 6%; } .hx-tag.t2 { right: 6%; } .hx-tag.t3 { right: 10%; }
+}
+@media (max-width: 760px) {
+  .hx-bottom { grid-template-columns: 1fr; }
+  .hx-side { justify-self: stretch; width: 100%; }
+}
+@media (max-width: 760px) {
+  .hx-card { min-height: 0; padding: 0.4rem 1.1rem 1.6rem; }
+  .hx-word { font-size: 18.6vw; }
+  .hx-stage { padding: 1rem 0 0.4rem; }
+  .hx-still { width: 88%; }
+  .hx-tag { font-size: 0.72rem; padding: 0.35rem 0.65rem 0.35rem 0.35rem; }
+  .hx-ic { width: 1.5rem; height: 1.5rem; }
+  .hx-tag.t1 { left: 0; top: 10%; } .hx-tag.t2 { right: 0; top: auto; bottom: 18%; } .hx-tag.t3 { display: none; }
+  .place-grid { grid-template-columns: 1fr; }
+  .place-photo.big { grid-row: auto; min-height: 18rem; }
+}
+
+/* Menú en una línea */
+.nav-primary a, .logo-text { white-space: nowrap; }
+
+/* ---------- Unión hero ↔ «Lo que hizo Laura»: la niebla del hero sigue y una píldora de vidrio las une ---------- */
+.done-pc.stack-over { margin-inline: 10px; border-radius: 2rem; background: linear-gradient(180deg, #fbfaf7 0%, #f3f6f3 30%, var(--pc-sage-soft) 100%); border: 1px solid var(--pc-sage-border); }
+.done-pc .stack-tab { background: color-mix(in srgb, #fff 80%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border: 1px solid var(--pc-sage-border); color: var(--pc-sage); box-shadow: 0 14px 30px -14px rgba(27, 39, 36, .4); }
+.stack-under.place { background: var(--pc-paper); }
+@media (max-width: 760px) { .done-pc.stack-over { margin-inline: 8px; } }
+
+/* ---------- Secciones de abajo con el estilo nuevo (dic 2026) ----------
+   Mismo lenguaje que el hero y «Lo que hizo Laura»: encabezado partido con etiqueta, tarjetas redondeadas
+   sobre papel, y dos paneles con margen (los cuatro pasos y la política de 12 horas). */
+.pc-sec { background: var(--pc-paper); }
+.pc-sec.section { padding-block: clamp(3.4rem, 7vw, 5.4rem); }
+.pc-sec .split-head .section-lead { margin: 0; max-width: 40ch; }
+.pc-sec .section-title { font-weight: 600; letter-spacing: -0.02em; }
+
+/* Servicios: lista y detalle en una sola tarjeta */
+#servicios .services-grid { margin-top: 0; padding: 0.6rem; border-radius: 2rem; background: #fff; border: 1px solid var(--pc-line); box-shadow: 0 30px 60px -40px rgba(27, 39, 36, .3); }
+@media (min-width: 900px) { #servicios .services-grid { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 0.6rem; } }
+#servicios .service-tabs { gap: 0.3rem; padding: 0.4rem; }
+#servicios .service-tab { min-height: 3.3rem; border: 1px solid transparent; border-radius: 1rem; padding: 0.7rem 1rem; }
+#servicios .service-tab:hover { background: var(--pc-paper); }
+#servicios .service-tab[aria-selected='true'] { background: var(--pc-sage-soft); border-color: var(--pc-sage-border); color: var(--pc-sage-deep); }
+#servicios .service-panel { border: 0; border-radius: 1.6rem; background: linear-gradient(160deg, var(--pc-mist), #f6f2ec); }
+
+/* Especialistas: tres tarjetas */
+.specialist-list { border-top: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+.specialist { grid-template-columns: auto 1fr; padding: 1.4rem; border: 1px solid var(--pc-line); border-radius: 1.6rem; background: #fff; transition: transform .3s var(--pc-ease), box-shadow .3s; }
+.specialist:hover { transform: translateY(-3px); box-shadow: 0 24px 40px -28px rgba(27, 39, 36, .35); }
+@media (min-width: 640px) { .specialist { padding-block: 1.4rem; grid-template-columns: auto 1fr; } .specialist-action { grid-column: 1 / -1; } }
+.specialist-avatar { width: 4.4rem; height: 4.4rem; }
+.specialist h3 { font-size: 1.45rem; font-weight: 600; }
+.specialist-action .btn { width: 100%; }
+
+/* Cuatro pasos: panel rosado con margen y tarjetas numeradas */
+.pc-steps.section { margin-inline: 10px; border-radius: 2rem; background: linear-gradient(180deg, #f6ebe3, var(--pc-blush)); }
+.pc-steps .split-head { border-bottom-color: color-mix(in srgb, var(--pc-ink) 12%, transparent); }
+.pc-steps .steps { margin-top: 0; gap: 0.8rem; }
+.pc-steps .steps li { padding: 1.3rem; border-radius: 1.4rem; background: color-mix(in srgb, #fff 78%, transparent); border: 1px solid color-mix(in srgb, #fff 90%, transparent); }
+.pc-steps .step-num { display: grid; place-items: center; width: 2.8rem; height: 2.8rem; border-radius: 50%; background: var(--pc-sage); color: #fff; font-size: 1.3rem; }
+.pc-steps .steps-cta { margin-top: 1.6rem; }
+
+/* Disponibilidad: el marco de la vista con el mismo borde que el panel de Laura */
+#disponibilidad .agenda-frame-wrap { margin-top: 0; border-radius: 1.6rem; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .22); }
+
+/* Ubicación: dos tarjetas */
+#ubicacion .location-grid { align-items: stretch; }
+.loc-card { padding: clamp(1.2rem, 2.4vw, 1.8rem); border-radius: 1.6rem; background: #fff; border: 1px solid var(--pc-line); }
+.loc-title, #ubicacion .hours-heading { margin: 0 0 0.8rem; font-family: var(--pc-font-display); font-size: 1.5rem; font-weight: 600; }
+#ubicacion .map-wrap { border-radius: 1.2rem; overflow: hidden; }
+
+/* Política de 12 horas: panel verde con margen */
+#politica { margin-inline: 10px; border-radius: 2rem; background: var(--pc-sage); color: #fff; }
+#politica .eyebrow-pc { background: color-mix(in srgb, #fff 16%, transparent); color: #fff; }
+#politica .section-title { color: #fff; }
+#politica .policy-list li, #politica .policy-follow { color: #e3ece8; }
+#politica .policy-list strong { color: #fff; }
+#politica .policy-list li::before { background: #fff; }
+
+/* Preguntas */
+#preguntas .faq-item { border-bottom-color: var(--pc-line); }
+#preguntas .faq-item summary { font-weight: 600; }
+#preguntas .faq-plus { display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--pc-sage-soft); color: var(--pc-sage); }
+
+@media (max-width: 760px) {
+  .pc-steps.section, #politica { margin-inline: 8px; border-radius: 1.6rem; }
+}
