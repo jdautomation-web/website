@@ -415,9 +415,9 @@ h2 { font-family: var(--f-display); font-size: clamp(34px, 4.6vw, 60px); line-he
 .dimg { position: relative; height: 200px; background-size: cover; background-position: top center; transition: transform .8s var(--ease); transform-origin: top; }
 .dimg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 35%, var(--sf)), radial-gradient(ellipse at 50% 0%, transparent 40%, color-mix(in srgb, var(--sf) 50%, transparent)); }
 .demo:hover .dimg { transform: scale(1.06); }
-.img-demo-piel-clara { background-image: url("../assets/cards/demo-piel-clara.webp?v=20270133"); }
-.img-demo-don-hogar { background-image: url("../assets/cards/demo-don-hogar.webp?v=20270133"); }
-.img-demo-casa-norte { background-image: url("../assets/cards/demo-casa-norte.webp?v=20270133"); }
+.img-demo-piel-clara { background-image: url("../assets/cards/demo-piel-clara.webp?v=20270138"); }
+.img-demo-don-hogar { background-image: url("../assets/cards/demo-don-hogar.webp?v=20270138"); }
+.img-demo-casa-norte { background-image: url("../assets/cards/demo-casa-norte.webp?v=20270138"); }
 .demo-in { position: relative; display: flex; flex-direction: column; gap: 14px; padding: 4px 28px 26px; margin-top: -30px; flex: 1; }
 .demo-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--mu); }
 .demo h3 { font: 700 54px/.95 var(--f-display); letter-spacing: -.03em; text-transform: uppercase; }
@@ -444,7 +444,8 @@ h2 { font-family: var(--f-display); font-size: clamp(34px, 4.6vw, 60px); line-he
 /* ---------- Proceso ---------- */
 .proceso { background: linear-gradient(to bottom, var(--bg), var(--alt) 22%, var(--alt) 78%, var(--bg)); padding: 88px 0 100px; }
 .proceso .gl-ribbons { inset: 0; width: 100%; height: 100%; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent); }
-.line { position: relative; height: 2px; margin: 0 26px -30px; background: var(--ln); }
+/* La línea de los pasos va encima de las tarjetas, no debajo de su borde (se veían rayitas sueltas entre tarjetas) */
+.line { position: relative; height: 2px; margin: 4px 26px 6px; background: var(--ln); }
 .draw { height: 100%; background: var(--mint); transform-origin: left; }
 .runner { position: absolute; top: -5px; left: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 6px color-mix(in srgb, var(--c-mint) 25%, transparent), 0 0 24px 6px color-mix(in srgb, var(--c-mint) 60%, transparent); animation: run 6s cubic-bezier(.6, 0, .4, 1) infinite; }
 @keyframes run { 0% { transform: translateX(0); opacity: 0; } 8%, 92% { opacity: 1; } 100% { transform: translateX(1124px); opacity: 0; } }
@@ -914,3 +915,22 @@ h2 { font-family: var(--f-display); font-size: clamp(34px, 4.6vw, 60px); line-he
   .agent-hello-sub { font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { .agent-hello { animation: none; transition: none; } }
+
+/* ---------- Atajos a bloques que viven completos en otra página (dic 2026) ----------
+   En las subpáginas, en vez de repetir el proceso, las demos o los planes, va una tarjeta corta que lleva allá. */
+.jump-sec { padding: 40px 0 64px; }
+.jumps { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.jump { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 26px 28px; border-radius: 24px; border: 1px solid var(--ln); background: var(--sf); color: var(--tx); text-decoration: none; transition: transform .3s var(--ease), border-color .3s; }
+.jump:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--c-mint) 45%, transparent); }
+.jump-k { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--mint); }
+[data-theme="light"] .jump-k { color: var(--sage); }
+.jump-t { font: 700 clamp(20px, 2.2vw, 26px)/1.15 var(--f-display); text-transform: uppercase; letter-spacing: -.02em; max-width: 22ch; }
+.jump-go { margin-top: 6px; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; }
+.jump-go .ic { width: 16px; height: 16px; transition: transform .25s var(--ease); }
+.jump:hover .jump-go .ic { transform: translateX(4px); }
+
+/* Títulos con una píldora larga: en celular la píldora se parte por línea en vez de volverse una mancha */
+@media (max-width: 640px) {
+  .hl-long { display: inline; transform: none; padding: .02em .22em .04em; -webkit-box-decoration-break: clone; box-decoration-break: clone; border-radius: .5em; }
+  .page-hero h1:has(.hl-long) { line-height: 1.14; }
+}

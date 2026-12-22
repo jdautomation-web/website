@@ -79,6 +79,8 @@
     var hero = document.querySelector(".stack-hero");
     if (!hero) return;
     var start = 0, header = document.querySelector(".site-header"), ribbon = document.querySelector(".jd-ribbon");
+    /* Si el menú va encima del hero (data-over-hero), el hero queda fijo justo debajo de la cinta */
+    if (header && header.hasAttribute("data-over-hero")) header = null;
     [ribbon, header].forEach(function (el) {
       if (!el) return;
       var pos = getComputedStyle(el).position;
@@ -107,8 +109,30 @@
     new MutationObserver(queue).observe(launcher, { attributes: true, attributeFilter: ["aria-expanded"] });
     update();
   }
+  /* Menú encima del hero (Casa Norte): transparente mientras está sobre el hero y «Lo que hizo…»;
+     vuelve a ser sólido cuando la sección siguiente llega debajo del menú. Guarda su altura en --hh. */
+  function headerOverHero() {
+    var header = document.querySelector(".site-header[data-over-hero]");
+    var under = document.querySelector(".stack-under");
+    var over = document.querySelector(".stack-over");
+    if (!header || !under) return;
+    var ticking = false;
+    function update() {
+      ticking = false;
+      document.documentElement.style.setProperty("--hh", header.offsetHeight + "px");
+      var bottom = header.getBoundingClientRect().bottom;
+      header.classList.toggle("is-over", under.getBoundingClientRect().top > bottom);
+      /* Sobre «Lo que hizo…» toma el fondo de esa sección, para que su píldora no quede detrás del logo */
+      header.classList.toggle("is-on-over", !!over && over.getBoundingClientRect().top < bottom);
+    }
+    function queue() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", queue);
+    update();
+  }
   function boot() {
     [].forEach.call(document.querySelectorAll(".dv[data-demo]"), init);
+    headerOverHero();
     launcherAway();
     stickHero();
     window.addEventListener("resize", stickHero);
