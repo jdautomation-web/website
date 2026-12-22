@@ -96,7 +96,7 @@ Cada demo es un sitio de marca, no una plantilla JD:
 
 Las tres llevan chat flotante y, en «Lo que hizo el agente», el panel en vivo de Satia (un iframe por demo, con las pestañas internas de Calendario/Pedidos y Clientes). Las URLs viven **solo** en `js/demos.config.js` (`views.panel` y `views.clientes`).
 
-Piel Clara: disponibilidad pública embebida y `postMessage` `piel_clara_horario` con origen `https://satia.so` / `https://www.satia.so`. «Acceso consultorio» abre Satia en pestaña nueva; **no se embebe** (datos de pacientes). El mapa de Google no va en iframe (la CSP no lo permite): hay ilustración y enlace.
+Piel Clara: disponibilidad pública embebida y `postMessage` `piel_clara_horario` con origen `https://satia.so` / `https://www.satia.so`. El mapa de Google no va en iframe (la CSP no lo permite): hay ilustración y enlace.
 
 Camila y Mateo no tienen bienvenida: `intro` y `tryPrompts` salen del mismo config y se pintan en el panel.
 
