@@ -6,10 +6,10 @@ import os, sys
 from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SETS = {
-    'dh': ('demos/don-hogar/assets/img', {'olla': (800, 800), 'sabanas': (800, 800), 'toallas': (800, 800), 'jarra': (800, 800),
-            'cubiertos': (800, 800), 'almohada': (800, 800), 'mostrador': (1600, None)}),
-    'cn': ('demos/casa-norte/assets/img', {'edificio': (800, 1000), 'usaquen': (1024, 768), 'cedritos': (1024, 768), 'chapinero': (1024, 768)}),
-    'pc': ('demos/piel-clara/assets/img', {'productos': (1024, 768), 'recepcion': (1024, 768), 'tratamiento': (1024, 768)}),
+    'dh': ('demos/don-hogar/assets/img', {'olla': (900, 900), 'sabanas': (900, 900), 'toallas': (900, 900), 'jarra': (900, 900),
+            'cubiertos': (900, 900), 'almohada': (900, 900), 'mostrador': (1536, None)}),
+    'cn': ('demos/casa-norte/assets/img', {'edificio': (1024, 1280), 'usaquen': (1280, 960), 'cedritos': (1280, 960), 'chapinero': (1280, 960)}),
+    'pc': ('demos/piel-clara/assets/img', {'productos': (1280, 960), 'recepcion': (1280, 960), 'tratamiento': (1280, 960)}),
 }
 src = sys.argv[1]
 for key, (out, names) in SETS.items():
