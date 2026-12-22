@@ -27,7 +27,7 @@
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="assets/favicon.svg" />
     <link rel="stylesheet" href="../../css/fonts.css" />
-    <link rel="stylesheet" href="../../css/demo-views.css?v=20270133" />
+    <link rel="stylesheet" href="../../css/demo-views.css?v=20270134" />
     <link rel="stylesheet" href="css/styles.css?v=20270133" />
     <link rel="stylesheet" href="css/redesign.css?v=20270133" />
     <link rel="stylesheet" href="../../css/colors.css?v=20261227" />
@@ -121,41 +121,22 @@
         <div class="container">
           <div class="split-head">
             <div><p class="eyebrow-pc">Lo que hizo Laura</p><h2 class="section-title">La agenda se llena sola, y bien.</h2></div>
-            <p class="section-lead">Laura agenda, confirma por correo y avisa cuando alguien cancela. Esto es lo que ve el consultorio al empezar el día.</p>
+            <p class="section-lead">Laura agenda, confirma por correo y avisa cuando alguien cancela. El panel se actualiza en vivo: calendario y clientes.</p>
           </div>
           <div class="dv" data-demo="piel-clara">
             <div class="dv-shell">
               <div class="dv-bar">
                 <span class="dv-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                <div class="dv-tabs" role="tablist" aria-label="Vistas del consultorio">
-                  <button type="button" class="dv-tab" role="tab" data-view="agenda" aria-selected="true">Agenda del día</button>
-                  <button type="button" class="dv-tab" role="tab" data-view="resumen" aria-selected="false">Resumen del día</button>
-                </div>
+                <p class="dv-title">Calendario y clientes</p>
                 <span class="dv-live">Actualizado por Laura</span>
               </div>
-              <div class="dv-panel" role="tabpanel" data-view="agenda" aria-label="Agenda del día">
+              <div class="dv-panel" data-view="panel" aria-label="Panel en vivo de Piel Clara: calendario y clientes">
                 <div class="dv-mock">
                   <div class="dv-head"><h4>Agenda de hoy</h4><small>Por especialista · hora de Bogotá</small></div>
                   <div class="dv-cols">
                     <div class="dv-col"><h5>Dra. Morales · clínica</h5><div class="dv-slot"><b>8:00 a. m. · Valoración de primera vez</b><small>Paciente M. R. · confirmada por correo</small></div><div class="dv-slot"><b>9:00 a. m. · Control de acné</b><small>Paciente J. C. · confirmada</small></div><div class="dv-slot free"><b>10:00 a. m.</b><small>Libre · se liberó por cancelación</small></div></div>
                     <div class="dv-col"><h5>Dra. Ríos · estética</h5><div class="dv-slot"><b>8:30 a. m. · Limpieza facial</b><small>Paciente A. G. · confirmada</small></div><div class="dv-slot"><b>11:00 a. m. · Seguimiento estético</b><small>Paciente L. P. · reprogramada</small></div></div>
                     <div class="dv-col"><h5>Dra. Vega · procedimientos</h5><div class="dv-slot"><b>2:00 p. m. · Evaluación de manchas</b><small>Paciente S. T. · confirmada</small></div><div class="dv-slot free"><b>3:30 p. m.</b><small>Libre</small></div></div>
-                  </div>
-                </div>
-                <span class="dv-mock-tag">Maqueta · datos de demostración</span>
-              </div>
-              <div class="dv-panel" role="tabpanel" data-view="resumen" aria-label="Resumen del día" hidden>
-                <div class="dv-mock">
-                  <div class="dv-head"><h4>Resumen del día</h4><small>Le llega al consultorio al cierre</small></div>
-                  <div class="dv-kpis">
-                    <div class="dv-kpi"><small>Citas agendadas por Laura</small><b>11</b><em>7 de primera vez</em></div>
-                    <div class="dv-kpi"><small>Confirmaciones enviadas</small><b>11</b><em>por correo</em></div>
-                    <div class="dv-kpi"><small>Reprogramadas a tiempo</small><b>2</b><em>con más de 12 horas</em></div>
-                    <div class="dv-kpi"><small>Pasadas al equipo</small><b>1</b><em>pregunta médica</em></div>
-                  </div>
-                  <div class="dv-split">
-                    <div><h5 class="dv-sub">Citas por día de la semana</h5><div class="dv-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-                    <div class="dv-col"><h5>Para mañana</h5><div class="dv-slot"><b>3 recordatorios</b><small>Salen a las 8:00 a. m.</small></div><div class="dv-slot"><b>1 cupo libre</b><small>Dra. Morales · 10:00 a. m.</small></div></div>
                   </div>
                 </div>
                 <span class="dv-mock-tag">Maqueta · datos de demostración</span>
@@ -419,10 +400,10 @@
     </div>
 
     <script src="../../js/access.js"></script>
-    <script src="../../js/demos.config.js?v=20270131"></script>
+    <script src="../../js/demos.config.js?v=20270134"></script>
     <script src="../../js/satia-embed.js"></script>
     <script src="js/config.js"></script>
-    <script src="../../js/demo-views.js?v=20270133" defer></script>
+    <script src="../../js/demo-views.js?v=20270134" defer></script>
     <script src="js/data.js"></script>
     <script src="js/main.js?v=20270131" defer></script>
   </body>
