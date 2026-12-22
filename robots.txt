@@ -6,6 +6,8 @@ User-agent: *
 Allow: /
 # Plantillas de correo de las demos: no son páginas del sitio
 Disallow: /emails/
+# Vistas previas de los PR: copias de prueba del sitio
+Disallow: /pr-preview/
 
 # Buscadores con IA: permitidos de forma explícita
 User-agent: OAI-SearchBot

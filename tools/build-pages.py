@@ -124,7 +124,7 @@ def split_panels(html):
             if depth==0: out.append((m.group(1), html[i:i+t.start()])); break
     return out
 cats=split_panels(panels)
-titles={'agentes':('01','Agentes de IA','Atienden, agendan, venden y resuelven con la información real de tu negocio, y pasan a una persona lo que no pueden resolver.'),
+titles={'agentes':('01','Agentes de IA','Atienden, agendan, venden y resuelven con la información real de tu negocio, y pasan a una persona lo que no pueden resolver. No es un chatbot que contesta: es un agente que decide y ejecuta.'),
         'auto':('02','Automatizaciones','Lo que hoy se copia a mano o depende de que alguien se acuerde, pasa solo y a tiempo.'),
         'reportes':('03','Reportes','Los números de tu operación llegan listos, sin que nadie arme el informe.'),
         'procesos':('04','Procesos','Antes de automatizar, entendemos cómo trabajas y elegimos qué conviene montar primero.')}
@@ -274,6 +274,8 @@ User-agent: *
 Allow: /
 # Plantillas de correo de las demos: no son páginas del sitio
 Disallow: /emails/
+# Vistas previas de los PR: copias de prueba del sitio
+Disallow: /pr-preview/
 
 # Buscadores con IA: permitidos de forma explícita
 User-agent: OAI-SearchBot
