@@ -69,6 +69,7 @@ def jump(*cards):
 '''
 J_PROCESO=('Cómo trabajamos','Del primer mensaje al proceso andando, en cuatro pasos.','Ver el proceso','nosotros/#proceso')
 J_DEMOS=('Demos en vivo','Laura, Camila y Mateo: tres negocios con su agente funcionando.','Probar las demos','demos/')
+J_GUIAS=('Guías','Qué automatizar primero, y cómo hacerlo sin enredarte.','Leer las guías','guias/')
 J_PLANES=('Planes','Entrada, Inicia, Crece y Escala, con lo que incluye cada uno.','Ver los planes','planes/')
 
 def fix(html,depth='../'):
@@ -100,7 +101,8 @@ def page(slug,title,desc,eyebrow,h1,lede,body,cy='0.8',robots=None,outfile=None,
     h=h.replace('<meta property="og:url" content="https://jdagents.online/">',f'<meta property="og:url" content="{url}">')
     h=re.sub(r'<meta property="og:description" content="[^"]*">',f'<meta property="og:description" content="{desc}">',h)
     if slug and not outfile:
-        g=[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://jdagents.online/"},{"@type":"ListItem","position":2,"name":title,"item":url}]}]+LD.get(slug,[])
+        trail=[("Inicio","https://jdagents.online/")]+([("Guías","https://jdagents.online/guias/")] if slug.startswith("guias/") else [])+[(title,url)]
+        g=[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i,"name":a,"item":b} for i,(a,b) in enumerate(trail,1)]}]+LD.get(slug,[])
         h=h.replace('</head>','<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@graph":g},ensure_ascii=False)+'</script>\n</head>')
     if outfile: h=re.sub(r'<link rel="canonical"[^>]*>\n?','',h); h=re.sub(r'<meta property="og:url"[^>]*>\n?','',h)
     if robots: h=h.replace('<meta name="referrer"',f'<meta name="robots" content="{robots}">\n<meta name="referrer"',1)
@@ -169,7 +171,7 @@ body=f'''<section class="sec casos-page sec-dots">
     {casos_list}
   </div>
 </section>
-'''+jump(J_DEMOS,J_PROCESO)
+'''+jump(J_DEMOS,J_GUIAS)
 page('casos','Casos de uso','Ventas, reservas, soporte, cobranza, operación interna y compras: lo que un agente de IA puede hacer en cada parte de tu negocio.','Casos de uso','Lo que un agente <span class="hl">hace por ti</span>','Ventas, reservas, soporte, cobranza, operación interna y compras. Mira qué resuelve en cada parte del negocio y cómo se ve en uno parecido al tuyo.',body,'0.84')
 
 # ---------- Demos ----------
@@ -207,7 +209,7 @@ body=f'''<section class="sec proceso" data-gl-host>
     <div class="panel glow-group">{auto_cards}</div>
   </div>
 </section>
-'''+jump(J_DEMOS,J_PLANES)
+'''+jump(J_DEMOS,J_GUIAS)
 page('automatizaciones','Automatizaciones','Un mensaje de WhatsApp se convierte en cita, pedido o visita: automatizaciones y agentes de IA para pymes.','Automatizaciones','Un mensaje se vuelve <span class="hl hl-long">cita, pedido o visita</span>','No montamos un chatbot genérico. Seguimos la conversación hasta que el trabajo queda hecho: el cupo tomado, el pedido armado, la visita agendada.',body,'0.84')
 
 # ---------- Planes ----------
@@ -267,6 +269,31 @@ body=f'''<section class="sec legal-sec">
 '''
 page('privacidad','Privacidad y tratamiento de datos','Cómo JD Agents recoge, usa y protege los datos que compartes con nuestro agente, y cómo ejercer tus derechos según la Ley 1581 de 2012.','Privacidad','Tus datos, <span class="hl">claros</span>','Qué datos recogemos cuando le escribes a nuestro agente, para qué los usamos y cómo pedir que los corrijamos o los borremos.',body,'0.84')
 
+# ---------- Guías ----------
+# El texto de cada guía vive en tools/partials/guias/<nombre>.html (enlaces desde la raíz del sitio).
+# (nombre, título, descripción, título en pantalla, entrada, publicada, actualizada)
+GUIAS=[
+ ('agendar-citas-consultorio-whatsapp','Cómo automatizar la agenda de un consultorio por WhatsApp','Paso a paso para que un agente de IA agende, confirme y reprograme citas por WhatsApp con la agenda real de tu consultorio.','Citas por WhatsApp, <span class="hl hl-long">sin perseguir la agenda</span>','Qué puede hacer un agente en un consultorio, cómo montarlo paso a paso y qué nunca debe responder.','2026-12-22','2026-12-22'),
+ ('agente-de-ia-o-chatbot','Agente de IA o chatbot: qué cambia para tu negocio','Un chatbot contesta; un agente de IA decide y ejecuta la tarea. Diferencias, ejemplos y cuándo le conviene cada uno a una pyme.','Agente de IA o chatbot: <span class="hl">qué cambia</span>','Uno contesta y el otro deja el trabajo hecho. Cómo distinguirlos y saber cuál necesitas.','2026-12-22','2026-12-22'),
+ ('que-automatizar-primero-pyme','Qué tareas automatizar primero en una pyme','Cuatro preguntas para elegir la primera tarea que vale la pena automatizar en tu negocio, con un orden sugerido y qué dejar para después.','Qué automatizar <span class="hl">primero</span>','Cuatro preguntas para elegir bien la primera tarea, un orden que funciona en la mayoría de negocios y lo que conviene dejar para después.','2026-12-22','2026-12-22'),
+]
+MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre']
+fecha=lambda d: f'{int(d[8:])} de {MES[int(d[5:7])-1]} de {d[:4]}'
+def gcard(g): return f'''<a class="jump glow" href="guias/{g[0]}/"><span class="jump-k">Guía</span><span class="jump-t">{g[1]}</span><span class="jump-d">{g[4]}</span><span class="jump-go">Leer <svg class="ic"><use href="#i-arrow"/></svg></span></a>'''
+for g in GUIAS:
+    u=f'https://jdagents.online/guias/{g[0]}/'
+    LD['guias/'+g[0]]=[{"@type":"Article","headline":g[1],"description":g[2],"inLanguage":"es","datePublished":g[5],"dateModified":g[6],"mainEntityOfPage":u,"image":"https://jdagents.online/assets/og/jd-agents.jpg","author":ORG,"publisher":ORG}]
+    txt=open(os.path.join(ROOT,'tools','partials','guias',g[0]+'.html'),encoding='utf-8').read()
+    mins=max(1,round(len(re.sub(r'<[^>]+>',' ',txt).split())/200))
+    body=f'''<article class="sec guide-sec"><div class="wrap guide">
+<p class="g-meta"><a href="guias/">Guías</a> · Por JD Agents · <time datetime="{g[6]}">{fecha(g[6])}</time> · {mins} min de lectura</p>
+{txt}</div></article>
+<section class="sec jump-sec"><div class="wrap rv"><h2 class="g-more">Sigue leyendo</h2><div class="jumps glow-group">{"".join(gcard(o) for o in GUIAS if o is not g)}</div></div></section>
+'''
+    page('guias/'+g[0],g[1],g[2],'Guías',g[3],g[4],body,'0.84',depth='../../')
+page('guias','Guías de agentes de IA y automatización','Guías cortas y prácticas para pymes: qué automatizar primero, cómo agendar citas por WhatsApp y en qué se diferencia un agente de IA de un chatbot.','Guías','Guías para <span class="hl">automatizar bien</span>','Cortas y prácticas, para que decidas qué vale la pena automatizar en tu negocio y qué no.',
+ f'<section class="sec jump-sec"><div class="wrap rv"><div class="jumps glow-group">{"".join(map(gcard,GUIAS))}</div></div></section>','0.84')
+
 # ---------- 404 ----------
 # El 404 con volumen real: cada número son 16 capas apiladas en profundidad (CSS 3D), la de adelante con luz.
 # Flota solo y gira un poco con el cursor (js/home.js). En el 0 va una ficha de mensaje, como las del inicio.
@@ -288,7 +315,7 @@ page('','Página no encontrada','Esta página no existe o cambió de dirección.
 
 # ---------- sitemap.xml, robots.txt y llms.txt ----------
 SITE='https://jdagents.online/'
-urls=['','soluciones/','casos/','automatizaciones/','demos/','planes/','nosotros/','privacidad/']
+urls=['','soluciones/','casos/','automatizaciones/','demos/','planes/','nosotros/','guias/']+[f'guias/{g[0]}/' for g in GUIAS]+['privacidad/']
 open(os.path.join(ROOT,'sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
   +''.join(f'  <url><loc>{SITE}{u}</loc><lastmod>2026-12-22</lastmod></url>\n' for u in urls)+'</urlset>\n')
 DISALLOW="Disallow: /emails/\nDisallow: /pr-preview/\n"
@@ -323,7 +350,8 @@ open(os.path.join(ROOT,'llms.txt'),'w').write(f'''# JD Agents
 - [Planes]({SITE}planes/): Entrada, Inicia, Crece y Escala (precio en la llamada)
 - [Demos]({SITE}demos/): tres negocios ficticios con su agente funcionando
 - [Nosotros]({SITE}nosotros/): el equipo
-- [Privacidad]({SITE}privacidad/): tratamiento de datos
+- [Guías]({SITE}guias/): guías prácticas para pymes
+{''.join(f'- [{g[1]}]({SITE}guias/{g[0]}/): {g[2]}'+chr(10) for g in GUIAS)}- [Privacidad]({SITE}privacidad/): tratamiento de datos
 
 ## Notas
 
