@@ -1041,3 +1041,6 @@ h2 { font-family: var(--f-display); font-size: clamp(34px, 4.6vw, 60px); line-he
 .g-table th { color: var(--tx); font-weight: 600; }
 .g-table tbody tr:last-child > * { border-bottom: 0; }
 @media (max-width: 640px) { .g-table table { font-size: 13.5px; } .g-table th, .g-table td { padding: 11px 10px; } .g-table th:first-child { padding-left: 14px; } .guide .g-short { padding: 20px; font-size: 17px; } }
+
+/* El botón del hero lleva directo a la ventana del chat; deja espacio para el menú */
+#agent { scroll-margin-top: 104px; }
