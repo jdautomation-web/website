@@ -5,8 +5,6 @@
   window.CASA_NORTE = {
     chatEmbedUrl: demo.chatEmbedUrl || "",
     agent: demo.agent || "Mateo",
-    tryPrompts: demo.tryPrompts || [],
-    intro: demo.intro || "",
     iframeSandbox: bundle.iframeSandbox,
     iframeAllow: bundle.iframeAllow,
     allowedOrigins: bundle.allowedOrigins

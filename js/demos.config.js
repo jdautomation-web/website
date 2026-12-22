@@ -30,13 +30,6 @@ window.JD_DEMOS = {
       tagline: "Agenda por chat, con horarios reales y confirmación por correo.",
       href: "../demos/piel-clara/",
       accent: "#2F5D50",
-      intro:
-        "Laura atiende como recepción: agenda, confirma por correo y explica la regla de las 12 horas. No diagnostica.",
-      tryPrompts: [
-        "¿Hay cita para valoración de primera vez esta semana?",
-        "¿Cómo cancelo o cambio una cita con más de 12 horas?",
-        "¿Cuánto dura una limpieza facial y qué debo llevar?"
-      ],
       chatEmbedUrl:
         "https://satia.so/shared/view/a895d9c8ba5d41336af15e12?embed=1&layout=fill&view=chat",
       availabilityEmbedUrl:
@@ -67,13 +60,6 @@ window.JD_DEMOS = {
       tagline: "Catálogo, stock, envíos y pedidos por chat, con alerta de stock bajo.",
       href: "../demos/don-hogar/",
       accent: "#C45C26",
-      intro:
-        "Camila no saluda sola: usa los chips del chat o escribe una de estas preguntas. Atiende mostrador, bodega y ventas por chat.",
-      tryPrompts: [
-        "¿Tienen ollas de 24 cm en stock en la tienda de Bogotá?",
-        "¿Hacen envío a Suba y cuánto tarda un pedido?",
-        "Quiero pedir 2 sábanas queen y una toalla de baño"
-      ],
       chatEmbedUrl:
         "https://satia.so/shared/view/588334915c801bd9b97bf800?embed=1&layout=fill",
       availabilityEmbedUrl: "",
@@ -103,13 +89,6 @@ window.JD_DEMOS = {
       tagline: "Califica clientes, muestra inmuebles y agenda visitas con asesores.",
       href: "../demos/casa-norte/",
       accent: "#A67C52",
-      intro:
-        "Mateo no saluda solo: usa los chips del chat o prueba una de estas preguntas. Califica, muestra inmuebles y agenda visitas.",
-      tryPrompts: [
-        "Busco arriendo de 2 habitaciones en Usaquén, presupuesto 3 millones",
-        "¿Puedo visitar un apartamento el sábado en la mañana?",
-        "¿Qué documentos piden para aplicar a un arriendo?"
-      ],
       chatEmbedUrl:
         "https://satia.so/shared/view/88ace9a4db372d383ac3b0f3?embed=1&layout=fill",
       availabilityEmbedUrl: "",

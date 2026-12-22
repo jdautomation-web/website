@@ -5,8 +5,6 @@
   window.DON_HOGAR = {
     chatEmbedUrl: demo.chatEmbedUrl || "",
     agent: demo.agent || "Camila",
-    tryPrompts: demo.tryPrompts || [],
-    intro: demo.intro || "",
     iframeSandbox: bundle.iframeSandbox,
     iframeAllow: bundle.iframeAllow,
     allowedOrigins: bundle.allowedOrigins
