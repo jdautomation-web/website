@@ -16,6 +16,7 @@
     />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="../../css/fonts.css" />
+    <link rel="stylesheet" href="../../css/demo-views.css?v=20270131" />
     <link rel="stylesheet" href="css/styles.css?v=20270131" />
     <link rel="stylesheet" href="../../css/colors.css?v=20261227" />
     <link rel="stylesheet" href="../../css/jd-ribbon.css?v=20261227" />
@@ -55,10 +56,9 @@
 
     <main id="contenido">
       <section id="inicio" class="hero">
-        <div class="wrap">
-          <div class="hero-card">
-            <p class="hero-word" aria-hidden="true">Don Hogar</p>
-            <img class="hero-still" src="assets/img/hero.webp" alt="Olla crema sobre una tabla de madera, toallas de cocina dobladas, cucharas de palo y una taza" width="1400" height="610" fetchpriority="high" decoding="async" />
+        <div class="hero-card">
+          <p class="hero-word">Don Hogar</p>
+          <div class="hero-row">
             <div class="hero-left">
               <p class="kicker">Chapinero · Bogotá</p>
               <h1>Lo que falta en la casa, se consigue en el barrio.</h1>
@@ -66,15 +66,91 @@
             </div>
             <div class="hero-right">
               <p>Ollas, sábanas, toallas y lo de siempre. Camila te dice si hay en mostrador, si sale de bodega o si te lo mandamos a casa.</p>
-              <a class="btn btn-line" href="#catalogo">Ver lo que hay hoy <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
               <div class="hours-chip">
-              <span class="hours-dot" aria-hidden="true"></span>
-              <div><strong id="dh-open-label">Tienda abierta</strong>
-              <p id="dh-open-note">Camila responde a cualquier hora. Los envíos salen en horario de tienda.</p></div>
-            </div>
+                <span class="hours-dot" aria-hidden="true"></span>
+                <div><strong id="dh-open-label">Tienda abierta</strong>
+                <p id="dh-open-note">Camila responde a cualquier hora. Los envíos salen en horario de tienda.</p></div>
+              </div>
             </div>
           </div>
-          <div class="hero-tab" aria-hidden="true"></div>
+          <div class="hero-tiles">
+            <figure class="tile t1"><img src="assets/img/toallas.webp" alt="Toallas de baño dobladas en verde, crudo y arcilla" width="800" height="800" decoding="async" /></figure>
+            <figure class="tile t2"><img src="assets/img/olla.webp" alt="Olla terracota de 24 cm" width="800" height="800" decoding="async" /><figcaption class="tile-chip"><b>Olla 24 cm</b><span>En mostrador</span></figcaption></figure>
+            <figure class="tile t3"><img src="assets/img/mostrador.webp" alt="Mostrador de la tienda con repisas de ollas, toallas y vasos" width="1600" height="1067" fetchpriority="high" decoding="async" />
+              <figcaption class="tile-bubble"><span class="tile-av"><img src="assets/av-camila.svg" alt="" width="28" height="28" /></span><span>Sí hay en mostrador. ¿Te la aparto o te la mandamos?</span></figcaption></figure>
+            <figure class="tile t4"><img src="assets/img/jarra.webp" alt="Jarra de vidrio con agua y limón" width="800" height="800" decoding="async" /></figure>
+            <figure class="tile t5"><img src="assets/img/sabanas.webp" alt="Juego de sábanas crudas con raya terracota" width="800" height="800" decoding="async" /><figcaption class="tile-chip"><b>Sábanas queen</b><span>Sale hoy</span></figcaption></figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="hecho" class="section done">
+        <div class="wrap">
+          <div class="split-head">
+            <div><p class="tag">Lo que hizo Camila</p><h2 class="caps">Lo que queda hecho después de cada chat</h2></div>
+            <p class="section-lead">Camila no solo responde: deja el pedido anotado, avisa cuando algo se acaba y arma el resumen del día. Esto es lo que ve el equipo de la tienda.</p>
+          </div>
+          <div class="dv" data-demo="don-hogar">
+            <div class="dv-shell">
+              <div class="dv-bar">
+                <span class="dv-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <div class="dv-tabs" role="tablist" aria-label="Vistas del equipo">
+                  <button type="button" class="dv-tab" role="tab" data-view="pedidos" aria-selected="true">Pedidos</button>
+                  <button type="button" class="dv-tab" role="tab" data-view="stock" aria-selected="false">Stock y alertas</button>
+                  <button type="button" class="dv-tab" role="tab" data-view="resumen" aria-selected="false">Resumen del día</button>
+                </div>
+                <span class="dv-live">Actualizado por Camila</span>
+              </div>
+              <div class="dv-panel" role="tabpanel" data-view="pedidos" aria-label="Pedidos tomados por Camila">
+                <div class="dv-mock">
+                  <div class="dv-head"><h4>Pedidos de hoy</h4><small>Tomados en el chat · Chapinero</small></div>
+                  <table class="dv-table">
+                    <thead><tr><th>Cliente</th><th>Pedido</th><th class="hide-sm">Entrega</th><th>Estado</th></tr></thead>
+                    <tbody>
+                      <tr><td><span class="dv-who"><span class="dv-av">A</span>Andrea M.</span></td><td>2 sábanas queen, 1 toalla arcilla</td><td class="hide-sm">Envío · Usaquén</td><td><span class="dv-pill">Confirmado</span></td></tr>
+                      <tr><td><span class="dv-who"><span class="dv-av">J</span>Julián R.</span></td><td>Olla 24 cm</td><td class="hide-sm">Recoge en tienda</td><td><span class="dv-pill">Apartado</span></td></tr>
+                      <tr><td><span class="dv-who"><span class="dv-av">L</span>Luisa P.</span></td><td>Set de cubiertos, jarra de vidrio</td><td class="hide-sm">Envío · Teusaquillo</td><td><span class="dv-pill mute">En bodega</span></td></tr>
+                      <tr><td><span class="dv-who"><span class="dv-av">C</span>Carlos T.</span></td><td>4 toallas de baño</td><td class="hide-sm">Envío · Suba</td><td><span class="dv-pill warn">Falta 1 en arcilla</span></td></tr>
+                      <tr><td><span class="dv-who"><span class="dv-av">M</span>Marta G.</span></td><td>Almohada standard</td><td class="hide-sm">Recoge en tienda</td><td><span class="dv-pill">Confirmado</span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <span class="dv-mock-tag">Maqueta · datos de demostración</span>
+              </div>
+              <div class="dv-panel" role="tabpanel" data-view="stock" aria-label="Stock y alertas" hidden>
+                <div class="dv-mock">
+                  <div class="dv-head"><h4>Stock y alertas</h4><small>Mostrador y bodega</small></div>
+                  <table class="dv-table">
+                    <thead><tr><th>Producto</th><th>Mostrador</th><th>Bodega</th><th>Alerta</th></tr></thead>
+                    <tbody>
+                      <tr><td>Toalla de baño · arcilla</td><td>1</td><td>0</td><td><span class="dv-pill warn">Stock bajo · avisado</span></td></tr>
+                      <tr><td>Olla 24 cm</td><td>6</td><td>12</td><td><span class="dv-pill mute">Sin alerta</span></td></tr>
+                      <tr><td>Sábanas queen · crudo</td><td>0</td><td>9</td><td><span class="dv-pill">Pasar a mostrador</span></td></tr>
+                      <tr><td>Jarra de vidrio 1.5 L</td><td>8</td><td>20</td><td><span class="dv-pill mute">Sin alerta</span></td></tr>
+                      <tr><td>Almohada standard</td><td>0</td><td>3</td><td><span class="dv-pill warn">Pedir al proveedor</span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <span class="dv-mock-tag">Maqueta · datos de demostración</span>
+              </div>
+              <div class="dv-panel" role="tabpanel" data-view="resumen" aria-label="Resumen del día" hidden>
+                <div class="dv-mock">
+                  <div class="dv-head"><h4>Resumen del día</h4><small>Le llega al dueño al cierre</small></div>
+                  <div class="dv-kpis">
+                    <div class="dv-kpi"><small>Pedidos por chat</small><b>14</b><em>9 con envío</em></div>
+                    <div class="dv-kpi"><small>Apartados en mostrador</small><b>5</b><em>recogen hoy</em></div>
+                    <div class="dv-kpi"><small>Alertas de stock</small><b>3</b><em>avisadas al equipo</em></div>
+                    <div class="dv-kpi"><small>Pasados a una persona</small><b>2</b><em>pagos y cambios</em></div>
+                  </div>
+                  <div class="dv-split">
+                    <div><h5 class="dv-sub">Pedidos por hora</h5><div class="dv-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+                    <div class="dv-col"><h5>Recados para mañana</h5><div class="dv-slot"><b>Pedir almohadas</b><small>Quedan 3 en bodega</small></div><div class="dv-slot"><b>Llamar a Carlos T.</b><small>Toalla arcilla por llegar</small></div></div>
+                  </div>
+                </div>
+                <span class="dv-mock-tag">Maqueta · datos de demostración</span>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -291,9 +367,10 @@
     </div>
 
     <script src="../../js/access.js"></script>
-    <script src="../../js/demos.config.js"></script>
+    <script src="../../js/demos.config.js?v=20270131"></script>
     <script src="../../js/satia-embed.js"></script>
     <script src="js/config.js"></script>
+    <script src="../../js/demo-views.js?v=20270131" defer></script>
     <script src="js/main.js?v=20270131" defer></script>
   </body>
 </html>
