@@ -53,7 +53,7 @@ window.PIEL_CLARA_DATA = {
       name: 'Valoración de primera vez',
       description: 'Primera visita al consultorio.',
       durationMin: 45, // confirmado en el diseño de referencia
-      priceCop: 250000,
+      priceUsd: 80,
       prep: [
         'Llega 10 minutos antes.',
         'Lleva una lista de los productos o medicamentos que usas en la piel, si los tienes.',
@@ -65,7 +65,7 @@ window.PIEL_CLARA_DATA = {
       name: 'Control de acné',
       description: 'Seguimiento de tratamiento para acné.',
       durationMin: null, // EDITAR: completar duración en minutos
-      priceCop: 160000,
+      priceUsd: 50,
       prep: [
         'Llega 10 minutos antes.',
         'Lleva una lista de los productos o medicamentos que usas en la piel, si los tienes.',
@@ -77,7 +77,7 @@ window.PIEL_CLARA_DATA = {
       name: 'Limpieza facial',
       description: 'Limpieza facial en el consultorio.',
       durationMin: null, // EDITAR: completar duración en minutos
-      priceCop: 220000,
+      priceUsd: 70,
       prep: [
         'Asiste sin maquillaje, si te es posible.',
         'Evita exfoliantes nuevos el mismo día.',
@@ -88,7 +88,7 @@ window.PIEL_CLARA_DATA = {
       name: 'Seguimiento estético',
       description: 'Control de tratamientos estéticos.',
       durationMin: null, // EDITAR: completar duración en minutos
-      priceCop: 180000,
+      priceUsd: 60,
       prep: [
         'Asiste sin maquillaje, si te es posible.',
         'Evita exfoliantes nuevos el mismo día.',
@@ -99,7 +99,7 @@ window.PIEL_CLARA_DATA = {
       name: 'Evaluación de manchas',
       description: 'Valoración de manchas y pigmentación.',
       durationMin: null, // EDITAR: completar duración en minutos
-      priceCop: 160000,
+      priceUsd: 50,
       prep: [
         'Evita broncearte de forma intensiva en los días previos, si te es posible.',
       ],
@@ -109,7 +109,7 @@ window.PIEL_CLARA_DATA = {
       name: 'Procedimiento menor',
       description: 'Procedimiento cutáneo menor en consultorio.',
       durationMin: null, // EDITAR: completar duración en minutos
-      priceCop: 420000,
+      priceUsd: 120,
       prep: [
         'Llega 15 minutos antes.',
         'Si tomas anticoagulantes, tienes alergias conocidas o estás embarazada, dilo en recepción el día de la visita.',
