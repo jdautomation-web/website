@@ -1,0 +1,19 @@
+# JD Agents
+
+> Agentes de IA, automatizaciones y reportes para pymes de Latinoamérica. Atienden a los clientes por WhatsApp, Instagram, web y otros canales, agendan, toman pedidos, cobran y dejan el trabajo hecho en las herramientas del negocio. Base en Bogotá, Colombia.
+
+## Páginas
+
+- [Inicio](https://jdagents.online/): qué hacemos y cómo funciona
+- [Soluciones](https://jdagents.online/soluciones/): agentes de IA, automatizaciones, reportes y procesos
+- [Casos de uso](https://jdagents.online/casos/): ventas, reservas, soporte, cobranza, operación interna y compras
+- [Automatizaciones](https://jdagents.online/automatizaciones/): cómo un mensaje se vuelve cita, pedido o visita
+- [Planes](https://jdagents.online/planes/): Entrada, Inicia, Crece y Escala (precio en la llamada)
+- [Demos](https://jdagents.online/demos/): tres negocios ficticios con su agente funcionando
+- [Nosotros](https://jdagents.online/nosotros/): el equipo
+- [Privacidad](https://jdagents.online/privacidad/): tratamiento de datos
+
+## Notas
+
+- Piel Clara, Don Hogar y Casa Norte son negocios ficticios de demostración, no clientes.
+- No publicamos precios: dependen del plan y se dan en una llamada.
