@@ -33,3 +33,18 @@ jobs:
           clean-exclude: pr-preview
           force: false
           commit-message: "Publicar ${{ github.sha }}"
+
+      # Avisa a Bing y a los demás buscadores de IndexNow que el sitio cambió (Google no usa IndexNow).
+      # La clave no es secreta: el protocolo pide publicarla en la raíz del sitio. Si falla, no afecta la publicación.
+      - name: Avisar a los buscadores (IndexNow)
+        continue-on-error: true
+        run: |
+          KEY=8a1edad3f91a2c538ac712955aaefc68
+          for i in $(seq 1 20); do
+            [ "$(curl -fsS https://jdagents.online/$KEY.txt || true)" = "$KEY" ] && break
+            sleep 15
+          done
+          sleep 60
+          URLS=$(grep -o '<loc>[^<]*' sitemap.xml | sed 's/<loc>//' | jq -R . | jq -s .)
+          jq -n --arg k "$KEY" --argjson u "$URLS" '{host:"jdagents.online",key:$k,keyLocation:("https://jdagents.online/"+$k+".txt"),urlList:$u}' > indexnow.json
+          curl -sS -o /dev/null -w "IndexNow respondió %{http_code}\n" -H "Content-Type: application/json; charset=utf-8" -d @indexnow.json https://api.indexnow.org/indexnow

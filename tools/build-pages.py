@@ -76,7 +76,21 @@ def fix(html,depth='../'):
     html=re.sub(r'(href|src)="(?!https?:|#|\.\./|mailto:)([^"]*)"', lambda m: f'{m.group(1)}="{depth}{m.group(2)}"', html)
     return html
 
-def page(slug,title,desc,eyebrow,h1,lede,body,cy='0.8',robots=None,outfile=None,depth='../',with_agent=True):
+# Datos estructurados propios de cada página: solo dicen lo que ya se lee en ella. Sin precios.
+ORG={"@id":"https://jdagents.online/#org"}
+svc=lambda n,d,a: {"@type":"Service","name":n,"description":d,"provider":ORG,"areaServed":"Latinoamérica","url":"https://jdagents.online/soluciones/#"+a}
+LD={
+ 'soluciones':[svc('Agentes de IA','Agentes que atienden, agendan, venden y resuelven con la información real del negocio: deciden y ejecutan, y pasan a una persona lo que no pueden resolver.','agentes'),
+   svc('Automatizaciones','Lo que hoy se copia a mano o depende de que alguien se acuerde, pasa solo y a tiempo.','auto'),
+   svc('Reportes','Los números de la operación llegan listos, sin que nadie arme el informe.','reportes'),
+   svc('Procesos','Entender cómo trabaja el negocio y elegir qué conviene automatizar primero.','procesos')],
+ 'planes':[{"@type":"OfferCatalog","name":"Planes de JD Agents","itemListElement":[{"@type":"Service","name":"Plan "+p["name"],"description":p["subtitle"]+". Para: "+p["who"]+".","provider":ORG} for p in PL['p']]}],
+ 'nosotros':[{"@type":"AboutPage","url":"https://jdagents.online/nosotros/","about":ORG},
+   {"@type":"Person","name":"Diana Camila","jobTitle":"Producto, UX/UI y web","worksFor":ORG},
+   {"@type":"Person","name":"Jorge Naranjo","jobTitle":"Product builder, IA y diseño","worksFor":ORG}],
+}
+
+def page(slug,title,desc,eyebrow,h1,lede,body,cy='0.8',robots=None,outfile=None,depth='../',with_agent=True,hero=None):
     h=head.replace('<title>JD Agents · Agentes de IA, automatizaciones y reportes para pymes</title>',f'<title>{title} · JD Agents</title>')
     h=re.sub(r'<meta name="description" content="[^"]*">',f'<meta name="description" content="{desc}">',h)
     h=re.sub(r'<meta property="og:title" content="[^"]*">',f'<meta property="og:title" content="{title} · JD Agents">',h)
@@ -85,21 +99,25 @@ def page(slug,title,desc,eyebrow,h1,lede,body,cy='0.8',robots=None,outfile=None,
     h=h.replace('<link rel="canonical" href="https://jdagents.online/">',f'<link rel="canonical" href="{url}">')
     h=h.replace('<meta property="og:url" content="https://jdagents.online/">',f'<meta property="og:url" content="{url}">')
     h=re.sub(r'<meta property="og:description" content="[^"]*">',f'<meta property="og:description" content="{desc}">',h)
+    if slug and not outfile:
+        g=[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://jdagents.online/"},{"@type":"ListItem","position":2,"name":title,"item":url}]}]+LD.get(slug,[])
+        h=h.replace('</head>','<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@graph":g},ensure_ascii=False)+'</script>\n</head>')
     if outfile: h=re.sub(r'<link rel="canonical"[^>]*>\n?','',h); h=re.sub(r'<meta property="og:url"[^>]*>\n?','',h)
     if robots: h=h.replace('<meta name="referrer"',f'<meta name="robots" content="{robots}">\n<meta name="referrer"',1)
     n=nav.replace('href="#inicio"','href="./"').replace('href="#cotizar"','href="#cotizar"')
     n=n.replace(f'href="{slug}/">',f'href="{slug}/" aria-current="page">')
     agent_html=fix(agent,depth) if with_agent else ''
-    out=fix(h,depth)+'<a class="skip" href="#contenido">Saltar al contenido</a>\n\n'+fix(n,depth)+f'''
-<main>
-<header class="page-hero" data-gl-host>
+    hero_html=fix(hero,depth) if hero else f'''<header class="page-hero" data-gl-host>
   <canvas class="gl-ribbons" data-cy="{cy}" data-amp="0.85" aria-hidden="true"></canvas>
   <div class="hero-veil" aria-hidden="true"></div>
   <div class="wrap page-hero-in">
     <h1>{h1}</h1>
     <p class="lede">{lede}</p>
   </div>
-</header>
+</header>'''
+    out=fix(h,depth)+'<a class="skip" href="#contenido">Saltar al contenido</a>\n\n'+fix(n,depth)+f'''
+<main>
+{hero_html}
 {fix(body,depth)}
 {agent_html}</main>
 
@@ -250,16 +268,23 @@ body=f'''<section class="sec legal-sec">
 page('privacidad','Privacidad y tratamiento de datos','Cómo JD Agents recoge, usa y protege los datos que compartes con nuestro agente, y cómo ejercer tus derechos según la Ley 1581 de 2012.','Privacidad','Tus datos, <span class="hl">claros</span>','Qué datos recogemos cuando le escribes a nuestro agente, para qué los usamos y cómo pedir que los corrijamos o los borremos.',body,'0.84')
 
 # ---------- 404 ----------
-body=f'''<section class="sec">
-  <div class="wrap rv">
-    <div class="jumps glow-group">
-      <a class="jump glow" href="./"><span class="jump-k">Inicio</span><span class="jump-t">Agentes de IA, automatizaciones y reportes para pymes.</span><span class="jump-go">Ir al inicio <svg class="ic"><use href="#i-arrow"/></svg></span></a>
-      <a class="jump glow" href="demos/"><span class="jump-k">Demos en vivo</span><span class="jump-t">Habla con Laura, Camila y Mateo.</span><span class="jump-go">Probar las demos <svg class="ic"><use href="#i-arrow"/></svg></span></a>
+# El 404 con volumen real: cada número son 16 capas apiladas en profundidad (CSS 3D), la de adelante con luz.
+# Flota solo y gira un poco con el cursor (js/home.js). En el 0 va una ficha de mensaje, como las del inicio.
+def digit(n,cls,extra=''):
+    return f'<span class="nf-d {cls}"><span class="nf-rot">'+''.join(f'<i>{n}</i>' for _ in range(16))+extra+'</span></span>'
+hero404=f'''<header class="nf" data-gl-host>
+  <canvas class="gl-ribbons" data-cy="0.52" data-amp="0.9" aria-hidden="true"></canvas>
+  <div class="wrap nf-in">
+    <div class="nf-num" aria-hidden="true">{digit(4,"d1")}{digit(0,"d0",'<b class="nf-tile"><svg class="ic"><use href="#i-hx-chat"/></svg></b>')}{digit(4,"d2")}</div>
+    <h1>Esta página <span class="hl">no existe</span></h1>
+    <p class="lede">El enlace está mal escrito o la página cambió de lugar.</p>
+    <div class="nf-ctas">
+      <a class="btn" href="./">Ir al inicio<svg class="ic"><use href="#i-arrow"/></svg></a>
+      <a class="btn ghost" href="demos/">Probar las demos</a>
     </div>
   </div>
-</section>
-'''
-page('','Página no encontrada','Esta página no existe o cambió de dirección.','404','Esta página <span class="hl">no existe</span>','Puede que el enlace esté mal escrito o que la página haya cambiado de lugar. Sigue por aquí:',body,'0.84',robots='noindex',outfile='404.html',depth='/',with_agent=False)
+</header>'''
+page('','Página no encontrada','Esta página no existe o cambió de dirección.','404','','','','0.84',robots='noindex',outfile='404.html',depth='/',with_agent=False,hero=hero404)
 
 # ---------- sitemap.xml, robots.txt y llms.txt ----------
 SITE='https://jdagents.online/'
