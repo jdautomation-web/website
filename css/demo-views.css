@@ -60,6 +60,11 @@
   .dv-table .hide-sm { display: none; }
 }
 
+/* Botón flotante del chat: mientras se ve el hero (que ya tiene su botón para hablar con el agente)
+   se esconde para no tapar textos ni botones; aparece cuando sube «Lo que hizo…». js/demo-views.js pone .is-away. */
+#dh-launcher, #cn-launcher, #pc-launcher { transition: opacity .3s ease, transform .3s ease, visibility .3s; }
+#dh-launcher.is-away, #cn-launcher.is-away, #pc-launcher.is-away { opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(14px); }
+
 /* ---------- Apilado del hero y «Lo que hizo el agente» (como los casos de uso de jdagents.online) ----------
    <div class="stack"> envuelve el hero (.stack-hero) y la sección del agente (.stack-over):
    - el hero se queda fijo y se atenúa mientras la sección del agente sube y lo tapa;

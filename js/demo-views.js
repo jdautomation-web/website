@@ -87,8 +87,29 @@
     var top = Math.min(start, window.innerHeight - hero.offsetHeight);
     hero.style.setProperty("--stick-top", top + "px");
   }
+  /* Botón flotante del chat: escondido mientras el hero ocupa la pantalla, para que no tape sus textos
+     ni sus botones; aparece cuando «Lo que hizo…» llega a la mitad de la pantalla. Con el chat abierto
+     siempre se ve (es el botón para cerrarlo). */
+  function launcherAway() {
+    var launcher = document.querySelector("#dh-launcher, #cn-launcher, #pc-launcher");
+    var over = document.querySelector(".stack-over");
+    if (!launcher || !over) return;
+    var ticking = false;
+    function update() {
+      ticking = false;
+      var open = launcher.getAttribute("aria-expanded") === "true";
+      var away = !open && over.getBoundingClientRect().top > window.innerHeight * 0.55;
+      launcher.classList.toggle("is-away", away);
+    }
+    function queue() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", queue);
+    new MutationObserver(queue).observe(launcher, { attributes: true, attributeFilter: ["aria-expanded"] });
+    update();
+  }
   function boot() {
     [].forEach.call(document.querySelectorAll(".dv[data-demo]"), init);
+    launcherAway();
     stickHero();
     window.addEventListener("resize", stickHero);
     window.addEventListener("load", stickHero);
