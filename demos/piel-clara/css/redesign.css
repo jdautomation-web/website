@@ -84,7 +84,7 @@
 }
 
 /* Menú en una línea */
-.nav-primary a, .logo-text, .staff-link { white-space: nowrap; }
+.nav-primary a, .logo-text { white-space: nowrap; }
 @media (max-width: 760px) { .hx-tag.t1 { display: none; } .hx-tag.t2 { right: 6%; top: 4.6rem; } }
 
 /* ---------- Unión hero ↔ «Lo que hizo Laura»: la niebla del hero sigue y una píldora de vidrio las une ---------- */

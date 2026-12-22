@@ -588,19 +588,6 @@
     el.appendChild(iframe);
   }
 
-  // ---------- Acceso consultorio (solo en /consultorio) ----------
-  function setupConsultorio() {
-    const btn = $('#pc-consultorio-open');
-    if (!btn) return;
-    const url = (CONFIG.CONSULTORIO_URL || '').trim();
-    const satia = window.JD_SATIA;
-    if (url && satia && satia.isAllowedUrl(url)) {
-      btn.href = url;
-      btn.rel = 'noopener noreferrer';
-      btn.target = '_blank';
-    }
-  }
-
   // ---------- Map (enlace externo; el iframe de Google Maps no entra en la CSP) ----------
   function setupMap() {
     const link = $('#pc-maps-link');
@@ -705,7 +692,6 @@
     renderFaq();
     renderAgenda();
     setupMap();
-    setupConsultorio();
     renderOpenState();
     setInterval(renderOpenState, 60000);
     bindEvents();

@@ -317,12 +317,6 @@ button { font: inherit; color: inherit; }
   opacity: 0; transform: translateY(16px) scale(0.98);
   pointer-events: none; visibility: hidden;
 }
-.panel-head {
-  padding: 0.85rem 1rem 0.7rem;
-  border-bottom: 1px dashed var(--dh-line);
-  background: #fff6ec;
-}
-.panel-head strong { font-family: var(--dh-serif); font-size: 1.1rem; }
 .panel-body { position: relative; flex: 1; min-height: 0; }
 #dh-chat-host, #dh-chat-host iframe { width: 100%; height: 100%; border: 0; }
 .chat-error {
@@ -348,12 +342,6 @@ button { font: inherit; color: inherit; }
 
 /* Retrato de Camila en el botón y en la cabecera del chat */
 img.launcher-avatar { display: block; object-fit: cover; box-shadow: 0 0 0 2px #fff6ec; }
-.panel-who { display: flex; align-items: center; gap: 0.7rem; padding-right: 2.6rem; }
-.panel-avatar { width: 3rem; height: 3rem; border-radius: 999px; flex: none; box-shadow: 0 0 0 2px var(--dh-cream), 0 0 0 3px var(--dh-line); }
-.panel-who strong { display: block; line-height: 1.2; }
-.panel-status { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.75rem; color: var(--dh-leaf); font-weight: 600; }
-.panel-status i { width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--dh-leaf); box-shadow: 0 0 0 3px rgba(91, 107, 58, 0.2); }
-.panel-head > p { margin-top: 0.55rem; }
 
 @keyframes dhDot { 0%, 60%, 100% { opacity: .35; } 30% { opacity: 1; } }
 
@@ -371,3 +359,7 @@ img.launcher-avatar { display: block; object-fit: cover; box-shadow: 0 0 0 2px #
 .done .stack-tab::after { --cx: 100%; left: calc(100% - 1px); }
 .stack-under.intro { background: var(--dh-paper); }
 @media (max-width: 760px) { .done.stack-over { margin-inline: 8px; } }
+
+/* Ventana del chat: esquinas redondeadas que también recortan el chat de Satia; en celular deja 8 px de margen */
+#dh-panel { border-radius: 1.4rem; overflow: hidden; z-index: 90; }
+@media (max-width: 639px) { #dh-panel { inset: 8px; border: 1px solid var(--dh-line); } }

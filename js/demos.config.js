@@ -34,8 +34,6 @@ window.JD_DEMOS = {
         "https://satia.so/shared/view/a895d9c8ba5d41336af15e12?embed=1&layout=fill&view=chat",
       availabilityEmbedUrl:
         "https://satia.so/shared/view/738847ce360930da462f432c?embed=1",
-      staffUrl: "https://satia.so/views/agenda-del-dia-piel-clara",
-      staffLabel: "Acceso consultorio",
       postMessageEvent: "piel_clara_horario",
       views: {
         panel:
@@ -69,8 +67,6 @@ window.JD_DEMOS = {
         clientes:
           "https://satia.so/shared/view/2716040132d1608f3c926714?embed=1&layout=fill&panel=clientes"
       },
-      staffUrl: "",
-      staffLabel: "",
       postMessageEvent: "",
       features: [
         "Camila resuelve catálogo, existencias y envíos",
@@ -98,8 +94,6 @@ window.JD_DEMOS = {
         clientes:
           "https://satia.so/shared/view/5877c1810f41c57557e2364e?embed=1&layout=fill&panel=clientes"
       },
-      staffUrl: "",
-      staffLabel: "",
       postMessageEvent: "",
       features: [
         "Mateo califica el interés del cliente",
