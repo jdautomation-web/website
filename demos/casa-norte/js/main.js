@@ -42,11 +42,19 @@
     loaded = true;
   }
 
+  /* Como en Piel Clara: con el chat abierto, el botón dice «Cerrar chat» */
+  var label = launcher && launcher.querySelector(".launcher-label");
+  var labelText = label ? label.textContent : "";
+  function setLabel(isOpen) {
+    if (label) label.textContent = isOpen ? "Cerrar chat" : labelText;
+  }
+
   function openChat() {
     if (!panel || !launcher) return;
     open = true;
     panel.classList.remove("cn-closed");
     launcher.setAttribute("aria-expanded", "true");
+    setLabel(true);
     if (!loaded) mount();
     panel.focus();
   }
@@ -56,6 +64,7 @@
     open = false;
     panel.classList.add("cn-closed");
     launcher.setAttribute("aria-expanded", "false");
+    setLabel(false);
     launcher.focus();
   }
 
