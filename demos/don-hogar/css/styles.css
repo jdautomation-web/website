@@ -95,8 +95,10 @@ button { font: inherit; color: inherit; }
   display: flex; flex-direction: column; gap: clamp(1rem, 2.4vh, 1.6rem);
 }
 .hero-word {
-  margin: 0; text-align: center; font-family: var(--dh-serif); font-weight: 600; letter-spacing: -0.05em; line-height: .9;
-  font-size: clamp(4.6rem, 15.5vw, 17rem); white-space: nowrap; padding-bottom: 0.06em;
+  /* line-height 1 + padding arriba: el degradado se pinta solo dentro de la caja del texto y con .9 cortaba
+     el borde de arriba de la D y la H; el margen negativo conserva el mismo espacio de antes. */
+  margin: -0.1em 0 0; text-align: center; font-family: var(--dh-serif); font-weight: 600; letter-spacing: -0.05em; line-height: 1;
+  font-size: clamp(4.6rem, 15.5vw, 17rem); white-space: nowrap; padding: 0.06em 0 0.06em;
   background: linear-gradient(180deg, #fff3e4 20%, color-mix(in srgb, #fff3e4 45%, transparent) 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
@@ -321,12 +323,6 @@ button { font: inherit; color: inherit; }
   background: #fff6ec;
 }
 .panel-head strong { font-family: var(--dh-serif); font-size: 1.1rem; }
-.panel-head p { margin: 0.2rem 0 0; font-size: 0.8rem; color: var(--dh-muted); }
-.chips { margin: 0.6rem 0 0; display: flex; flex-wrap: wrap; gap: 0.35rem; }
-.chips span {
-  font-size: 0.72rem; background: var(--dh-paper); border: 1px solid var(--dh-line);
-  border-radius: 999px; padding: 0.22rem 0.55rem;
-}
 .panel-body { position: relative; flex: 1; min-height: 0; }
 #dh-chat-host, #dh-chat-host iframe { width: 100%; height: 100%; border: 0; }
 .chat-error {
