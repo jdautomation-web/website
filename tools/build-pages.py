@@ -169,7 +169,7 @@ body=f'''<section class="sec sec-aurora">
   <div class="wrap rv">
     <h2>Un plan según el tamaño de tu negocio</h2>
     <p class="sub">Pagas una implementación al inicio y luego una mensualidad que cubre operación, ajustes y soporte. El precio te lo damos en la llamada, según lo que necesites.</p>
-    <div class="plan-grid glow-group" id="plan-grid"></div>
+    <div class="plan-grid glow-group" id="plan-grid" data-open></div>
     <ul class="plan-notes" id="plan-notes"></ul>
   </div>
 </section>

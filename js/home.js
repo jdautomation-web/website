@@ -299,6 +299,7 @@
     grid.parentNode.insertBefore(bar, grid);
   }
   if (grid && window.JD_PLANS) {
+    if (grid.hasAttribute('data-open')) grid.classList.add('is-open', 'no-fold');
     window.JD_PLANS.forEach(function (p) {
       var card = el('article', 'card plan lift glow' + (p.featured ? ' feat' : ''));
       if (p.featured) card.appendChild(el('span', 'badge', 'Recomendado'));
@@ -310,10 +311,26 @@
         p.specs.forEach(function (r) { var row = el('div'); row.appendChild(el('dt', '', r[0])); row.appendChild(el('dd', '', r[1])); dl.appendChild(row); });
         card.appendChild(dl);
       }
+      /* Qué incluye y qué no: plegado en la home para que las tarjetas no se alarguen; abierto en
+         la página de planes (data-open). Se abren y cierran todas juntas para comparar parejo. */
+      var more = el('div', 'plan-more');
       var ul = el('ul');
       p.includes.forEach(function (t) { var li = el('li'); li.appendChild(icon('i-check')); li.appendChild(el('span', '', t)); ul.appendChild(li); });
-      card.appendChild(ul);
-      if (p.excludes && p.excludes.length) card.appendChild(el('p', 'ex', 'No incluye: ' + p.excludes.join(', ') + '.'));
+      more.appendChild(ul);
+      if (p.excludes && p.excludes.length) more.appendChild(el('p', 'ex', 'No incluye: ' + p.excludes.join(', ') + '.'));
+      var inner = el('div', 'plan-more-in'); inner.appendChild(more);
+      var wrapMore = el('div', 'plan-fold'); wrapMore.appendChild(inner);
+      card.appendChild(wrapMore);
+      var tog = el('button', 'plan-toggle', 'Ver qué incluye');
+      tog.type = 'button'; tog.setAttribute('aria-expanded', 'false'); tog.appendChild(icon('i-arrow'));
+      tog.addEventListener('click', function () {
+        var open = !grid.classList.contains('is-open');
+        grid.classList.toggle('is-open', open);
+        grid.querySelectorAll('.plan-toggle').forEach(function (b) {
+          b.setAttribute('aria-expanded', String(open)); b.firstChild.nodeValue = open ? 'Ver menos' : 'Ver qué incluye';
+        });
+      });
+      card.appendChild(tog);
       var a = el('a', 'btn' + (p.featured ? ' btn-dark' : ' ghost'), 'Quiero ' + p.name);
       a.href = '#cotizar';
       a.addEventListener('click', function () { document.dispatchEvent(new CustomEvent('jd:plan', { detail: p })); });

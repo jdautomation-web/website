@@ -460,7 +460,7 @@ h2 { font-family: var(--f-display); font-size: clamp(34px, 4.6vw, 60px); line-he
 .plan h3 { font: 700 34px var(--f-display); text-transform: uppercase; letter-spacing: -.02em; }
 .plan .who { color: var(--ac); font-size: 15px; font-weight: 700; }
 .plan-specs { margin: 2px 0 0; display: flex; flex-direction: column; border-top: 1px solid var(--ln); }
-.plan-specs div { display: flex; flex-direction: column; gap: 2px; padding: 8px 0; border-bottom: 1px solid var(--ln); line-height: 1.4; }
+.plan-specs div { display: flex; flex-direction: column; gap: 1px; padding: 6px 0; border-bottom: 1px solid var(--ln); line-height: 1.4; }
 .plan-specs dt { font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--mu); }
 .plan-specs dd { margin: 0; font-size: 14px; font-weight: 600; }
 .plan.feat .plan-specs, .plan.feat .plan-specs div { border-color: color-mix(in srgb, var(--c-ink) 22%, transparent); }
@@ -477,6 +477,20 @@ h2 { font-family: var(--f-display); font-size: clamp(34px, 4.6vw, 60px); line-he
   .plan-launch p { flex-basis: 100%; order: 2; }
   .plan-launch-go { order: 3; }
 }
+/* Qué incluye: se despliega con una transición de alto (grid 0fr → 1fr) */
+.plan-fold { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s var(--ease); }
+.plan-more-in { min-height: 0; overflow: hidden; }
+.plan-more { display: flex; flex-direction: column; gap: 12px; padding-top: 4px; opacity: 0; transition: opacity .3s; }
+.is-open .plan-fold { grid-template-rows: 1fr; }
+.is-open .plan-more { opacity: 1; }
+.plan-toggle { margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 0; border: 0; background: none; color: var(--ac); font: 600 14px var(--f-body); cursor: pointer; }
+.plan-toggle .ic { width: 15px; height: 15px; transform: rotate(90deg); transition: transform .3s var(--ease); }
+.plan-toggle[aria-expanded="true"] .ic { transform: rotate(-90deg); }
+.plan.feat .plan-toggle { color: var(--dk); }
+.no-fold .plan-toggle { display: none; }
+/* el enlace y el botón van abajo, alineados entre tarjetas */
+.plan .plan-toggle ~ .btn { margin-top: 4px; }
+@media (prefers-reduced-motion: reduce) { .plan-fold, .plan-more { transition: none; } }
 .plan ul { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .plan li { display: flex; gap: 10px; font-size: 14px; color: var(--mu); line-height: 1.45; }
 .plan li .ic { width: 16px; height: 16px; margin-top: 2px; color: var(--ac); }
