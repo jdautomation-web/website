@@ -109,7 +109,8 @@ h2 { font-family: var(--f-display); font-size: clamp(34px, 4.6vw, 60px); line-he
 .glow { position: relative; isolation: isolate; }
 .glow::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1.5px; background: radial-gradient(240px circle at var(--x, -500px) var(--y, -500px), var(--c-glint), color-mix(in srgb, var(--c-mint) 55%, transparent) 35%, color-mix(in srgb, var(--c-mint) 0%, transparent) 70%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; opacity: 0; transition: opacity .35s; z-index: 2; }
 .glow::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(360px circle at var(--x, -500px) var(--y, -500px), color-mix(in srgb, var(--c-mint) 16%, transparent), color-mix(in srgb, var(--c-mint) 0%, transparent) 60%); pointer-events: none; opacity: 0; transition: opacity .35s; z-index: -1; }
-.glow-group:hover .glow::before, .glow-group:hover .glow::after { opacity: 1; }
+.glow-group:hover .glow::before, .glow-group:hover .glow::after,
+.glow-group.glow:hover::before, .glow-group.glow:hover::after { opacity: 1; }
 
 /* ---------- Navegación: a ras arriba; al hacer scroll se separa y flota como píldora ---------- */
 .nav { position: fixed; inset: 0 0 auto; z-index: 40; display: flex; justify-content: center; padding: 0; pointer-events: none; transition: padding .8s var(--ease-nav); }
@@ -458,6 +459,38 @@ h2 { font-family: var(--f-display); font-size: clamp(34px, 4.6vw, 60px); line-he
 .plan { padding: 26px; display: flex; flex-direction: column; gap: 12px; }
 .plan h3 { font: 700 34px var(--f-display); text-transform: uppercase; letter-spacing: -.02em; }
 .plan .who { color: var(--ac); font-size: 15px; font-weight: 700; }
+.plan-specs { margin: 2px 0 0; display: flex; flex-direction: column; border-top: 1px solid var(--ln); }
+.plan-specs div { display: flex; flex-direction: column; gap: 1px; padding: 6px 0; border-bottom: 1px solid var(--ln); line-height: 1.4; }
+.plan-specs dt { font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--mu); }
+.plan-specs dd { margin: 0; font-size: 14px; font-weight: 600; }
+.plan.feat .plan-specs, .plan.feat .plan-specs div { border-color: color-mix(in srgb, var(--c-ink) 22%, transparent); }
+.plan.feat .plan-specs dt { color: color-mix(in srgb, var(--c-ink) 72%, transparent); }
+/* Franja de lanzamiento: cupos para los primeros pilotos, sin precios */
+.plan-launch { display: flex; align-items: center; gap: 16px; margin: 0 0 20px; padding: 12px 14px 12px 12px; border-radius: 18px; border: 1px solid color-mix(in srgb, var(--mint) 55%, var(--ln)); background: color-mix(in srgb, var(--mint) 10%, var(--bg)); }
+.plan-launch .live { flex: none; height: 30px; padding: 0 12px; font-size: 12.5px; font-weight: 600; }
+.plan-launch p { flex: 1; min-width: 0; font-size: 15px; line-height: 1.45; }
+.plan-launch-go { flex: none; display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14.5px; color: var(--ac); text-decoration: none; white-space: nowrap; }
+.plan-launch-go .ic { width: 16px; height: 16px; transition: transform .25s var(--ease); }
+.plan-launch-go:hover .ic { transform: translateX(3px); }
+@media (max-width: 760px) {
+  .plan-launch { flex-wrap: wrap; gap: 10px 12px; }
+  .plan-launch p { flex-basis: 100%; order: 2; }
+  .plan-launch-go { order: 3; }
+}
+/* Qué incluye: se despliega con una transición de alto (grid 0fr → 1fr) */
+.plan-fold { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s var(--ease); }
+.plan-more-in { min-height: 0; overflow: hidden; }
+.plan-more { display: flex; flex-direction: column; gap: 12px; padding-top: 4px; opacity: 0; transition: opacity .3s; }
+.is-open .plan-fold { grid-template-rows: 1fr; }
+.is-open .plan-more { opacity: 1; }
+.plan-toggle { margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 0; border: 0; background: none; color: var(--ac); font: 600 14px var(--f-body); cursor: pointer; }
+.plan-toggle .ic { width: 15px; height: 15px; transform: rotate(90deg); transition: transform .3s var(--ease); }
+.plan-toggle[aria-expanded="true"] .ic { transform: rotate(-90deg); }
+.plan.feat .plan-toggle { color: var(--dk); }
+.no-fold .plan-toggle { display: none; }
+/* el enlace y el botón van abajo, alineados entre tarjetas */
+.plan .plan-toggle ~ .btn { margin-top: 4px; }
+@media (prefers-reduced-motion: reduce) { .plan-fold, .plan-more { transition: none; } }
 .plan ul { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .plan li { display: flex; gap: 10px; font-size: 14px; color: var(--mu); line-height: 1.45; }
 .plan li .ic { width: 16px; height: 16px; margin-top: 2px; color: var(--ac); }
@@ -652,7 +685,9 @@ h2 { font-family: var(--f-display); font-size: clamp(34px, 4.6vw, 60px); line-he
    La tarjeta va siempre en tonos oscuros porque la imagen es oscura; en
    modo claro solo cambian la página y la pestaña del "En vivo".
    ===================================================================== */
-.hero.hx { overflow: visible; padding: 84px 16px 0; background: var(--bg); }
+/* La tarjeta llena la pantalla menos el menú (84 px) y deja 10 px de fondo abajo: la cinta de canales
+   queda justo bajo el borde de la pantalla y aparece al bajar. */
+.hero.hx { overflow: visible; padding: 84px 16px 10px; background: var(--bg); }
 .hx { position: relative; --hx-edge: color-mix(in srgb, var(--c-mint) 30%, transparent); }
 [data-theme="light"] .hx { --hx-edge: transparent; }
 .hx-card {
@@ -665,7 +700,7 @@ h2 { font-family: var(--f-display); font-size: clamp(34px, 4.6vw, 60px); line-he
   --hx-glass: color-mix(in srgb, var(--c-ink) 62%, transparent);
   color-scheme: dark;
   position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 40px;
-  min-height: clamp(640px, calc(100svh - 100px), 820px); padding: clamp(96px, 12svh, 112px) 24px 24px;
+  min-height: max(640px, calc(100svh - 94px)); padding: clamp(96px, 12svh, 112px) 24px 24px;
   border-radius: 0 32px 32px 32px; overflow: hidden; isolation: isolate;
   background: var(--c-ink); color: var(--tx);
   box-shadow: inset 0 0 0 1px var(--hx-edge);
@@ -737,16 +772,27 @@ h2 { font-family: var(--f-display); font-size: clamp(34px, 4.6vw, 60px); line-he
 
 /* Celular: texto arriba e imagen abajo */
 @media (max-width: 760px) {
-  .hero.hx { padding: 68px 10px 0; }
-  .hx-card { display: block; min-height: calc(100svh - 78px); padding: 88px 22px 290px; border-radius: 0 28px 28px 28px; }
-  .hx-img { inset: auto 0 0 0; height: 360px; }
+  .hero.hx { padding: 68px 10px 10px; }
+  /* la imagen termina sobre la barra de pasos (96 px) y se funde con el fondo, así la barra no tapa
+     la cita, el reporte y la factura que salen de la máquina */
+  .hx-card { display: block; min-height: calc(100svh - 78px); padding: 88px 22px 386px; border-radius: 0 28px 28px 28px; }
+  .hx-img { inset: auto 0 96px 0; height: 360px; -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent); mask-image: linear-gradient(to bottom, #000 82%, transparent); }
   .hx-img img { object-position: 50% 30%; }
-  .hx-scrim { inset: auto 0 280px 0; height: 90px; background: linear-gradient(180deg, var(--c-ink), transparent); }
+  .hx-scrim { inset: auto 0 376px 0; height: 90px; background: linear-gradient(180deg, var(--c-ink), transparent); }
   .hx-notch { left: 10px; top: 68px; padding: 8px 10px 8px 8px; }
   .hx-pill { height: 36px; font-size: 12.5px; }
   .hx-pill .live { height: 26px; }
   .hx-notch { --r: 20px; }
-  .hx-bar { display: none; }
+  /* Entra · Resuelve · Sale: fila compacta sobre la parte de abajo de la imagen, sin el contacto */
+  .hx-bar { position: absolute; left: 12px; right: 12px; bottom: 12px; min-height: 0; border-radius: 20px; }
+  .hx-steps { padding: 12px 0; }
+  .hx-steps li { flex-direction: column; align-items: center; gap: 8px; padding: 0 6px; text-align: center; }
+  .hx-steps div { align-items: center; gap: 2px; }
+  .hx-node { width: 34px; height: 34px; }
+  .hx-node .ic { width: 15px; height: 15px; }
+  .hx-steps small { font-size: 9.5px; letter-spacing: .12em; }
+  .hx-steps b { font-size: 12.5px; line-height: 1.25; text-wrap: balance; }
+  .hx-bar-cta { display: none; }
   .hx-copy { gap: 16px; max-width: none; padding-left: 0; align-items: center; text-align: center; }
   .hx-eyebrow { font-size: 11px; letter-spacing: .14em; text-wrap: balance; }
   .hx-l2 { white-space: normal; }

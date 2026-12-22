@@ -43,7 +43,6 @@ def page(slug,title,desc,eyebrow,h1,lede,body,cy='0.8'):
   <canvas class="gl-ribbons" data-cy="{cy}" data-amp="0.85" aria-hidden="true"></canvas>
   <div class="hero-veil" aria-hidden="true"></div>
   <div class="wrap page-hero-in">
-    <p class="eyebrow">[ {eyebrow} ]</p>
     <h1>{h1}</h1>
     <p class="lede">{lede}</p>
   </div>
@@ -80,7 +79,6 @@ for i,(k,cards) in enumerate(cats):
     alt=' sec-alt' if i%2 else ''
     body+=f'''<section class="sec svc-page{alt}" id="{k}" data-gl-host>
   <div class="wrap rv">
-    <p class="eyebrow">[ {n} / {t} ]</p>
     <h2>{t}</h2>
     <p class="sub">{d}</p>
     <div class="panel glow-group">{cards}</div>
@@ -94,7 +92,6 @@ page('soluciones','Soluciones','Agentes de IA, automatizaciones, reportes y dise
 body=f'''<section class="sec casos-page sec-dots">
   <div class="dots-bg" aria-hidden="true"></div>
   <div class="wrap rv">
-    <p class="eyebrow">[ Por área del negocio ]</p>
     <h2>Un agente para cada parte del negocio</h2>
     {casos_list}
   </div>
@@ -102,7 +99,6 @@ body=f'''<section class="sec casos-page sec-dots">
 <section class="sec sec-aurora">
   <div class="aurora a3" aria-hidden="true"></div>
   <div class="wrap rv">
-    <p class="eyebrow">[ Por tipo de negocio ]</p>
     <h2>Así se ve en <span class="hl">tres negocios</span></h2>
     <p class="sub">Un consultorio, una tienda y una inmobiliaria, cada uno con su agente funcionando. Entra y pregunta lo que preguntaría un cliente.</p>
     {demo_grid}
@@ -115,7 +111,6 @@ page('casos','Casos de uso','Ventas, reservas, soporte, cobranza, operación int
 body=f'''<section class="sec sec-aurora">
   <div class="aurora a2" aria-hidden="true"></div>
   <div class="wrap rv">
-    <p class="eyebrow">[ Demos en vivo ]</p>
     <h2>No nos creas. <span class="hl">Escríbeles.</span></h2>
     <p class="sub">Tres negocios de demostración con su agente funcionando. Entra, pregunta lo que preguntaría un cliente y mira cómo corre el proceso.</p>
     {demo_grid}
@@ -130,7 +125,6 @@ auto_cards=dict(cats)['auto']
 body=f'''<section class="sec proceso" data-gl-host>
   <canvas class="gl-ribbons" data-cy="0.58" data-amp="0.9" aria-hidden="true"></canvas>
   <div class="wrap rv">
-    <p class="eyebrow">[ Cómo corre ]</p>
     <h2>Del mensaje al <span class="hl">trabajo hecho</span></h2>
     <div class="line hide-sm" aria-hidden="true"><div class="draw"></div><span class="runner"></span></div>
     <div class="pasos glow-group">
@@ -143,7 +137,6 @@ body=f'''<section class="sec proceso" data-gl-host>
 </section>
 <section class="sec svc-page sec-alt">
   <div class="wrap rv">
-    <p class="eyebrow">[ Lo que corre solo ]</p>
     <h2>Automatizaciones que <span class="hl">no se olvidan</span></h2>
     <p class="sub">Lo que hoy depende de que alguien se acuerde o copie datos a mano, pasa solo y a tiempo. Pasa el cursor por cada tarjeta para ver el detalle.</p>
     <div class="panel glow-group">{auto_cards}</div>
@@ -152,7 +145,6 @@ body=f'''<section class="sec proceso" data-gl-host>
 <section class="sec sec-aurora">
   <div class="aurora a2" aria-hidden="true"></div>
   <div class="wrap rv">
-    <p class="eyebrow">[ Tres negocios, en vivo ]</p>
     <h2>Cada demo es un negocio con <span class="hl">su propio agente</span></h2>
     <p class="sub">Entra, pregunta lo que preguntaría un cliente y mira cómo se agenda la cita, se arma el pedido o se programa la visita.</p>
     {demo_grid}
@@ -162,7 +154,6 @@ body=f'''<section class="sec proceso" data-gl-host>
 <section class="sec sec-aurora">
   <div class="aurora a4" aria-hidden="true"></div>
   <div class="wrap rv">
-    <p class="eyebrow">[ Planes ]</p>
     <h2>El alcance, claro desde el inicio</h2>
     <p class="sub">Una implementación al inicio y una mensualidad que cubre operación, ajustes y soporte. El precio te lo damos en la llamada, según lo que necesites.</p>
     <div class="plan-grid glow-group" id="plan-grid"></div>
@@ -176,10 +167,9 @@ page('automatizaciones','Automatizaciones','Un mensaje de WhatsApp se convierte 
 body=f'''<section class="sec sec-aurora">
   <div class="aurora a4" aria-hidden="true"></div>
   <div class="wrap rv">
-    <p class="eyebrow">[ Planes ]</p>
     <h2>Un plan según el tamaño de tu negocio</h2>
     <p class="sub">Pagas una implementación al inicio y luego una mensualidad que cubre operación, ajustes y soporte. El precio te lo damos en la llamada, según lo que necesites.</p>
-    <div class="plan-grid glow-group" id="plan-grid"></div>
+    <div class="plan-grid glow-group" id="plan-grid" data-open></div>
     <ul class="plan-notes" id="plan-notes"></ul>
   </div>
 </section>
@@ -191,7 +181,6 @@ team=open(os.path.join(ROOT,'tools','partials','equipo.html')).read().strip()
 body=f'''<section class="sec sec-dots">
   <div class="dots-bg" aria-hidden="true"></div>
   <div class="wrap rv">
-    <p class="eyebrow">[ El equipo ]</p>
     <h2>Dos personas de producto detrás de tu proyecto</h2>
     <p class="sub">Diseñamos y construimos productos digitales en Latinoamérica. Ahora ponemos ese oficio al servicio de negocios que quieren crecer sin sumar trabajo manual.</p>
     {team}
