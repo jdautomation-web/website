@@ -1,0 +1,28 @@
+# JD Agents: todo el sitio se puede rastrear.
+# Las demos (negocios ficticios) no se bloquean aquí: llevan <meta name="robots" content="noindex">,
+# y el buscador tiene que poder leer la página para ver esa etiqueta.
+
+User-agent: *
+Allow: /
+# Plantillas de correo de las demos: no son páginas del sitio
+Disallow: /emails/
+# Vistas previas de los PR: copias de prueba del sitio
+Disallow: /pr-preview/
+
+# Buscadores con IA: permitidos de forma explícita
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+Sitemap: https://jdagents.online/sitemap.xml
