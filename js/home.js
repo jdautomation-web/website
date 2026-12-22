@@ -288,10 +288,13 @@
     var ns = 'http://www.w3.org/2000/svg', s = document.createElementNS(ns, 'svg'), u = document.createElementNS(ns, 'use');
     s.setAttribute('class', 'ic'); s.setAttribute('aria-hidden', 'true'); u.setAttribute('href', '#' + id); s.appendChild(u); return s;
   }
+  /* Las tarjetas ya vienen escritas en el HTML (tools/build-pages.py las genera desde js/plans.data.js,
+     para que buscadores y asistentes de IA lean los planes sin ejecutar JavaScript). Aquí solo se
+     conectan los botones; si una página no las trae, se dibujan como antes. */
   var grid = document.getElementById('plan-grid');
   /* Franja de lanzamiento (temporal, primeros pilotos), encima de las tarjetas */
   var launch = window.JD_PLAN_LAUNCH;
-  if (grid && launch) {
+  if (grid && launch && !document.querySelector('.plan-launch')) {
     var bar = el('div', 'plan-launch');
     var tag = el('span', 'live'); tag.appendChild(el('span', 'pulse')); tag.appendChild(document.createTextNode(launch.tag)); bar.appendChild(tag);
     bar.appendChild(el('p', '', launch.text));
@@ -300,7 +303,7 @@
   }
   if (grid && window.JD_PLANS) {
     if (grid.hasAttribute('data-open')) grid.classList.add('is-open', 'no-fold');
-    window.JD_PLANS.forEach(function (p) {
+    if (!grid.querySelector('.plan')) window.JD_PLANS.forEach(function (p) {
       var card = el('article', 'card plan lift glow' + (p.featured ? ' feat' : ''));
       if (p.featured) card.appendChild(el('span', 'badge', 'Recomendado'));
       card.appendChild(el('h3', '', p.name));
@@ -323,21 +326,26 @@
       card.appendChild(wrapMore);
       var tog = el('button', 'plan-toggle', 'Ver qué incluye');
       tog.type = 'button'; tog.setAttribute('aria-expanded', 'false'); tog.appendChild(icon('i-arrow'));
-      tog.addEventListener('click', function () {
+      card.appendChild(tog);
+      var a = el('a', 'btn' + (p.featured ? ' btn-dark' : ' ghost'), 'Quiero ' + p.name);
+      a.href = '#cotizar';
+      card.appendChild(a);
+      grid.appendChild(card);
+    });
+    [].forEach.call(grid.querySelectorAll('.plan'), function (card, i) {
+      var p = window.JD_PLANS[i];
+      var tog = card.querySelector('.plan-toggle');
+      if (tog) tog.addEventListener('click', function () {
         var open = !grid.classList.contains('is-open');
         grid.classList.toggle('is-open', open);
         grid.querySelectorAll('.plan-toggle').forEach(function (b) {
           b.setAttribute('aria-expanded', String(open)); b.firstChild.nodeValue = open ? 'Ver menos' : 'Ver qué incluye';
         });
       });
-      card.appendChild(tog);
-      var a = el('a', 'btn' + (p.featured ? ' btn-dark' : ' ghost'), 'Quiero ' + p.name);
-      a.href = '#cotizar';
-      a.addEventListener('click', function () { document.dispatchEvent(new CustomEvent('jd:plan', { detail: p })); });
-      card.appendChild(a);
-      grid.appendChild(card);
+      var a = card.querySelector('a.btn');
+      if (a && p) a.addEventListener('click', function () { document.dispatchEvent(new CustomEvent('jd:plan', { detail: p })); });
     });
   }
   var notes = document.getElementById('plan-notes');
-  if (notes && window.JD_PLAN_NOTES) window.JD_PLAN_NOTES.forEach(function (t) { notes.appendChild(el('li', '', t)); });
+  if (notes && window.JD_PLAN_NOTES && !notes.querySelector('li')) window.JD_PLAN_NOTES.forEach(function (t) { notes.appendChild(el('li', '', t)); });
 })();

@@ -11,6 +11,39 @@ ink=re.search(r'--c-ink:\s*(#[0-9A-Fa-f]{3,8})', open(os.path.join(ROOT,'css','c
 synced=re.sub(r'<meta name="theme-color" content="[^"]*">', f'<meta name="theme-color" content="{ink}">', src)
 if synced!=src:
     src=synced; open(os.path.join(ROOT,'index.html'),'w').write(src)
+# ---------- Planes en el HTML ----------
+# Se leen de js/plans.data.js con node y se escriben como HTML, para que buscadores y asistentes de IA
+# los lean sin ejecutar JavaScript. js/home.js solo conecta los botones.
+import json, subprocess, html as H
+_pj=subprocess.run(['node','-e','global.window={};require(process.argv[1]);console.log(JSON.stringify({p:window.JD_PLANS,l:window.JD_PLAN_LAUNCH,n:window.JD_PLAN_NOTES}))',os.path.join(ROOT,'js','plans.data.js')],capture_output=True,text=True,check=True)
+PL=json.loads(_pj.stdout)
+e=lambda t: H.escape(str(t),quote=True)
+ICON=lambda i: f'<svg class="ic" aria-hidden="true"><use href="#{i}"/></svg>'
+def launch_html():
+    l=PL['l']
+    return f'<div class="plan-launch"><span class="live"><span class="pulse"></span>{e(l["tag"])}</span><p>{e(l["text"])}</p><a class="plan-launch-go" href="#cotizar">{e(l["cta"])}{ICON("i-arrow")}</a></div>' if l else ''
+def plans_html():
+    out=''
+    for p in PL['p']:
+        specs=''.join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a,b in p.get('specs',[]))
+        inc=''.join(f'<li>{ICON("i-check")}<span>{e(t)}</span></li>' for t in p['includes'])
+        ex=f'<p class="ex">No incluye: {e(", ".join(p["excludes"]))}.</p>' if p.get('excludes') else ''
+        out+=(f'\n      <article class="card plan lift glow{" feat" if p.get("featured") else ""}">'
+              +('<span class="badge">Recomendado</span>' if p.get('featured') else '')
+              +f'<h3>{e(p["name"])}</h3><p class="who">{e(p["subtitle"])}</p><p>{e(p["who"])}</p>'
+              +(f'<dl class="plan-specs">{specs}</dl>' if specs else '')
+              +f'<div class="plan-fold"><div class="plan-more-in"><div class="plan-more"><ul>{inc}</ul>{ex}</div></div></div>'
+              +f'<button class="plan-toggle" type="button" aria-expanded="false">Ver qué incluye{ICON("i-arrow")}</button>'
+              +f'<a class="btn{" btn-dark" if p.get("featured") else " ghost"}" href="#cotizar">Quiero {e(p["name"])}</a></article>')
+    return out+'\n    '
+def notes_html():
+    return ''.join(f'<li>{e(t)}</li>' for t in (PL['n'] or []))
+def fill(html,tag,inner):
+    return re.sub(rf'<!-- {tag} -->.*?<!-- /{tag} -->',lambda m: f'<!-- {tag} -->{inner}<!-- /{tag} -->',html,flags=re.S)
+home=fill(fill(fill(src,'planes',plans_html()),'lanzamiento',launch_html()),'notas',notes_html())
+if home!=src:
+    src=home; open(os.path.join(ROOT,'index.html'),'w').write(src)
+
 def between(a,b,inc=True):
     i=src.index(a); j=src.index(b,i)
     return src[i:j]
@@ -43,14 +76,21 @@ def fix(html,depth='../'):
     html=re.sub(r'(href|src)="(?!https?:|#|\.\./|mailto:)([^"]*)"', lambda m: f'{m.group(1)}="{depth}{m.group(2)}"', html)
     return html
 
-def page(slug,title,desc,eyebrow,h1,lede,body,cy='0.8'):
+def page(slug,title,desc,eyebrow,h1,lede,body,cy='0.8',robots=None,outfile=None,depth='../',with_agent=True):
     h=head.replace('<title>JD Agents · Agentes de IA, automatizaciones y reportes para pymes</title>',f'<title>{title} · JD Agents</title>')
     h=re.sub(r'<meta name="description" content="[^"]*">',f'<meta name="description" content="{desc}">',h)
     h=re.sub(r'<meta property="og:title" content="[^"]*">',f'<meta property="og:title" content="{title} · JD Agents">',h)
     h=re.sub(r'<link rel="preload"(?![^>]*as="font")[^>]*>\n?','',h)
+    url=f'https://jdagents.online/{slug}/' if slug else 'https://jdagents.online/'
+    h=h.replace('<link rel="canonical" href="https://jdagents.online/">',f'<link rel="canonical" href="{url}">')
+    h=h.replace('<meta property="og:url" content="https://jdagents.online/">',f'<meta property="og:url" content="{url}">')
+    h=re.sub(r'<meta property="og:description" content="[^"]*">',f'<meta property="og:description" content="{desc}">',h)
+    if outfile: h=re.sub(r'<link rel="canonical"[^>]*>\n?','',h); h=re.sub(r'<meta property="og:url"[^>]*>\n?','',h)
+    if robots: h=h.replace('<meta name="referrer"',f'<meta name="robots" content="{robots}">\n<meta name="referrer"',1)
     n=nav.replace('href="#inicio"','href="./"').replace('href="#cotizar"','href="#cotizar"')
     n=n.replace(f'href="{slug}/">',f'href="{slug}/" aria-current="page">')
-    out=fix(h)+'<a class="skip" href="#contenido">Saltar al contenido</a>\n\n'+fix(n)+f'''
+    agent_html=fix(agent,depth) if with_agent else ''
+    out=fix(h,depth)+'<a class="skip" href="#contenido">Saltar al contenido</a>\n\n'+fix(n,depth)+f'''
 <main>
 <header class="page-hero" data-gl-host>
   <canvas class="gl-ribbons" data-cy="{cy}" data-amp="0.85" aria-hidden="true"></canvas>
@@ -60,16 +100,18 @@ def page(slug,title,desc,eyebrow,h1,lede,body,cy='0.8'):
     <p class="lede">{lede}</p>
   </div>
 </header>
-{fix(body)}
-{fix(agent)}</main>
+{fix(body,depth)}
+{agent_html}</main>
 
-{fix(footer)}{fix(scripts)}</body>
+{fix(footer,depth)}{fix(scripts,depth)}</body>
 </html>
 '''
     # el logo y "inicio" vuelven a la home
-    out=out.replace('href=".././"','href="../"').replace('<main>','<main id="contenido">',1)
-    os.makedirs(os.path.join(ROOT,slug),exist_ok=True)
-    open(os.path.join(ROOT,slug,'index.html'),'w').write(out)
+    out=out.replace('href=".././"','href="../"').replace('href="/./"','href="/"').replace('<main>','<main id="contenido">',1)
+    if not with_agent: out=out.replace('href="#cotizar"',f'href="{depth}#cotizar"')
+    path=os.path.join(ROOT,outfile) if outfile else os.path.join(ROOT,slug,'index.html')
+    os.makedirs(os.path.dirname(path),exist_ok=True)
+    open(path,'w').write(out)
 
 # ---------- Soluciones: las 12 tarjetas por categoría ----------
 def split_panels(html):
@@ -156,8 +198,9 @@ body=f'''<section class="sec sec-aurora">
   <div class="wrap rv">
     <h2>Un plan según el tamaño de tu negocio</h2>
     <p class="sub">Pagas una implementación al inicio y luego una mensualidad que cubre operación, ajustes y soporte. El precio te lo damos en la llamada, según lo que necesites.</p>
-    <div class="plan-grid glow-group" id="plan-grid" data-open></div>
-    <ul class="plan-notes" id="plan-notes"></ul>
+    {launch_html()}
+    <div class="plan-grid glow-group is-open no-fold" id="plan-grid" data-open>{plans_html()}</div>
+    <ul class="plan-notes" id="plan-notes">{notes_html()}</ul>
   </div>
 </section>
 '''+jump(J_PROCESO,J_DEMOS)
@@ -175,4 +218,99 @@ body=f'''<section class="sec sec-dots">
 </section>
 '''+proceso
 page('nosotros','Nosotros','Diana Camila y Jorge Naranjo: dos personas de producto que diseñan y construyen agentes de IA y automatizaciones para pymes.','Nosotros','Hecho por gente de <span class="hl">producto</span>','Venimos de diseñar y construir productos digitales. Usamos ese oficio para que cada agente tenga sentido para tu negocio, no solo para la tecnología.',body,'0.84')
+# ---------- Privacidad ----------
+mail=re.search(r'href="mailto:([^"]+)"',footer).group(1)
+body=f'''<section class="sec legal-sec">
+  <div class="wrap legal rv">
+    <p class="legal-date">Última actualización: 22 de diciembre de 2026</p>
+    <h2>Qué datos recogemos</h2>
+    <p>Solo lo que tú nos cuentas cuando le escribes a nuestro agente o nos contactas: tu nombre, tu correo o teléfono, el nombre y el tipo de tu negocio, y lo que nos describas de tu operación. No pedimos datos sensibles y te pedimos no compartirlos.</p>
+    <h2>Para qué los usamos</h2>
+    <ul>
+      <li>Responder tus preguntas y entender qué necesita tu negocio.</li>
+      <li>Preparar y enviarte una propuesta.</li>
+      <li>Contactarte para seguir la conversación que empezaste.</li>
+    </ul>
+    <p>No vendemos tus datos ni los usamos para fines distintos a estos.</p>
+    <h2>Quién más los ve</h2>
+    <p>Nuestro agente funciona sobre Satia, la plataforma que usamos para operar agentes de IA. Satia procesa la conversación solo para que el agente pueda responderte. Fuera de eso, tus datos los ve únicamente el equipo de JD Agents.</p>
+    <h2>Las demos</h2>
+    <p>Piel Clara, Don Hogar y Casa Norte son negocios ficticios de demostración. Si pruebas sus agentes, no escribas datos reales: lo que escribas se usa solo para mostrar cómo funciona el agente.</p>
+    <h2>Cuánto tiempo los guardamos</h2>
+    <p>Mientras sigamos en conversación contigo o tengamos una relación comercial, y luego el tiempo que exija la ley. Puedes pedir que los borremos antes.</p>
+    <h2>Tus derechos</h2>
+    <p>De acuerdo con la Ley 1581 de 2012 de Colombia, puedes conocer, actualizar y corregir tus datos, pedir que los borremos, retirar tu autorización y saber cómo los hemos usado. También puedes presentar una queja ante la Superintendencia de Industria y Comercio.</p>
+    <h2>Cómo pedirlo</h2>
+    <p>Escríbenos a <a href="mailto:{mail}">{mail}</a> con tu nombre y lo que necesitas. Te respondemos dentro de los plazos de la ley.</p>
+    <h2>Cambios</h2>
+    <p>Si cambiamos esta política, publicaremos aquí la nueva versión con su fecha.</p>
+  </div>
+</section>
+'''
+page('privacidad','Privacidad y tratamiento de datos','Cómo JD Agents recoge, usa y protege los datos que compartes con nuestro agente, y cómo ejercer tus derechos según la Ley 1581 de 2012.','Privacidad','Tus datos, <span class="hl">claros</span>','Qué datos recogemos cuando le escribes a nuestro agente, para qué los usamos y cómo pedir que los corrijamos o los borremos.',body,'0.84')
+
+# ---------- 404 ----------
+body=f'''<section class="sec">
+  <div class="wrap rv">
+    <div class="jumps glow-group">
+      <a class="jump glow" href="./"><span class="jump-k">Inicio</span><span class="jump-t">Agentes de IA, automatizaciones y reportes para pymes.</span><span class="jump-go">Ir al inicio <svg class="ic"><use href="#i-arrow"/></svg></span></a>
+      <a class="jump glow" href="demos/"><span class="jump-k">Demos en vivo</span><span class="jump-t">Habla con Laura, Camila y Mateo.</span><span class="jump-go">Probar las demos <svg class="ic"><use href="#i-arrow"/></svg></span></a>
+    </div>
+  </div>
+</section>
+'''
+page('','Página no encontrada','Esta página no existe o cambió de dirección.','404','Esta página <span class="hl">no existe</span>','Puede que el enlace esté mal escrito o que la página haya cambiado de lugar. Sigue por aquí:',body,'0.84',robots='noindex',outfile='404.html',depth='/',with_agent=False)
+
+# ---------- sitemap.xml, robots.txt y llms.txt ----------
+SITE='https://jdagents.online/'
+urls=['','soluciones/','casos/','automatizaciones/','demos/','planes/','nosotros/','privacidad/']
+open(os.path.join(ROOT,'sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+  +''.join(f'  <url><loc>{SITE}{u}</loc><lastmod>2026-12-22</lastmod></url>\n' for u in urls)+'</urlset>\n')
+open(os.path.join(ROOT,'robots.txt'),'w').write(f'''# JD Agents: todo el sitio se puede rastrear.
+# Las demos (negocios ficticios) no se bloquean aquí: llevan <meta name="robots" content="noindex">,
+# y el buscador tiene que poder leer la página para ver esa etiqueta.
+
+User-agent: *
+Allow: /
+# Plantillas de correo de las demos: no son páginas del sitio
+Disallow: /emails/
+
+# Buscadores con IA: permitidos de forma explícita
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+Sitemap: {SITE}sitemap.xml
+''')
+open(os.path.join(ROOT,'llms.txt'),'w').write(f'''# JD Agents
+
+> Agentes de IA, automatizaciones y reportes para pymes de Latinoamérica. Atienden a los clientes por WhatsApp, Instagram, web y otros canales, agendan, toman pedidos, cobran y dejan el trabajo hecho en las herramientas del negocio. Base en Bogotá, Colombia.
+
+## Páginas
+
+- [Inicio]({SITE}): qué hacemos y cómo funciona
+- [Soluciones]({SITE}soluciones/): agentes de IA, automatizaciones, reportes y procesos
+- [Casos de uso]({SITE}casos/): ventas, reservas, soporte, cobranza, operación interna y compras
+- [Automatizaciones]({SITE}automatizaciones/): cómo un mensaje se vuelve cita, pedido o visita
+- [Planes]({SITE}planes/): Entrada, Inicia, Crece y Escala (precio en la llamada)
+- [Demos]({SITE}demos/): tres negocios ficticios con su agente funcionando
+- [Nosotros]({SITE}nosotros/): el equipo
+- [Privacidad]({SITE}privacidad/): tratamiento de datos
+
+## Notas
+
+- Piel Clara, Don Hogar y Casa Norte son negocios ficticios de demostración, no clientes.
+- No publicamos precios: dependen del plan y se dan en una llamada.
+''')
 print('ok')
