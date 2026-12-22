@@ -64,6 +64,7 @@
       function table(from, to) { var v = []; for (var k = 0; k < 64; k++) v.push(k >= from && k < to ? 1 : 0); return v.join(' '); }
       function boxFilter(id, lumTable, base, flood, tint) {
         var g = '-2.5512 -8.5824 -0.8664 0 ' + base + ' ';
+        var soft = '-.4252 -1.4304 -.1444 0 ' + (base === 1 ? 1 : 2) + ' ';
         return '<filter id="' + id + '" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">' +
           '<feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .2126 .7152 .0722 0 0"/>' +
           '<feComponentTransfer result="bright"><feFuncA type="discrete" tableValues="' + lumTable + '"/></feComponentTransfer>' +
@@ -82,8 +83,17 @@
           '<feFuncG type="linear" slope="' + (1 - tint[1]) + '" intercept="' + tint[1] + '"/>' +
           '<feFuncB type="linear" slope="' + (1 - tint[2]) + '" intercept="' + tint[2] + '"/></feComponentTransfer>' +
           '<feComposite in2="box" operator="in" result="inbox"/>' +
+          /* Botón de enviar: con la amplificación x12 su borde se vuelve serrucho, porque casi toda la
+             transición del círculo cae en el tope. En su esquina (abajo a la derecha de la caja, que
+             nunca tiene texto) va un recoloreo suave (x2) que conserva el antialias. La zona la
+             ubica placeButton() según el tamaño de la capa. */
+          '<feColorMatrix data-btn in="SourceGraphic" type="matrix" values="' + soft + soft + soft + '0 0 0 0 1"/>' +
+          '<feComponentTransfer data-btn><feFuncR type="linear" slope="' + (1 - tint[0]) + '" intercept="' + tint[0] + '"/>' +
+          '<feFuncG type="linear" slope="' + (1 - tint[1]) + '" intercept="' + tint[1] + '"/>' +
+          '<feFuncB type="linear" slope="' + (1 - tint[2]) + '" intercept="' + tint[2] + '"/></feComponentTransfer>' +
+          '<feComposite data-btn in2="box" operator="in" result="btn"/>' +
           '<feFlood flood-color="' + flood + '"/><feComposite in2="box2" operator="in" result="ring"/>' +
-          '<feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="ring"/><feMergeNode in="inbox"/></feMerge></filter>';
+          '<feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="ring"/><feMergeNode in="inbox"/><feMergeNode in="btn"/></feMerge></filter>';
       }
       var svgWrap = document.createElement('div');
       svgWrap.innerHTML = '<svg id="jd-satia-filters" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">' +
@@ -98,6 +108,20 @@
       boxFix.className = 'agent-boxfix';
       frame.appendChild(boxFix);
       card.classList.add('svg-box');
+      /* Zona del botón de enviar: un cuadro de 56 px pegado a la esquina inferior derecha de la caja
+         (la caja va a 14 px de los bordes del chat). Coordenadas en px de la capa. */
+      var placeButton = function () {
+        var w = boxFix.offsetWidth, h = boxFix.offsetHeight, z = 56, m = 14;
+        if (!w || !h) return;
+        var nodes = document.querySelectorAll('#jd-satia-filters [data-btn]');
+        for (var k = 0; k < nodes.length; k++) {
+          nodes[k].setAttribute('x', w - m - z); nodes[k].setAttribute('y', h - m - z);
+          nodes[k].setAttribute('width', z); nodes[k].setAttribute('height', z);
+        }
+      };
+      placeButton();
+      if (window.ResizeObserver) new ResizeObserver(placeButton).observe(boxFix);
+      else window.addEventListener('resize', placeButton);
     }
 
     /* Saludo en medio del chat antes de escribir, como en los asistentes de IA. Es nuestro (va
