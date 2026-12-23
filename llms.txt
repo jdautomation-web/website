@@ -21,6 +21,10 @@
 - [Qué tareas automatizar primero en una pyme](https://jdagents.online/guias/que-automatizar-primero-pyme/): Cuatro preguntas para elegir la primera tarea que vale la pena automatizar en tu negocio, con un orden sugerido y qué dejar para después.
 - [Privacidad](https://jdagents.online/privacidad/): tratamiento de datos
 
+## English
+
+- [JD Agents in English](https://jdagents.online/en/): AI agents, automations and reports for small and mid-sized businesses. Every page is also available in English under /en/.
+
 ## Notas
 
 - Piel Clara, Don Hogar y Casa Norte son negocios ficticios de demostración, no clientes.

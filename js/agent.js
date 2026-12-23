@@ -2,6 +2,7 @@
    Con JD_AGENT.chatEmbedUrl embebe el agente real de Satia. Sin él, corre un agente guiado
    en el navegador que diagnostica y recomienda un plan. El guiado no envía nada. */
 (function () {
+  var T = window.JD_T || function (s) { return s; };
   var CFG = window.JD_AGENT || {};
   var card = document.querySelector('.agent-card');
   if (!card) return;
@@ -19,7 +20,7 @@
     /* La cabecera es la nuestra (marca, estado y reinicio). La de Satia, con su X, queda
        recortada arriba dentro de .agent-frame (ver --satia-head en home.css). */
     [log, chips, form].forEach(function (n) { if (n) n.remove(); });
-    var iframe = satia.makeIframe(url, 'Chat con ' + (CFG.name || 'el agente de JD Agents'), demosCfg);
+    var iframe = satia.makeIframe(url, T('Chat con el agente de JD Agents'), demosCfg);
     iframe.setAttribute('loading', 'eager');
     var frame = document.createElement('div');
     frame.className = 'agent-frame';
@@ -37,8 +38,8 @@
     hello.setAttribute('aria-hidden', 'true');
     var helloLogo = card.querySelector('.av-logo img');
     hello.innerHTML = (helloLogo ? '<span class="agent-hello-mark"><img src="' + helloLogo.getAttribute('src') + '" alt="" width="40" height="28"></span>' : '') +
-      '<p class="agent-hello-title">Cuéntanos qué te frena en el día a día</p>' +
-      '<p class="agent-hello-sub">Mensajes que se acumulan, citas que se cruzan, reportes a mano… escríbelo como se lo dirías a alguien de tu equipo.</p>';
+      '<p class="agent-hello-title">' + T('Cuéntanos qué te frena en el día a día') + '</p>' +
+      '<p class="agent-hello-sub">' + T('Mensajes que se acumulan, citas que se cruzan, reportes a mano… escríbelo como se lo dirías a alguien de tu equipo.') + '</p>';
     frame.appendChild(hello);
     /* Mientras Satia carga, donde irá la caja de texto se ve «Conectando con el agente…».
        Se va cuando la página de Satia ya creó el marco interno del chat (contentWindow.length se
@@ -46,7 +47,7 @@
     var wait = document.createElement('div');
     wait.className = 'agent-wait';
     wait.setAttribute('role', 'status');
-    wait.innerHTML = '<span class="dot-on"></span>Conectando con el agente…';
+    wait.innerHTML = '<span class="dot-on"></span>' + T('Conectando con el agente…');
     frame.appendChild(wait);
     var waitStart = Date.now();
     var waitTimer = setInterval(function () {
@@ -111,7 +112,7 @@
       later(function () {
         t.remove();
         var line = lines[i++];
-        if (typeof line === 'function') line(); else add('msg', line);
+        if (typeof line === 'function') line(); else add('msg', T(line).replace('{n}', state.name));
         later(next, 350);
       }, 700 + Math.min(String(lines[i]).length * 12, 900));
     })();
@@ -120,25 +121,25 @@
     chips.textContent = '';
     (list || []).forEach(function (c) {
       var b = document.createElement('button');
-      b.type = 'button'; b.className = 'chip-btn'; b.textContent = c;
+      b.type = 'button'; b.className = 'chip-btn'; b.textContent = T(c);
       b.addEventListener('click', function () { answer(c); });
       chips.appendChild(b);
     });
   }
-  function ask(placeholder, list) { input.placeholder = placeholder || 'Escribe tu respuesta'; setChips(list); input.disabled = false; }
+  function ask(placeholder, list) { input.placeholder = T(placeholder || 'Escribe tu respuesta'); setChips(list); input.disabled = false; }
 
   function planFor() {
     var plans = window.JD_PLANS || [], by = function (id) { return plans.filter(function (p) { return p.id === id; })[0]; };
     if (state.preset) return state.preset;
     if (state.size === 'Más de 50' || state.pain === 'Otra cosa') return null;
-    if (state.size === '1 a 5' && /consultorio|clínica/i.test(state.biz) && /agenda|citas|mensajes/i.test(state.pain)) return by('entrada');
+    if (state.size === '1 a 5' && /consultorio|clínica|clinic|practice/i.test(state.biz) && /agenda|citas|mensajes|book|appointment|message/i.test(state.pain)) return by('entrada');
     return by({ '1 a 5': 'inicia', '5 a 20': 'crece', '20 a 50': 'escala' }[state.size] || 'inicia');
   }
 
   var flow = [
     { ask: function () { say(['¡Hola! Soy el agente de JD Agents.', 'En un par de minutos vemos qué se puede automatizar en tu negocio. ¿Cómo te llamas?'], function () { ask('Tu nombre'); }); },
       take: function (v) { state.name = v.split(' ')[0]; } },
-    { ask: function () { say('Mucho gusto, ' + state.name + '. ¿Qué tipo de negocio tienes?', function () { ask('Ej.: un consultorio, una tienda…', ['Consultorio o clínica', 'Tienda o e-commerce', 'Inmobiliaria', 'Servicios profesionales']); }); },
+    { ask: function () { say('Mucho gusto, {n}. ¿Qué tipo de negocio tienes?', function () { ask('Ej.: un consultorio, una tienda…', ['Consultorio o clínica', 'Tienda o e-commerce', 'Inmobiliaria', 'Servicios profesionales']); }); },
       take: function (v) { state.biz = v; } },
     { ask: function () { say('¿Y qué es lo que más tiempo te quita hoy?', function () { ask('Cuéntamelo con tus palabras', ['Responder mensajes', 'Agendar citas', 'Hacer seguimiento a clientes', 'Cobrar y recordar pagos', 'Armar reportes', 'Otra cosa']); }); },
       take: function (v) { state.pain = v; } },
@@ -149,12 +150,12 @@
     { ask: function () {
         var p = planFor();
         if (!p) {
-          say(['Gracias, ' + state.name + '. Lo tuyo pide algo a la medida.', 'Lo mejor es una llamada de 30 minutos para entenderlo bien y luego te enviamos una cotización.', '¿A qué correo te escribimos para agendarla?'], function () { ask('tu@correo.com'); });
+          say(['Gracias, {n}. Lo tuyo pide algo a la medida.', 'Lo mejor es una llamada de 30 minutos para entenderlo bien y luego te enviamos una cotización.', '¿A qué correo te escribimos para agendarla?'], function () { ask('tu@correo.com'); });
           return;
         }
-        say(['Listo, ' + state.name + '. Con lo que me cuentas, este es el plan que encaja:', function () {
+        say(['Listo, {n}. Con lo que me cuentas, este es el plan que encaja:', function () {
           var box = document.createElement('div'); box.className = 'plan-pick';
-          var b = document.createElement('b'); b.textContent = 'Plan ' + p.name; box.appendChild(b);
+          var b = document.createElement('b'); b.textContent = T('Plan {p}').replace('{p}', p.name); box.appendChild(b);
           var s = document.createElement('span'); s.textContent = p.subtitle + ' · ' + p.who; box.appendChild(s);
           var ul = document.createElement('ul');
           p.includes.slice(0, 3).forEach(function (t) { var li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
@@ -164,7 +165,7 @@
       take: function (v) { state.email = v; },
       check: function (v) { return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v) ? '' : 'Ese correo no parece completo. ¿Me lo escribes de nuevo?'; } },
     { ask: function () {
-        say(['Perfecto, ' + state.name + '. Ya tengo todo lo necesario para preparar tu propuesta.', function () { add('note', 'Vista previa: esta conversación todavía no se envía a nadie.'); }], function () { input.placeholder = 'Conversación terminada'; input.disabled = true; setChips(['Empezar de nuevo']); });
+        say(['Perfecto, {n}. Ya tengo todo lo necesario para preparar tu propuesta.', function () { add('note', T('Vista previa: esta conversación todavía no se envía a nadie.')); }], function () { input.placeholder = T('Conversación terminada'); input.disabled = true; setChips(['Empezar de nuevo']); });
       } }
   ];
 
@@ -174,7 +175,7 @@
     if (v === 'Empezar de nuevo') { start(); return; }
     var cur = flow[step];
     if (!cur || !cur.take) return;
-    add('msg me', v);
+    add('msg me', T(v));
     input.value = ''; setChips([]); input.disabled = true;
     var err = cur.check && cur.check(v);
     if (err) { say(err, function () { ask(input.placeholder); }); return; }
