@@ -1,5 +1,6 @@
 (function () {
   "use strict";
+  var T = window.JD_T || function (s) { return s; };
 
   var CFG = window.CASA_NORTE || {};
   var $ = function (sel, root) {
@@ -36,7 +37,7 @@
     }
     if (error) error.classList.remove("is-visible");
     host.textContent = "";
-    var iframe = satia.makeIframe(url, "Chat con Mateo · Casa Norte", CFG);
+    var iframe = satia.makeIframe(url, T("Chat con Mateo · Casa Norte"), CFG);
     iframe.setAttribute("loading", "eager");
     host.appendChild(iframe);
     loaded = true;
@@ -46,7 +47,7 @@
   var label = launcher && launcher.querySelector(".launcher-label");
   var labelText = label ? label.textContent : "";
   function setLabel(isOpen) {
-    if (label) label.textContent = isOpen ? "Cerrar chat" : labelText;
+    if (label) label.textContent = isOpen ? T("Cerrar chat") : labelText;
   }
 
   function openChat() {
