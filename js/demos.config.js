@@ -106,16 +106,10 @@ window.JD_DEMOS = {
   }
 };
 
-/* Agentes y paneles en inglés (páginas de /en/). Pega aquí las vistas de Satia en inglés cuando existan:
-   { chatEmbedUrl: "", availabilityEmbedUrl: "", views: { panel: "", clientes: "" } }
-   Mientras estén vacías, las páginas en inglés usan las mismas vistas que las de español. */
-window.JD_DEMOS.en = {
-  "piel-clara": {},
-  "don-hogar": {},
-  "casa-norte": {}
-};
-if (document.documentElement.lang === "en") Object.keys(window.JD_DEMOS.en).forEach(function (id) {
-  var from = window.JD_DEMOS.en[id], to = window.JD_DEMOS.demos[id];
-  ["chatEmbedUrl", "availabilityEmbedUrl"].forEach(function (k) { if (from[k]) to[k] = from[k]; });
-  Object.keys(from.views || {}).forEach(function (k) { if (from.views[k]) to.views[k] = from.views[k]; });
+/* Páginas en inglés: las mismas vistas, con &lang=en. Cada vista de Satia carga js/satia-i18n.js y se muestra en inglés. */
+if (document.documentElement.lang === "en") Object.keys(window.JD_DEMOS.demos).forEach(function (id) {
+  var d = window.JD_DEMOS.demos[id], en = function (u) { return u ? u + "&lang=en" : u; };
+  d.chatEmbedUrl = en(d.chatEmbedUrl);
+  d.availabilityEmbedUrl = en(d.availabilityEmbedUrl);
+  Object.keys(d.views).forEach(function (k) { d.views[k] = en(d.views[k]); });
 });
