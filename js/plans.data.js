@@ -19,7 +19,7 @@ window.JD_PLANS = [
     name: "Entrada",
     subtitle: "Recepción por WhatsApp",
     who: "Consultorios y clínicas de agenda en Colombia",
-    price: { setup: 200, monthly: 59 },
+    price: { setup: 99, monthly: 39 },
     list: { setup: 250, monthly: 99 },
     status: "approved",
     featured: false,
