@@ -41,11 +41,11 @@ def price_corto(p):
 PLAN={p['id']:p for p in PL['p']}
 def precio_faq():
     con=[p for p in PL['p'] if p.get('price')]
-    return 'Con el precio de lanzamiento, los planes van así: '+'; '.join(f'{p["name"]}, {price_txt(p)}' for p in con)+'. '+' y '.join(p['name'] for p in PL['p'] if not p.get('price'))+' se cotiza a la medida. Los precios de lista son: '+'; '.join(f'{p["name"]}, {price_txt({"price":p["list"]})}' for p in con if p.get('list'))+'.'
+    return 'Con el precio de lanzamiento, vigente hasta el 31 de marzo de 2027, los planes van así: '+'; '.join(f'{p["name"]}, {price_txt(p)}' for p in con)+'. '+' y '.join(p['name'] for p in PL['p'] if not p.get('price'))+' se cotiza a la medida. Los precios de lista son: '+'; '.join(f'{p["name"]}, {price_txt({"price":p["list"]})}' for p in con if p.get('list'))+'.'
 def offer(p):
     q=p.get('price')
     if not q: return {}
-    return {"offers":{"@type":"Offer","url":"https://jdagents.online/planes/","priceCurrency":"USD","priceSpecification":[
+    return {"offers":{"@type":"Offer","url":"https://jdagents.online/planes/","priceCurrency":"USD",**({"priceValidUntil":PL["l"]["until"]} if PL["l"] and PL["l"].get("until") else {}),"priceSpecification":[
       {"@type":"UnitPriceSpecification","name":"Implementación","price":q['setup'],"priceCurrency":"USD"},
       {"@type":"UnitPriceSpecification","name":"Mensualidad","price":q['monthly'],"priceCurrency":"USD","unitCode":"MON","billingIncrement":1}]}}
 def plans_html():
@@ -408,6 +408,6 @@ open(os.path.join(ROOT,'llms.txt'),'w').write(f'''# JD Agents
 ## Notas
 
 - Piel Clara, Don Hogar y Casa Norte son negocios ficticios de demostración, no clientes.
-- Precios de lanzamiento en dólares. No incluyen costos de terceros (mensajes de WhatsApp, uso de IA). Sin permanencia; 30 días de aviso.
+- Precios de lanzamiento en dólares, vigentes hasta el 31 de marzo de 2027. No incluyen costos de terceros (mensajes de WhatsApp, uso de IA). Sin permanencia; 30 días de aviso.
 ''')
 print('ok')
