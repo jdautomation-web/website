@@ -2,7 +2,7 @@
  * URLs de embeds Satia — único archivo para las tres demos.
  *
  * Cómo completar un chat (vistas anónimas de solo chat):
- *   chatEmbedUrl: "https://satia.so/shared/view/<id>?embed=1&layout=fill"
+ *   chatEmbedUrl: "https://www.satia.so/shared/view/<id>?embed=1&layout=fill"
  *   (Laura lleva también &view=chat)
  *
  * Si una URL queda vacía, la página muestra un estado de carga elegante
@@ -31,15 +31,15 @@ window.JD_DEMOS = {
       href: "../demos/piel-clara/",
       accent: "#2F5D50",
       chatEmbedUrl:
-        "https://satia.so/shared/view/a895d9c8ba5d41336af15e12?embed=1&layout=fill&view=chat",
+        "https://www.satia.so/shared/view/a895d9c8ba5d41336af15e12?embed=1&layout=fill&view=chat",
       availabilityEmbedUrl:
-        "https://satia.so/shared/view/738847ce360930da462f432c?embed=1",
+        "https://www.satia.so/shared/view/738847ce360930da462f432c?embed=1",
       postMessageEvent: "piel_clara_horario",
       views: {
         panel:
-          "https://satia.so/shared/view/466cac2ebabdc363797a1616?embed=1&layout=fill",
+          "https://www.satia.so/shared/view/466cac2ebabdc363797a1616?embed=1&layout=fill",
         clientes:
-          "https://satia.so/shared/view/466cac2ebabdc363797a1616?embed=1&layout=fill&panel=clientes"
+          "https://www.satia.so/shared/view/466cac2ebabdc363797a1616?embed=1&layout=fill&panel=clientes"
       },
       features: [
         "Agenda una cita conversando con Laura",
@@ -59,13 +59,13 @@ window.JD_DEMOS = {
       href: "../demos/don-hogar/",
       accent: "#C45C26",
       chatEmbedUrl:
-        "https://satia.so/shared/view/588334915c801bd9b97bf800?embed=1&layout=fill",
+        "https://www.satia.so/shared/view/588334915c801bd9b97bf800?embed=1&layout=fill",
       availabilityEmbedUrl: "",
       views: {
         panel:
-          "https://satia.so/shared/view/2716040132d1608f3c926714?embed=1&layout=fill",
+          "https://www.satia.so/shared/view/2716040132d1608f3c926714?embed=1&layout=fill",
         clientes:
-          "https://satia.so/shared/view/2716040132d1608f3c926714?embed=1&layout=fill&panel=clientes"
+          "https://www.satia.so/shared/view/2716040132d1608f3c926714?embed=1&layout=fill&panel=clientes"
       },
       postMessageEvent: "",
       features: [
@@ -86,13 +86,13 @@ window.JD_DEMOS = {
       href: "../demos/casa-norte/",
       accent: "#A67C52",
       chatEmbedUrl:
-        "https://satia.so/shared/view/88ace9a4db372d383ac3b0f3?embed=1&layout=fill",
+        "https://www.satia.so/shared/view/88ace9a4db372d383ac3b0f3?embed=1&layout=fill",
       availabilityEmbedUrl: "",
       views: {
         panel:
-          "https://satia.so/shared/view/5877c1810f41c57557e2364e?embed=1&layout=fill",
+          "https://www.satia.so/shared/view/5877c1810f41c57557e2364e?embed=1&layout=fill",
         clientes:
-          "https://satia.so/shared/view/5877c1810f41c57557e2364e?embed=1&layout=fill&panel=clientes"
+          "https://www.satia.so/shared/view/5877c1810f41c57557e2364e?embed=1&layout=fill&panel=clientes"
       },
       postMessageEvent: "",
       features: [

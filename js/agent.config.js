@@ -8,9 +8,11 @@
  * Con la vista compartida de solo chat, la home embebe el agente real de Satia
  * (mismo sandbox y origen que las demos).
  *
+ * Usa www.satia.so: sin www, Satia redirige y el chat arranca más tarde.
+ *
  * No pongas tokens, correos ni datos de clientes aquí.
  */
 window.JD_AGENT = {
-  chatEmbedUrl: "https://satia.so/shared/view/e9aab59a9df45bc2fb0a638f?embed=1&layout=fill",
+  chatEmbedUrl: "https://www.satia.so/shared/view/e9aab59a9df45bc2fb0a638f?embed=1&layout=fill",
   name: "Agente de JD Agents"
 };

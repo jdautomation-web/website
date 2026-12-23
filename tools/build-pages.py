@@ -94,6 +94,7 @@ def page(slug,title,desc,eyebrow,h1,lede,body,cy='0.8',robots=None,outfile=None,
     h=re.sub(r'<meta name="description" content="[^"]*">',f'<meta name="description" content="{desc}">',h)
     h=re.sub(r'<meta property="og:title" content="[^"]*">',f'<meta property="og:title" content="{title} · JD Agents">',h)
     h=re.sub(r'<link rel="preload"(?![^>]*as="font")[^>]*>\n?','',h)
+    if not with_agent: h=re.sub(r'<link rel="preconnect"[^>]*>\n?','',h)
     url=f'https://jdagents.online/{slug}/' if slug else 'https://jdagents.online/'
     h=h.replace('<link rel="canonical" href="https://jdagents.online/">',f'<link rel="canonical" href="{url}">')
     h=h.replace('<meta property="og:url" content="https://jdagents.online/">',f'<meta property="og:url" content="{url}">')

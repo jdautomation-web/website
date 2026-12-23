@@ -576,6 +576,11 @@ h2 { font-family: var(--f-display); font-size: clamp(34px, 4.6vw, 60px); line-he
 [data-theme="light"] .av-logo { background: var(--c-ink); }
 .av-logo img { width: 26px; height: auto; display: block; }
 .agent-frame { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; background: var(--chat-bg); }
+.agent-wait { position: absolute; z-index: 1; left: 16px; right: 16px; bottom: var(--satia-box-b); height: var(--satia-box-h); display: flex; align-items: center; justify-content: center; gap: 12px; border: 1px solid var(--ln); border-radius: 20px; background: var(--chat-bg); color: var(--mu); font-size: 14px; pointer-events: none; transition: opacity .35s; }
+.agent-wait.is-off { opacity: 0; }
+.agent-wait .dot-on { animation: agent-wait 1.2s ease-in-out infinite; }
+@keyframes agent-wait { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .agent-wait .dot-on { animation: none; } }
 .agent-card .agent-frame iframe { position: absolute; left: 0; top: calc(-1 * var(--satia-head)); width: 100%; height: calc(100% + var(--satia-head)); border: 0; }
 @media (max-width: 760px) {
   .agent-sec { padding: 64px 0 72px; }
