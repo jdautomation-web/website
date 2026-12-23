@@ -28,7 +28,10 @@ VENTAS='https://wa.me/573000924043?text=Hola%2C%20quiero%20cotizar%20el%20plan%2
 def price_html(p):
     q=p.get('price')
     if not q: return '<div class="plan-price"><b>A la medida</b><span>Se cotiza según tu operación</span></div>'
-    return f'<div class="plan-price"><b>{usd(q["monthly"])}<small>/mes</small></b><span>+ {usd(q["setup"])} de implementación, una sola vez</span></div>'
+    l=p.get('list') or q
+    old=lambda k: f'<s><span class="sr">Antes </span>{usd(l[k])}</s> ' if l[k]!=q[k] else ''
+    tag='<i class="plan-tag">Precio de lanzamiento</i>' if p.get('list') else ''
+    return f'<div class="plan-price">{tag}<b>{old("monthly")}{usd(q["monthly"])}<small>/mes</small></b><span>+ {old("setup")}{usd(q["setup"])} de implementación, una sola vez</span></div>'
 def price_txt(p):
     q=p.get('price')
     return f'{usd(q["setup"])} de implementación + {usd(q["monthly"])} al mes' if q else 'Se cotiza con ventas'
@@ -38,7 +41,7 @@ def price_corto(p):
 PLAN={p['id']:p for p in PL['p']}
 def precio_faq():
     con=[p for p in PL['p'] if p.get('price')]
-    return 'Los planes van así: '+'; '.join(f'{p["name"]}, {price_txt(p)}' for p in con)+'. '+' y '.join(p['name'] for p in PL['p'] if not p.get('price'))+' se cotiza a la medida.'
+    return 'Con el precio de lanzamiento, los planes van así: '+'; '.join(f'{p["name"]}, {price_txt(p)}' for p in con)+'. '+' y '.join(p['name'] for p in PL['p'] if not p.get('price'))+' se cotiza a la medida. Los precios de lista son: '+'; '.join(f'{p["name"]}, {price_txt({"price":p["list"]})}' for p in con if p.get('list'))+'.'
 def offer(p):
     q=p.get('price')
     if not q: return {}
@@ -405,6 +408,6 @@ open(os.path.join(ROOT,'llms.txt'),'w').write(f'''# JD Agents
 ## Notas
 
 - Piel Clara, Don Hogar y Casa Norte son negocios ficticios de demostración, no clientes.
-- Precios de lista en dólares. No incluyen costos de terceros (mensajes de WhatsApp, IA de Satia). Sin permanencia; 30 días de aviso.
+- Precios de lanzamiento en dólares. No incluyen costos de terceros (mensajes de WhatsApp, IA de Satia). Sin permanencia; 30 días de aviso.
 ''')
 print('ok')
