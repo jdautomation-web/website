@@ -22,6 +22,32 @@ ICON=lambda i: f'<svg class="ic" aria-hidden="true"><use href="#{i}"/></svg>'
 def launch_html():
     l=PL['l']
     return f'<div class="plan-launch"><span class="live"><span class="pulse"></span>{e(l["tag"])}</span><p>{e(l["text"])}</p><a class="plan-launch-go" href="#cotizar">{e(l["cta"])}{ICON("i-arrow")}</a></div>' if l else ''
+usd=lambda n: 'USD '+f'{n:,}'.replace(',','.')
+# Escala no lleva precio: se cotiza por el WhatsApp de ventas
+VENTAS='https://wa.me/573000924043?text=Hola%2C%20quiero%20cotizar%20el%20plan%20Escala%20de%20JD%20Agents'
+def price_html(p):
+    q=p.get('price')
+    if not q: return '<div class="plan-price"><b>A la medida</b><span>Se cotiza según tu operación</span></div>'
+    l=p.get('list') or q
+    old=lambda k: f'<s><span class="sr">Antes </span>{usd(l[k])}</s> ' if l[k]!=q[k] else ''
+    tag='<i class="plan-tag">Precio de lanzamiento</i>' if p.get('list') else ''
+    return f'<div class="plan-price">{tag}<b>{old("monthly")}{usd(q["monthly"])}<small>/mes</small></b><span>+ {old("setup")}{usd(q["setup"])} de implementación, una sola vez</span></div>'
+def price_txt(p):
+    q=p.get('price')
+    return f'{usd(q["setup"])} de implementación + {usd(q["monthly"])} al mes' if q else 'Se cotiza con ventas'
+def price_corto(p):
+    q=p.get('price')
+    return f'{usd(q["setup"])} inicial + {usd(q["monthly"])}/mes' if q else 'Se cotiza con ventas'
+PLAN={p['id']:p for p in PL['p']}
+def precio_faq():
+    con=[p for p in PL['p'] if p.get('price')]
+    return 'Con el precio de lanzamiento, los planes van así: '+'; '.join(f'{p["name"]}, {price_txt(p)}' for p in con)+'. '+' y '.join(p['name'] for p in PL['p'] if not p.get('price'))+' se cotiza a la medida. Los precios de lista son: '+'; '.join(f'{p["name"]}, {price_txt({"price":p["list"]})}' for p in con if p.get('list'))+'.'
+def offer(p):
+    q=p.get('price')
+    if not q: return {}
+    return {"offers":{"@type":"Offer","url":"https://jdagents.online/planes/","priceCurrency":"USD","priceSpecification":[
+      {"@type":"UnitPriceSpecification","name":"Implementación","price":q['setup'],"priceCurrency":"USD"},
+      {"@type":"UnitPriceSpecification","name":"Mensualidad","price":q['monthly'],"priceCurrency":"USD","unitCode":"MON","billingIncrement":1}]}}
 def plans_html():
     out=''
     for p in PL['p']:
@@ -30,17 +56,17 @@ def plans_html():
         ex=f'<p class="ex">No incluye: {e(", ".join(p["excludes"]))}.</p>' if p.get('excludes') else ''
         out+=(f'\n      <article class="card plan lift glow{" feat" if p.get("featured") else ""}">'
               +('<span class="badge">Recomendado</span>' if p.get('featured') else '')
-              +f'<h3>{e(p["name"])}</h3><p class="who">{e(p["subtitle"])}</p><p>{e(p["who"])}</p>'
+              +f'<h3>{e(p["name"])}</h3><p class="who">{e(p["subtitle"])}</p><p>{e(p["who"])}</p>{price_html(p)}'
               +(f'<dl class="plan-specs">{specs}</dl>' if specs else '')
               +f'<div class="plan-fold"><div class="plan-more-in"><div class="plan-more"><ul>{inc}</ul>{ex}</div></div></div>'
               +f'<button class="plan-toggle" type="button" aria-expanded="false">Ver qué incluye{ICON("i-arrow")}</button>'
-              +f'<a class="btn{" btn-dark" if p.get("featured") else " ghost"}" href="#cotizar">Quiero {e(p["name"])}</a></article>')
+              +f'<a class="btn{" btn-dark" if p.get("featured") else " ghost"}" '+('href="#cotizar">Quiero '+e(p["name"]) if p.get('price') else f'href="{VENTAS}" target="_blank" rel="noopener noreferrer">Contactar con ventas')+'</a></article>')
     return out+'\n    '
 def notes_html():
     return ''.join(f'<li>{e(t)}</li>' for t in (PL['n'] or []))
 def fill(html,tag,inner):
     return re.sub(rf'<!-- {tag} -->.*?<!-- /{tag} -->',lambda m: f'<!-- {tag} -->{inner}<!-- /{tag} -->',html,flags=re.S)
-home=fill(fill(fill(src,'planes',plans_html()),'lanzamiento',launch_html()),'notas',notes_html())
+home=fill(fill(fill(fill(src,'precio-faq',precio_faq()),'planes',plans_html()),'lanzamiento',launch_html()),'notas',notes_html())
 if home!=src:
     src=home; open(os.path.join(ROOT,'index.html'),'w').write(src)
 
@@ -86,7 +112,7 @@ def fix(html,depth='../'):
     html=re.sub(r'(href|src)="(?!https?:|#|\.\./|mailto:)([^"]*)"', lambda m: f'{m.group(1)}="{depth}{m.group(2)}"', html)
     return html
 
-# Datos estructurados propios de cada página: solo dicen lo que ya se lee en ella. Sin precios.
+# Datos estructurados propios de cada página: solo dicen lo que ya se lee en ella.
 ORG={"@id":"https://jdagents.online/#org"}
 svc=lambda n,d,a: {"@type":"Service","name":n,"description":d,"provider":ORG,"areaServed":"Latinoamérica","url":"https://jdagents.online/soluciones/#"+a}
 LD={
@@ -94,7 +120,7 @@ LD={
    svc('Automatizaciones','Lo que hoy se copia a mano o depende de que alguien se acuerde, pasa solo y a tiempo.','auto'),
    svc('Reportes','Los números de la operación llegan listos, sin que nadie arme el informe.','reportes'),
    svc('Procesos','Entender cómo trabaja el negocio y elegir qué conviene automatizar primero.','procesos')],
- 'planes':[{"@type":"OfferCatalog","name":"Planes de JD Agents","itemListElement":[{"@type":"Service","name":"Plan "+p["name"],"description":p["subtitle"]+". Para: "+p["who"]+".","provider":ORG} for p in PL['p']]}],
+ 'planes':[{"@type":"OfferCatalog","name":"Planes de JD Agents","itemListElement":[{"@type":"Service","name":"Plan "+p["name"],"description":p["subtitle"]+". Para: "+p["who"]+".","provider":ORG,**offer(p)} for p in PL['p']]}],
  'nosotros':[{"@type":"AboutPage","url":"https://jdagents.online/nosotros/","about":ORG}],
 }
 
@@ -228,14 +254,14 @@ body=f'''<section class="sec sec-aurora">
   <div class="aurora a4" aria-hidden="true"></div>
   <div class="wrap rv">
     <h2>Un plan según el tamaño de tu negocio</h2>
-    <p class="sub">Pagas una implementación al inicio y luego una mensualidad que cubre operación, ajustes y soporte. El precio te lo damos en la llamada, según lo que necesites.</p>
+    <p class="sub">Pagas una implementación al inicio y luego una mensualidad que cubre operación, ajustes y soporte. Los precios están en dólares y no incluyen costos de terceros, como los mensajes de WhatsApp o la IA de Satia.</p>
     {launch_html()}
     <div class="plan-grid glow-group is-open no-fold" id="plan-grid" data-open>{plans_html()}</div>
     <ul class="plan-notes" id="plan-notes">{notes_html()}</ul>
   </div>
 </section>
 '''+jump(J_PROCESO,J_DEMOS)
-page('planes','Planes','Entrada, Inicia, Crece y Escala: planes mensuales de agentes de IA y automatizaciones según el tamaño de tu negocio.','Planes','Empieza pequeño, <span class="hl">crece</span> cuando quieras','Cuatro planes con implementación al inicio y una mensualidad. Sin permanencia mínima: subes de plan cuando lo necesites.',body,'0.84')
+page('planes','Planes',f'Precios de los planes de agentes de IA para pymes: desde {usd(PLAN["entrada"]["price"]["setup"])} de implementación y {usd(PLAN["entrada"]["price"]["monthly"])} al mes. Sin permanencia.','Planes','Empieza pequeño, <span class="hl">crece</span> cuando quieras','Cuatro planes con implementación al inicio y una mensualidad. Sin permanencia mínima: subes de plan cuando lo necesites.',body,'0.84')
 
 # ---------- Nosotros ----------
 team=open(os.path.join(ROOT,'tools','partials','equipo.html')).read().strip()
@@ -291,6 +317,7 @@ SECTORES=[
 ]
 for s_ in SECTORES:
     txt=open(os.path.join(ROOT,'tools','partials','sectores',s_[0]+'.html'),encoding='utf-8').read()
+    txt=re.sub(r'\{\{precio:(\w+)\}\}',lambda m: price_corto(PLAN[m.group(1)]),txt)
     LD['soluciones/'+s_[0]]=[{"@type":"Service","name":s_[1],"description":s_[2],"serviceType":"Implementación de agentes de IA","provider":ORG,"areaServed":{"@type":"Country","name":"Colombia"},"audience":{"@type":"BusinessAudience","audienceType":s_[5]},"url":f"https://jdagents.online/soluciones/{s_[0]}/"},faq_ld(txt)]
     page('soluciones/'+s_[0],s_[1],s_[2],'Soluciones',s_[3],s_[4],f'<article class="sec guide-sec"><div class="wrap guide">\n{txt}</div></article>\n'+jump(J_DEMOS,J_PLANES),'0.84',depth='../../')
 
@@ -372,7 +399,7 @@ open(os.path.join(ROOT,'llms.txt'),'w').write(f'''# JD Agents
 - [Soluciones]({SITE}soluciones/): agentes de IA, automatizaciones, reportes y procesos
 {''.join(f'- [{x[1]}]({SITE}soluciones/{x[0]}/): {x[2]}'+chr(10) for x in SECTORES)}- [Casos de uso]({SITE}casos/): ventas, reservas, soporte, cobranza, operación interna y compras
 - [Automatizaciones]({SITE}automatizaciones/): cómo un mensaje se vuelve cita, pedido o visita
-- [Planes]({SITE}planes/): Entrada, Inicia, Crece y Escala (precio en la llamada)
+- [Planes]({SITE}planes/): {'; '.join(p['name']+': '+price_txt(p) for p in PL['p'])}
 - [Demos]({SITE}demos/): tres negocios ficticios con su agente funcionando
 - [Nosotros]({SITE}nosotros/): el equipo
 - [Guías]({SITE}guias/): guías prácticas para pymes
@@ -381,6 +408,6 @@ open(os.path.join(ROOT,'llms.txt'),'w').write(f'''# JD Agents
 ## Notas
 
 - Piel Clara, Don Hogar y Casa Norte son negocios ficticios de demostración, no clientes.
-- No publicamos precios: dependen del plan y se dan en una llamada.
+- Precios de lanzamiento en dólares. No incluyen costos de terceros (mensajes de WhatsApp, IA de Satia). Sin permanencia; 30 días de aviso.
 ''')
 print('ok')

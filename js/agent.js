@@ -159,7 +159,7 @@
           var ul = document.createElement('ul');
           p.includes.slice(0, 3).forEach(function (t) { var li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
           box.appendChild(ul); log.appendChild(box); scroll();
-        }, 'El precio depende de lo que montemos, así que te lo damos con la propuesta. ¿A qué correo te la enviamos?'], function () { ask('tu@correo.com'); });
+        }, 'Los precios de lista están en la página de planes. ¿A qué correo te enviamos la propuesta?'], function () { ask('tu@correo.com'); });
       },
       take: function (v) { state.email = v; },
       check: function (v) { return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v) ? '' : 'Ese correo no parece completo. ¿Me lo escribes de nuevo?'; } },
