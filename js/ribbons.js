@@ -1,7 +1,7 @@
 /* Fondo vivo de JD Agents: cintas de vidrio, hilos y partículas en WebGL.
    Lo dibuja la tarjeta gráfica, a resolución reducida y máximo 40 cuadros por segundo.
    Cada lienzo se detiene fuera de pantalla, con la pestaña oculta o con "reducir movimiento".
-   Sin tarjeta gráfica (el procesador tendría que dibujarlo y trabaría la página) o sin WebGL, el lienzo recibe .gl-off y el CSS muestra la imagen fija. */
+   Sin WebGL, el lienzo recibe .gl-off y el CSS muestra la imagen fija. */
 (function () {
 var rm = window.matchMedia('(prefers-reduced-motion: reduce)');
 var pxCtx = null;
@@ -13,10 +13,8 @@ function colorPixel(css) {
 function makeGL(cv) {
 
 
-var gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'low-power', failIfMajorPerformanceCaveat: true });
+var gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'low-power' });
 if (!gl) { cv.classList.add('gl-off'); return null; }
-var info = gl.getExtension('WEBGL_debug_renderer_info'), engine = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
-if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(engine)) { cv.classList.add('gl-off'); return null; }
 var fixed = cv.getAttribute('data-theme');
 function isDark() { return (fixed || document.documentElement.getAttribute('data-theme')) === 'dark' ? 1 : 0; }
 var dark = isDark();
@@ -81,10 +79,9 @@ gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), g
 var loc = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
 var U = {}; ['R', 'T', 'M', 'I', 'D', 'CY', 'A', 'V', 'P', 'BG', 'OP', 'CM', 'CS', 'CI', 'CG', 'CW', 'CX', 'F1', 'F2', 'F3'].forEach(function (n) { U[n] = gl.getUniformLocation(pr, n); });
 gl.uniform1f(U.D, dark); gl.uniform1f(U.CY, cyF); gl.uniform1f(U.A, amp); gl.uniform1f(U.P, shape); paintBg();
-var slow = 0, low = 1, frozen = false;
 var W = 0, H = 0, SC = 1, fixedSC = cv.getAttribute('data-scale');
 function size() { var b = cv.getBoundingClientRect(); W = b.width; H = b.height;
-  if (fixedSC) SC = parseFloat(fixedSC); else { var dpr = Math.min(window.devicePixelRatio || 1, 2); SC = Math.max(0.75, Math.min(dpr, Math.sqrt(1800000 / Math.max(1, W * H)))); } SC *= low; cv.width = Math.max(1, Math.round(W * SC)); cv.height = Math.max(1, Math.round(H * SC)); gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(U.R, W, H); }
+  if (fixedSC) SC = parseFloat(fixedSC); else { var dpr = Math.min(window.devicePixelRatio || 1, 2); SC = Math.max(0.75, Math.min(dpr, Math.sqrt(1800000 / Math.max(1, W * H)))); } cv.width = Math.max(1, Math.round(W * SC)); cv.height = Math.max(1, Math.round(H * SC)); gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(U.R, W, H); }
 size();
 var ro = window.ResizeObserver ? new ResizeObserver(function () { size(); rect = null; }) : null; if (ro) ro.observe(cv);
 function dirty() { rect = null; } window.addEventListener('scroll', dirty, { passive: true }); window.addEventListener('resize', dirty);
@@ -113,12 +110,10 @@ function frame(ts) {
 if (!running) return;
 raf = requestAnimationFrame(frame);
 if (last && ts - last < 1000 / 40) return;
-/* Equipo lento: si los cuadros tardan más de 90 ms, baja la resolución una vez; si sigue lento, deja la imagen quieta */
-if (last) { slow = ts - last > 90 ? slow + (ts - last > 400 ? 5 : 1) : Math.max(0, slow - 1); if (slow > 12) { slow = 0; if (low < 1) { stop(); frozen = true; return; } low = 0.5; size(); } }
 var dt = last ? Math.min(ts - last, 60) : 16; last = ts;
 t += dt / 1000; draw();
 }
-function want() { return !frozen && visible && !document.hidden && !rm.matches; }
+function want() { return visible && !document.hidden && !rm.matches; }
 function start() { if (running || !want()) return; running = true; last = 0; raf = requestAnimationFrame(frame); }
 function stop() { running = false; cancelAnimationFrame(raf); }
 function kick() { if (!running) start(); }
