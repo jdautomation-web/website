@@ -322,6 +322,17 @@
       card.appendChild(el('h3', '', p.name));
       card.appendChild(el('p', 'who', p.subtitle));
       card.appendChild(el('p', '', p.who));
+      var usd = function (n) { return 'USD ' + String(n).replace(/\B(?=(\d{3})+$)/g, '.'); };
+      var pr = el('div', 'plan-price'), big = el('b'), old = function (k) { var l = p.list; if (!l || l[k] === p.price[k]) return null; var s = el('s'); s.appendChild(el('span', 'sr', 'Antes ')); s.appendChild(document.createTextNode(usd(l[k]))); return s; };
+      var put = function (box, k, pre) { box.appendChild(document.createTextNode(pre)); var o = old(k); if (o) { box.appendChild(o); box.appendChild(document.createTextNode(' ')); } box.appendChild(document.createTextNode(usd(p.price[k]))); };
+      if (p.price && p.list) pr.appendChild(el('i', 'plan-tag', 'Precio de lanzamiento'));
+      if (p.price) put(big, 'monthly', ''); else big.textContent = 'A la medida';
+      if (p.price) big.appendChild(el('small', '', '/mes'));
+      pr.appendChild(big);
+      var sub = el('span');
+      if (p.price) { put(sub, 'setup', '+ '); sub.appendChild(document.createTextNode(' de implementación, una sola vez')); } else sub.textContent = 'Se cotiza según tu operación';
+      pr.appendChild(sub);
+      card.appendChild(pr);
       if (p.specs && p.specs.length) {
         var dl = el('dl', 'plan-specs');
         p.specs.forEach(function (r) { var row = el('div'); row.appendChild(el('dt', '', r[0])); row.appendChild(el('dd', '', r[1])); dl.appendChild(row); });
@@ -340,8 +351,8 @@
       var tog = el('button', 'plan-toggle', 'Ver qué incluye');
       tog.type = 'button'; tog.setAttribute('aria-expanded', 'false'); tog.appendChild(icon('i-arrow'));
       card.appendChild(tog);
-      var a = el('a', 'btn' + (p.featured ? ' btn-dark' : ' ghost'), 'Quiero ' + p.name);
-      a.href = '#cotizar';
+      var a = el('a', 'btn' + (p.featured ? ' btn-dark' : ' ghost'), p.price ? 'Quiero ' + p.name : 'Contactar con ventas');
+      a.href = p.price ? '#cotizar' : 'https://wa.me/573000924043?text=Hola%2C%20quiero%20cotizar%20el%20plan%20Escala%20de%20JD%20Agents';
       card.appendChild(a);
       grid.appendChild(card);
     });
@@ -356,7 +367,7 @@
         });
       });
       var a = card.querySelector('a.btn');
-      if (a && p) a.addEventListener('click', function () { document.dispatchEvent(new CustomEvent('jd:plan', { detail: p })); });
+      if (a && p && p.price) a.addEventListener('click', function () { document.dispatchEvent(new CustomEvent('jd:plan', { detail: p })); });
     });
   }
   var notes = document.getElementById('plan-notes');
