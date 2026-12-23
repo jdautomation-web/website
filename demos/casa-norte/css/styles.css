@@ -46,7 +46,7 @@ button { font: inherit; color: inherit; }
 .site-header { position: sticky; top: 2rem; z-index: 40; background: color-mix(in srgb, var(--cn-paper) 86%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid color-mix(in srgb, var(--cn-line) 70%, transparent); }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; }
 .logo { font-family: var(--cn-serif); font-size: 1.6rem; font-weight: 600; text-decoration: none; letter-spacing: -0.01em; display: inline-flex; align-items: baseline; gap: 0.5rem; }
-.logo small { font-family: var(--cn-sans); font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--cn-bronze); }
+.logo small { font-family: var(--cn-sans); font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--cn-bronze-deep); }
 .nav-primary { display: none; gap: 0.2rem; font-size: 0.92rem; color: var(--cn-muted); }
 .nav-primary a { text-decoration: none; padding: 0.5rem 0.8rem; border-radius: 999px; transition: background-color .2s, color .2s; }
 .nav-primary a:hover { color: var(--cn-ink); background: var(--cn-bone); }
@@ -125,7 +125,7 @@ button { font: inherit; color: inherit; }
 .listing-body { padding: 1.1rem 1.2rem 1.2rem; display: flex; flex-direction: column; gap: 0.3rem; flex: 1; }
 .listing h3 { margin: 0; font-family: var(--cn-serif); font-size: 1.6rem; font-weight: 600; line-height: 1.1; }
 .listing p { margin: 0; color: var(--cn-body); font-size: 0.93rem; }
-.listing .specs { font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cn-bronze); }
+.listing .specs { font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cn-bronze-deep); }
 .listing-foot { margin-top: auto; padding-top: 0.8rem; display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; }
 .round-go { flex: none; width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 0; background: var(--cn-ink); color: var(--cn-bone); display: grid; place-items: center; cursor: pointer; transition: background-color .2s, transform .25s var(--cn-ease); }
 .round-go:hover { background: var(--cn-bronze-deep); transform: rotate(-45deg); }
@@ -169,7 +169,7 @@ button { font: inherit; color: inherit; }
 .slots { list-style: none; margin: 0.8rem 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
 .slots li { border: 1px solid var(--cn-line); border-radius: 1rem; padding: 0.75rem 0.9rem; font-size: 0.92rem; }
 .slots li:first-child { border-color: var(--cn-bronze); background: rgba(166, 124, 82, 0.1); }
-.slots b { display: block; font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cn-bronze); font-weight: 600; }
+.slots b { display: block; font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cn-bronze-deep); font-weight: 600; }
 .propose small { color: var(--cn-muted); font-size: 0.8rem; }
 .visit-note { margin: 0; padding: 0.9rem 1.1rem; border-radius: 1rem; border: 1px dashed color-mix(in srgb, var(--cn-bone) 35%, transparent); color: #d5cec2; font-size: 0.86rem; }
 .visit-note b { color: var(--cn-bone); }
