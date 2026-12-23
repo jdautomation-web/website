@@ -12,27 +12,6 @@
   var resetBtn = card.querySelector('.agent-reset');
   var rm = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  /* ---- Tema del chat: sale de las variables de color del sitio (css/colors.css + home.css).
-     Se lee en vivo, así que al cambiar la paleta el chat la toma solo, sin correr nada más. ---- */
-  var px;
-  function hex(css) {
-    if (!px) { var c = document.createElement('canvas'); c.width = c.height = 1; px = c.getContext('2d', { willReadFrequently: true }); }
-    px.clearRect(0, 0, 1, 1); px.fillStyle = '#000'; px.fillStyle = css; px.fillRect(0, 0, 1, 1);
-    var d = px.getImageData(0, 0, 1, 1).data;
-    return [d[0], d[1], d[2]].map(function (n) { return ('0' + n.toString(16)).slice(-2); }).join('');
-  }
-  function theme() {
-    var cs = getComputedStyle(document.documentElement), v = function (n) { return hex(cs.getPropertyValue(n).trim()); };
-    return {
-      theme: document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark',
-      bg: v('--bg'), surface: v('--sf'), text: v('--tx'), muted: v('--mu'), border: v('--ln'), accent: v('--btn'), accentText: v('--btn-tx')
-    };
-  }
-  /* Antes se le pasaban a Satia colores por la URL (text, bg, accent…). No cambiaba el chat, pero al
-     parecer sí tomaba "text" para el texto que se escribe: claro sobre su caja blanca, invisible.
-     Se le pasa solo el enlace original. */
-  function themedUrl(u) { return u; }
-
   /* ---- Agente real de Satia, si está configurado ---- */
   var url = (CFG.chatEmbedUrl || '').trim();
   var satia = window.JD_SATIA, demosCfg = window.JD_DEMOS || {};
@@ -40,7 +19,7 @@
     /* La cabecera es la nuestra (marca, estado y reinicio). La de Satia, con su X, queda
        recortada arriba dentro de .agent-frame (ver --satia-head en home.css). */
     [log, chips, form].forEach(function (n) { if (n) n.remove(); });
-    var iframe = satia.makeIframe(themedUrl(url), 'Chat con ' + (CFG.name || 'el agente de JD Agents'), demosCfg);
+    var iframe = satia.makeIframe(url, 'Chat con ' + (CFG.name || 'el agente de JD Agents'), demosCfg);
     iframe.setAttribute('loading', 'eager');
     var frame = document.createElement('div');
     frame.className = 'agent-frame';
@@ -61,6 +40,23 @@
       '<p class="agent-hello-title">Cuéntanos qué te frena en el día a día</p>' +
       '<p class="agent-hello-sub">Mensajes que se acumulan, citas que se cruzan, reportes a mano… escríbelo como se lo dirías a alguien de tu equipo.</p>';
     frame.appendChild(hello);
+    /* Mientras Satia carga, donde irá la caja de texto se ve «Conectando con el agente…».
+       Se va cuando la página de Satia ya creó el marco interno del chat (contentWindow.length se
+       puede leer aunque sea otro dominio), o a los 12 s pase lo que pase. No recibe toques. */
+    var wait = document.createElement('div');
+    wait.className = 'agent-wait';
+    wait.setAttribute('role', 'status');
+    wait.innerHTML = '<span class="dot-on"></span>Conectando con el agente…';
+    frame.appendChild(wait);
+    var waitStart = Date.now();
+    var waitTimer = setInterval(function () {
+      var n = 0;
+      try { n = iframe.contentWindow.length; } catch (e) {}
+      if (!n && Date.now() - waitStart < 12000) return;
+      clearInterval(waitTimer);
+      setTimeout(function () { wait.classList.add('is-off'); setTimeout(function () { wait.remove(); }, 400); }, n ? 600 : 0);
+    }, 150);
+
     function helloOff() {
       hello.classList.add('is-off');
       try { sessionStorage.setItem(HELLO_KEY, '1'); } catch (e) {}
@@ -74,7 +70,7 @@
        Se pide el reinicio al iframe interno y, por si esa vista aún no escucha,
        se recarga el embed un momento después. '*' porque el srcdoc tiene origen opaco. */
     var resetLock = 0;
-    function reloadChat() { iframe.src = themedUrl(url); }
+    function reloadChat() { iframe.src = url; }
     function unlockAfterLoad() {
       var token = resetLock;
       function done() {
@@ -97,11 +93,6 @@
       if (!sent) { unlockAfterLoad(); reloadChat(); return; }
       resetLock = setTimeout(function () { unlockAfterLoad(); reloadChat(); }, 700);
     });
-    /* Si el visitante cambia de modo, se le avisa al chat sin recargarlo (para no borrar la conversación). */
-    new MutationObserver(function () {
-      var t = theme();
-      try { iframe.contentWindow.postMessage({ type: 'satia:theme', theme: t.theme, colors: t }, 'https://satia.so'); } catch (e) {}
-    }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     return;
   }
 
