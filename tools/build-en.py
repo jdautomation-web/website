@@ -90,11 +90,11 @@ def convert(src,out):
     box=s.select_one('.lang')
     if box:
         box['aria-label']='Language'; box.clear()
-        a=s.new_tag('a',href=back,hreflang='es',lang='es'); a['aria-label']='Español'; a.string='ES'
+        a=s.new_tag('a',href=back,hreflang='es',lang='es'); a['aria-label']='ES, Español'; a.string='ES'
         b=s.new_tag('span'); b['aria-current']='true'; b.string='EN'; box.append(a); box.append(b)
     r=s.select_one('.jd-lang')
-    if r: r['href']=back; r['hreflang']=r['lang']='es'; r['aria-label']='Español'; r.string='ES'
-    walk(s.body,lambda t: t if t in ('ES','EN','English','Español','Language') else tr(t))
+    if r: r['href']=back; r['hreflang']=r['lang']='es'; r['aria-label']='ES, Español'; r.string='ES'
+    walk(s.body,lambda t: t if t in ('ES','EN','EN, English','ES, Español','Language') else tr(t))
     for el in s.find_all(True):
         if el.name=='link' and el.get('rel')==['alternate'] or el.name=='link' and el.get('rel')==['canonical']: continue
         if el.find_parent(class_='lang') or 'jd-lang' in (el.get('class') or []): continue

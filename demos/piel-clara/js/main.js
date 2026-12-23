@@ -336,7 +336,7 @@
               : ''
           }
           <p class="mt-cta">
-            <button type="button" class="btn btn-primary" data-open-chat data-prompt="${esc(T('Quiero agendar: ') + s.name)}">${T('Agendar')} ${esc(s.name)}</button>
+            <button type="button" class="btn btn-primary" data-open-chat data-prompt="${esc(T('Quiero agendar: ') + s.name)}">${T('Agendar')} ${esc(EN ? s.name.charAt(0).toLowerCase() + s.name.slice(1) : s.name)}</button>
           </p>
         </div>`;
 

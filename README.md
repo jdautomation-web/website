@@ -148,4 +148,4 @@ Vanilla. Respeta `prefers-reduced-motion`. Los hovers y el borde vivo siguen el 
 - Traducciones: `tools/i18n/en.json`. Si cambias un texto en español, agrega su traducción; si falta alguna, el generador se detiene y la lista. Los precios se copian solos.
 - Direcciones en inglés: `tools/i18n/routes.py`. Textos que escribe el JavaScript: `js/i18n.en.js`.
 - Demos: se editan en `demos/<nombre>/`, y después se corre el generador.
-- Agentes de Satia en inglés: `JD_DEMOS.en` en `js/demos.config.js` y `chatEmbedUrlEn` en `js/agent.config.js`.
+- Satia en inglés: las páginas de `/en/` abren las mismas vistas con `&lang=en`. Cada vista carga `<script src="https://jdagents.online/js/satia-i18n.js"></script>` antes de su código; ahí están todas las traducciones de chats, paneles y calendario.
