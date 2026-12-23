@@ -12,7 +12,7 @@
 - [Agentes de IA para procesos internos de pymes](https://jdagents.online/soluciones/procesos-internos/): Agentes de IA que hacen trabajo interno en pymes de Colombia: inventario, compras, cartera, avisos al equipo y reportes.
 - [Casos de uso](https://jdagents.online/casos/): ventas, reservas, soporte, cobranza, operación interna y compras
 - [Automatizaciones](https://jdagents.online/automatizaciones/): cómo un mensaje se vuelve cita, pedido o visita
-- [Planes](https://jdagents.online/planes/): Entrada: USD 200 de implementación + USD 59 al mes; Inicia: USD 300 de implementación + USD 89 al mes; Crece: USD 600 de implementación + USD 199 al mes; Escala: Se cotiza con ventas
+- [Planes](https://jdagents.online/planes/): Entrada: USD 99 de implementación + USD 39 al mes; Inicia: USD 300 de implementación + USD 89 al mes; Crece: USD 600 de implementación + USD 199 al mes; Escala: Se cotiza con ventas
 - [Demos](https://jdagents.online/demos/): tres negocios ficticios con su agente funcionando
 - [Nosotros](https://jdagents.online/nosotros/): el equipo
 - [Guías](https://jdagents.online/guias/): guías prácticas para pymes
@@ -24,4 +24,4 @@
 ## Notas
 
 - Piel Clara, Don Hogar y Casa Norte son negocios ficticios de demostración, no clientes.
-- Precios de lanzamiento en dólares. No incluyen costos de terceros (mensajes de WhatsApp, uso de IA). Sin permanencia; 30 días de aviso.
+- Precios de lanzamiento en dólares, vigentes hasta el 31 de marzo de 2027. No incluyen costos de terceros (mensajes de WhatsApp, uso de IA). Sin permanencia; 30 días de aviso.
