@@ -1,8 +1,9 @@
 /**
  * Planes públicos — edita alcance y CTAs aquí.
- * Solo precios de lista. Este repositorio es público: aquí no van descuentos, condiciones de pilotos ni costos.
+ * Este repositorio es público: aquí solo van los precios que se muestran en la web.
  *
- *   price     — precio de lista en dólares { setup: implementación, monthly: mensualidad }; null = se cotiza con ventas
+ *   price     — precio vigente (lanzamiento) en dólares { setup: implementación, monthly: mensualidad }; null = se cotiza con ventas
+ *   list      — precio de lista; se muestra tachado. Al terminar el lanzamiento: pásalo a price y borra list
  *
  * Cada plan:
  *   specs     — filas cortas de la tarjeta (agentes, canales, automatizaciones, integraciones, soporte)
@@ -18,7 +19,8 @@ window.JD_PLANS = [
     name: "Entrada",
     subtitle: "Recepción por WhatsApp",
     who: "Consultorios y clínicas de agenda en Colombia",
-    price: { setup: 250, monthly: 99 },
+    price: { setup: 200, monthly: 59 },
+    list: { setup: 250, monthly: 99 },
     status: "approved",
     featured: false,
     specs: [
@@ -47,7 +49,8 @@ window.JD_PLANS = [
     name: "Inicia",
     subtitle: "Hasta dos canales",
     who: "Emprendedores y equipos de 1 a 5 personas",
-    price: { setup: 300, monthly: 149 },
+    price: { setup: 300, monthly: 89 },
+    list: { setup: 300, monthly: 149 },
     status: "approved",
     featured: false,
     specs: [
@@ -73,7 +76,8 @@ window.JD_PLANS = [
     name: "Crece",
     subtitle: "Operación con más canales",
     who: "Pymes que ya tienen un canal atendido y quieren crecer",
-    price: { setup: 900, monthly: 399 },
+    price: { setup: 600, monthly: 199 },
+    list: { setup: 900, monthly: 399 },
     status: "approved",
     featured: true,
     specs: [
@@ -131,7 +135,7 @@ window.JD_PLAN_LAUNCH = {
 };
 
 window.JD_PLAN_NOTES = [
-  "Precios en dólares (USD): implementación una sola vez y luego mensualidad.",
+  "Precios de lanzamiento en dólares (USD): implementación una sola vez y luego mensualidad. Tachado, el precio de lista.",
   "Descuento por pago anual.",
   "Sin permanencia; 30 días de aviso. Costos de terceros (IA de Satia, mensajes de WhatsApp) a nombre del cliente."
 ];
