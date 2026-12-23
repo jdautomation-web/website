@@ -39,7 +39,7 @@ window.JD_PLANS = [
       "Panel en vivo con tu agenda y tu lista de clientes",
       "Resumen del día en tu correo",
       "Pasa a una persona lo que no puede resolver",
-      "Ajustes de precios, horarios y respuestas cada mes"
+      "Hasta 2 cambios al mes en precios, horarios o respuestas"
     ],
     excludes: [
       "segundo canal o segundo agente",
@@ -132,15 +132,16 @@ window.JD_PLANS = [
   }
 ];
 
-/* Franja de lanzamiento: oferta temporal para los primeros pilotos. Sin cifras. Para quitarla, pon null. */
+/* Franja de lanzamiento: fecha final de los precios de lanzamiento (until: AAAA-MM-DD). Para quitarla, pon null. */
 window.JD_PLAN_LAUNCH = {
   tag: "Lanzamiento",
-  text: "Cupos especiales para los primeros pilotos: un agente en WhatsApp con condiciones de lanzamiento.",
-  cta: "Pregunta por un cupo"
+  until: "2027-03-31",
+  text: "Precios de lanzamiento hasta el 31 de marzo de 2027. Después aplica el precio de lista.",
+  cta: "Hablar con el agente"
 };
 
 window.JD_PLAN_NOTES = [
-  "Precios de lanzamiento en dólares (USD): implementación una sola vez y luego mensualidad. Tachado, el precio de lista.",
+  "Precios en dólares (USD): implementación una sola vez y luego mensualidad. Tachado, el precio de lista.",
   "Descuento por pago anual.",
   "Sin permanencia; 30 días de aviso. Costos de terceros (uso de IA, mensajes de WhatsApp) a nombre del cliente."
 ];
