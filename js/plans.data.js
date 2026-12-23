@@ -51,7 +51,7 @@ window.JD_PLANS = [
     name: "Inicia",
     subtitle: "Hasta dos canales",
     who: "Emprendedores y equipos de 1 a 5 personas",
-    price: { setup: 300, monthly: 89 },
+    price: { setup: 199, monthly: 89 },
     list: { setup: 300, monthly: 149 },
     status: "approved",
     featured: false,
