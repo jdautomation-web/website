@@ -27,7 +27,7 @@ window.JD_PLANS = [
       ["Agentes", "1 agente dedicado"],
       ["Canales", "WhatsApp"],
       ["Automatizaciones", "1: recordatorio o seguimiento"],
-      ["Integraciones", "Tabla interna de Satia"],
+      ["Integraciones", "Tabla interna"],
       ["Soporte", "Básico"]
     ],
     includes: [
@@ -95,7 +95,7 @@ window.JD_PLANS = [
     ],
     excludes: [
       "emisión de factura electrónica DIAN",
-      "desarrollos a la medida fuera de Satia",
+      "desarrollos de software a la medida",
       "contenido ni web"
     ]
   },
@@ -137,5 +137,5 @@ window.JD_PLAN_LAUNCH = {
 window.JD_PLAN_NOTES = [
   "Precios de lanzamiento en dólares (USD): implementación una sola vez y luego mensualidad. Tachado, el precio de lista.",
   "Descuento por pago anual.",
-  "Sin permanencia; 30 días de aviso. Costos de terceros (IA de Satia, mensajes de WhatsApp) a nombre del cliente."
+  "Sin permanencia; 30 días de aviso. Costos de terceros (uso de IA, mensajes de WhatsApp) a nombre del cliente."
 ];
