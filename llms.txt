@@ -24,4 +24,4 @@
 ## Notas
 
 - Piel Clara, Don Hogar y Casa Norte son negocios ficticios de demostración, no clientes.
-- Precios de lanzamiento en dólares. No incluyen costos de terceros (mensajes de WhatsApp, IA de Satia). Sin permanencia; 30 días de aviso.
+- Precios de lanzamiento en dólares. No incluyen costos de terceros (mensajes de WhatsApp, uso de IA). Sin permanencia; 30 días de aviso.
