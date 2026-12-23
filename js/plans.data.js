@@ -18,7 +18,7 @@ window.JD_PLANS = [
     id: "entrada",
     name: "Entrada",
     subtitle: "Recepción por WhatsApp",
-    who: "Consultorios y clínicas de agenda en Colombia",
+    who: "Consultorios, salones, veterinarias y negocios con citas",
     price: { setup: 99, monthly: 39 },
     list: { setup: 250, monthly: 99 },
     status: "approved",
@@ -26,18 +26,16 @@ window.JD_PLANS = [
     specs: [
       ["Agentes", "1 agente dedicado"],
       ["Canales", "WhatsApp"],
-      ["Automatizaciones", "3 listas: recordatorio, seguimiento y aviso al equipo"],
+      ["Automatizaciones", "Hasta 3, a elegir de la lista"],
       ["Agenda y clientes", "Panel en vivo incluido, hasta 3 especialistas"],
       ["Soporte", "Básico"]
     ],
     includes: [
       "Atiende tu WhatsApp a toda hora con la información de tu negocio",
       "Agenda, cambia y cancela citas según los cupos libres",
-      "Confirma cada cita por correo y la recuerda antes",
-      "Hace seguimiento a quien preguntó y no agendó",
-      "Avisa a tu equipo cuando entra, cambia o se cancela una cita",
+      "Confirma cada cita por correo",
       "Panel en vivo con tu agenda y tu lista de clientes",
-      "Resumen del día en tu correo",
+      "Hasta 3 automatizaciones a elegir: recordatorio de cita, seguimiento a quien no agendó, aviso al equipo o resumen del día",
       "Pasa a una persona lo que no puede resolver",
       "Hasta 2 cambios al mes en precios, horarios o respuestas"
     ],
@@ -60,7 +58,7 @@ window.JD_PLANS = [
     specs: [
       ["Agentes", "1 intermedio o hasta 2 simples"],
       ["Canales", "Hasta 2, por ejemplo WhatsApp y chat web"],
-      ["Automatizaciones", "Las de Entrada y 2 a tu medida"],
+      ["Automatizaciones", "Las 3 de Entrada y 2 a tu medida"],
       ["Integraciones", "1 externa: calendario, hojas o tu CRM"],
       ["Soporte", "Básico"]
     ],
@@ -88,7 +86,7 @@ window.JD_PLANS = [
     specs: [
       ["Agentes", "Hasta 2, uno especializado"],
       ["Canales", "Hasta 3: WhatsApp, Instagram, chat web o correo"],
-      ["Automatizaciones", "Las de Entrada y 4 a tu medida"],
+      ["Automatizaciones", "Las 3 de Entrada y 4 a tu medida"],
       ["Integraciones", "Hasta 2 externas: CRM, calendario, tienda o ERP"],
       ["Soporte", "Estándar"]
     ],
