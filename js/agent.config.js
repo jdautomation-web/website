@@ -16,6 +16,5 @@ window.JD_AGENT = {
   chatEmbedUrl: "https://www.satia.so/shared/view/e9aab59a9df45bc2fb0a638f?embed=1&layout=fill",
   name: "Agente de JD Agents"
 };
-/* Vista del agente en inglés para /en/. Vacía = usa la misma de arriba. */
-window.JD_AGENT.chatEmbedUrlEn = "";
-if (document.documentElement.lang === "en" && window.JD_AGENT.chatEmbedUrlEn) window.JD_AGENT.chatEmbedUrl = window.JD_AGENT.chatEmbedUrlEn;
+/* En /en/, la misma vista con &lang=en (ver js/satia-i18n.js) */
+if (document.documentElement.lang === "en") window.JD_AGENT.chatEmbedUrl += "&lang=en";

@@ -238,7 +238,7 @@ button { font: inherit; color: inherit; }
 @media (min-width: 620px) { .steps { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 980px) { .steps { grid-template-columns: repeat(4, 1fr); } }
 .steps li { position: relative; padding: 1.3rem; border-radius: 1.3rem; background: #fff; border: 1px solid var(--dh-line); min-height: 12rem; display: flex; flex-direction: column; }
-.steps .n { font-family: var(--dh-serif); font-size: 3rem; line-height: 1; font-weight: 500; color: color-mix(in srgb, var(--dh-clay) 35%, transparent); }
+.steps .n { font-family: var(--dh-serif); font-size: 3rem; line-height: 1; font-weight: 500; color: color-mix(in srgb, var(--dh-clay) 78%, transparent); }
 .step-ic { position: absolute; top: 1.3rem; right: 1.3rem; width: 2.4rem; height: 2.4rem; border-radius: 999px; background: var(--dh-paper); display: grid; place-items: center; }
 .steps h3 { margin: auto 0 0; font-size: 1.05rem; }
 .steps p { margin: 0.35rem 0 0; color: var(--dh-body); font-size: 0.92rem; }
@@ -368,3 +368,7 @@ img.launcher-avatar { display: block; object-fit: cover; box-shadow: 0 0 0 2px #
    Sin la × propia: quedaba montada sobre el encabezado del chat de Satia. */
 @media (max-width: 639px) { #dh-panel { inset: 8px 8px 5.4rem; border: 1px solid var(--dh-line); } #dh-panel .panel-close { display: none; }
   #dh-panel:not(.dh-closed) { box-shadow: 0 0 0 100vmax rgba(14, 12, 10, .5); } #dh-launcher[aria-expanded="true"] { z-index: 95; } }
+
+/* Contraste legible (4,5:1) en botones y números de los pasos */
+.btn-clay { background: #B5511F; }
+.btn-clay:hover { background: #A1461A; }
