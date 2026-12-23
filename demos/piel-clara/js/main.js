@@ -455,11 +455,40 @@
     }
   }
 
+  /**
+   * Formatea el día elegido para el banner "Horario elegido".
+   * Las cadenas solo-fecha (YYYY-MM-DD) son días civiles del calendario:
+   * `new Date("YYYY-MM-DD")` es medianoche UTC y, al formatear en
+   * America/Bogota (UTC-5), retrocede un día. Por eso esas cadenas se
+   * interpretan por partes y se formatean en UTC (mediodía) para que el
+   * weekday/día/mes coincidan con el slot sin depender del huso del visitante.
+   */
   function formatFecha(value) {
     if (value == null || value === '') return '';
     if (typeof value === 'string' && !/^\d{4}-\d{2}-\d{2}/.test(value) && Number.isNaN(Date.parse(value))) {
       return value;
     }
+
+    const dateOnly =
+      typeof value === 'string' ? /^(\d{4})-(\d{2})-(\d{2})$/.exec(value.trim()) : null;
+    if (dateOnly) {
+      const y = Number(dateOnly[1]);
+      const m = Number(dateOnly[2]);
+      const day = Number(dateOnly[3]);
+      const d = new Date(Date.UTC(y, m - 1, day, 12, 0, 0));
+      if (Number.isNaN(d.getTime())) return String(value);
+      try {
+        return new Intl.DateTimeFormat('es-CO', {
+          timeZone: 'UTC',
+          weekday: 'long',
+          day: 'numeric',
+          month: 'long',
+        }).format(d);
+      } catch (e) {
+        return String(value);
+      }
+    }
+
     const d = value instanceof Date ? value : new Date(value);
     if (Number.isNaN(d.getTime())) return String(value);
     try {
