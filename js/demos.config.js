@@ -45,7 +45,7 @@ window.JD_DEMOS = {
         "Agenda una cita conversando con Laura",
         "Correo de confirmación automático",
         "Cancelación o cambio con 12 horas de anticipación",
-        "Panel interno de agenda del día (login de Satia)",
+        "Panel interno de agenda del día (con acceso propio)",
         "Resumen diario al dueño"
       ]
     },

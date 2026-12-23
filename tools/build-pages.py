@@ -254,7 +254,7 @@ body=f'''<section class="sec sec-aurora">
   <div class="aurora a4" aria-hidden="true"></div>
   <div class="wrap rv">
     <h2>Un plan según el tamaño de tu negocio</h2>
-    <p class="sub">Pagas una implementación al inicio y luego una mensualidad que cubre operación, ajustes y soporte. Los precios están en dólares y no incluyen costos de terceros, como los mensajes de WhatsApp o la IA de Satia.</p>
+    <p class="sub">Pagas una implementación al inicio y luego una mensualidad que cubre operación, ajustes y soporte. Los precios están en dólares y no incluyen costos de terceros, como los mensajes de WhatsApp o el uso de IA.</p>
     {launch_html()}
     <div class="plan-grid glow-group is-open no-fold" id="plan-grid" data-open>{plans_html()}</div>
     <ul class="plan-notes" id="plan-notes">{notes_html()}</ul>
@@ -290,7 +290,7 @@ body=f'''<section class="sec legal-sec">
     </ul>
     <p>No vendemos tus datos ni los usamos para fines distintos a estos.</p>
     <h2>Quién más los ve</h2>
-    <p>Nuestro agente funciona sobre Satia, la plataforma que usamos para operar agentes de IA. Satia procesa la conversación solo para que el agente pueda responderte. Fuera de eso, tus datos los ve únicamente el equipo de JD Agents.</p>
+    <p>Nuestro agente funciona sobre una plataforma externa de agentes de IA. Ese proveedor procesa la conversación solo para que el agente pueda responderte. Si quieres saber cuál es, pregúntanos por correo. Fuera de eso, tus datos los ve únicamente el equipo de JD Agents.</p>
     <h2>Las demos</h2>
     <p>Piel Clara, Don Hogar y Casa Norte son negocios ficticios de demostración. Si pruebas sus agentes, no escribas datos reales: lo que escribas se usa solo para mostrar cómo funciona el agente.</p>
     <h2>Cuánto tiempo los guardamos</h2>
@@ -408,6 +408,6 @@ open(os.path.join(ROOT,'llms.txt'),'w').write(f'''# JD Agents
 ## Notas
 
 - Piel Clara, Don Hogar y Casa Norte son negocios ficticios de demostración, no clientes.
-- Precios de lanzamiento en dólares. No incluyen costos de terceros (mensajes de WhatsApp, IA de Satia). Sin permanencia; 30 días de aviso.
+- Precios de lanzamiento en dólares. No incluyen costos de terceros (mensajes de WhatsApp, uso de IA). Sin permanencia; 30 días de aviso.
 ''')
 print('ok')
