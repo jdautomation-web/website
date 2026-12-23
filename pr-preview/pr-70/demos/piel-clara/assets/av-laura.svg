@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Laura, asistente de agenda de Piel Clara">
+<defs><clipPath id="c"><circle cx="48" cy="48" r="48"/></clipPath></defs>
+<g clip-path="url(#c)"><rect width="96" height="96" fill="#F3E5DC"/>
+
+<path d="M27 46 C25 26 36 17 50 17 C64 17 72 28 70 46 L73 80 C64 84 32 84 23 80 Z" fill="#3B2A22"/>
+<rect x="42" y="56" width="12" height="12" rx="4" fill="#D9A584"/>
+<path d="M14 98 C14 76 28 66 48 66 C68 66 82 76 82 98 Z" fill="#2F5D50"/>
+<path d="M38 66 L48 78 L58 66" fill="none" stroke="#F3E5DC" stroke-width="2.2" stroke-linejoin="round"/>
+<ellipse cx="48" cy="44" rx="16.5" ry="19" fill="#EDC2A2"/>
+<ellipse cx="31.5" cy="46" rx="3" ry="4.2" fill="#EDC2A2"/><ellipse cx="64.5" cy="46" rx="3" ry="4.2" fill="#EDC2A2"/>
+<ellipse cx="41.5" cy="45" rx="1.9" ry="2.3" fill="#2A1D17"/><ellipse cx="54.5" cy="45" rx="1.9" ry="2.3" fill="#2A1D17"/>
+<circle cx="37.5" cy="51.5" r="3.2" fill="#E98F7A" opacity=".28"/><circle cx="58.5" cy="51.5" r="3.2" fill="#E98F7A" opacity=".28"/>
+<path d="M44 53.5 q4 3.4 8 0" fill="none" stroke="#2A1D17" stroke-width="1.7" stroke-linecap="round"/>
+<path d="M31 42 C31 27 41 21 51 21 C61 21 67 29 66 37 C58 36 50 31 46 25 C44 33 38 38 31 42 Z" fill="#3B2A22"/>
+<circle cx="31.5" cy="52" r="1.6" fill="#7FA392"/>
+</g></svg>
