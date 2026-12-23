@@ -15,6 +15,8 @@ function makeGL(cv) {
 
 var gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'low-power', failIfMajorPerformanceCaveat: true });
 if (!gl) { cv.classList.add('gl-off'); return null; }
+var info = gl.getExtension('WEBGL_debug_renderer_info'), engine = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(engine)) { cv.classList.add('gl-off'); return null; }
 var fixed = cv.getAttribute('data-theme');
 function isDark() { return (fixed || document.documentElement.getAttribute('data-theme')) === 'dark' ? 1 : 0; }
 var dark = isDark();
@@ -112,7 +114,7 @@ if (!running) return;
 raf = requestAnimationFrame(frame);
 if (last && ts - last < 1000 / 40) return;
 /* Equipo lento: si los cuadros tardan más de 90 ms, baja la resolución una vez; si sigue lento, deja la imagen quieta */
-if (last) { slow = ts - last > 90 ? slow + 1 : Math.max(0, slow - 1); if (slow > 12) { slow = 0; if (low < 1) { stop(); frozen = true; return; } low = 0.5; size(); } }
+if (last) { slow = ts - last > 90 ? slow + (ts - last > 400 ? 5 : 1) : Math.max(0, slow - 1); if (slow > 12) { slow = 0; if (low < 1) { stop(); frozen = true; return; } low = 0.5; size(); } }
 var dt = last ? Math.min(ts - last, 60) : 16; last = ts;
 t += dt / 1000; draw();
 }
