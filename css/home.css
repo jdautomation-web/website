@@ -949,10 +949,11 @@ h2 { font-family: var(--f-display); font-size: clamp(34px, 4.6vw, 60px); line-he
 }
 
 /* ---------- Pie: tercera columna de contacto (dic 2026) ---------- */
-.foot-links { grid-template-columns: repeat(3, auto); column-gap: 36px; }
+.foot-links { grid-template-columns: repeat(2, auto); column-gap: 48px; }
 .foot-links .foot-mail, .foot-links .foot-wa { white-space: nowrap; }
 .foot-base a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
-@media (max-width: 1180px) { .foot-links { grid-template-columns: repeat(2, minmax(0, 1fr)); } .foot-links > div:last-child { grid-column: 1 / -1; } }
+@media (max-width: 1180px) { .foot-links { column-gap: 28px; } }
+@media (max-width: 480px) { .foot-links { column-gap: 12px; padding-inline: 10px; } .foot-links .foot-mail { font-size: 13.5px; } }
 
 /* ---------- Aviso de datos junto al agente ---------- */
 .agent-legal { margin: 12px 4px 0; font-size: 12.5px; line-height: 1.5; color: var(--mu); }

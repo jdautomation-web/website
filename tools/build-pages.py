@@ -168,7 +168,10 @@ for i,(k,cards) in enumerate(cats):
   </div>
 </section>
 '''
-body+=jump(('Por sector','Agentes de IA para consultorios y clínicas: citas, recordatorios y trabajo interno.','Ver consultorios','soluciones/consultorios/'),J_PROCESO,J_DEMOS)
+body+=jump(('Consultorios','Citas, recordatorios y menos trabajo para recepción.','Ver consultorios','soluciones/consultorios/'),
+  ('Inmobiliarias','Interesados calificados y visitas agendadas.','Ver inmobiliarias','soluciones/inmobiliarias/'),
+  ('Tiendas','Pedidos por WhatsApp con el inventario real.','Ver tiendas','soluciones/tiendas/'),
+  ('Trabajo interno','Inventario, compras, cartera y reportes.','Ver procesos internos','soluciones/procesos-internos/'))
 page('soluciones','Soluciones','Agentes de IA, automatizaciones, reportes y diseño de procesos para pymes de Latinoamérica.','Soluciones','Cuatro formas de <span class="hl hl-long">quitarte trabajo</span> de encima','Agentes que atienden, automatizaciones que mueven el trabajo, reportes que llegan solos y procesos pensados contigo. Pasa el cursor por cada tarjeta para ver el detalle.',body)
 
 # ---------- Casos de uso ----------
@@ -179,7 +182,7 @@ body=f'''<section class="sec casos-page sec-dots">
     {casos_list}
   </div>
 </section>
-'''+jump(J_DEMOS,J_GUIAS)
+'''+jump(('Trabajo interno','Inventario, compras, cartera y reportes, sin que nadie los persiga.','Ver procesos internos','soluciones/procesos-internos/'),J_DEMOS,J_GUIAS)
 page('casos','Casos de uso','Ventas, reservas, soporte, cobranza, operación interna y compras: lo que un agente de IA puede hacer en cada parte de tu negocio.','Casos de uso','Lo que un agente <span class="hl">hace por ti</span>','Ventas, reservas, soporte, cobranza, operación interna y compras. Mira qué resuelve en cada parte del negocio y cómo se ve en uno parecido al tuyo.',body,'0.84')
 
 # ---------- Demos ----------
@@ -277,11 +280,14 @@ body=f'''<section class="sec legal-sec">
 '''
 page('privacidad','Privacidad y tratamiento de datos','Cómo JD Agents recoge, usa y protege los datos que compartes con nuestro agente, y cómo ejercer tus derechos según la Ley 1581 de 2012.','Privacidad','Tus datos, <span class="hl">claros</span>','Qué datos recogemos cuando le escribes a nuestro agente, para qué los usamos y cómo pedir que los corrijamos o los borremos.',body,'0.84')
 
-# ---------- Páginas por sector ----------
+# ---------- Páginas por tipo de negocio ----------
 # El texto vive en tools/partials/sectores/<nombre>.html. Solo se crea una si hay algo propio que decir de ese sector.
 # (nombre, título, descripción, título en pantalla, entrada, tipo de cliente)
 SECTORES=[
  ('consultorios','Agentes de IA para consultorios y clínicas en Colombia','Agentes de IA que agendan, confirman y recuerdan citas por WhatsApp y ayudan con el trabajo interno de consultorios y clínicas en Colombia.','Agentes de IA para <span class="hl hl-long">consultorios</span>','Agendan, confirman y recuerdan citas por WhatsApp, y le quitan trabajo repetido a tu equipo.','Consultorios y clínicas'),
+ ('inmobiliarias','Agentes de IA para inmobiliarias en Colombia','Agentes de IA que atienden interesados por WhatsApp, califican, muestran inmuebles y agendan visitas para inmobiliarias en Bogotá y toda Colombia.','Agentes de IA para <span class="hl hl-long">inmobiliarias</span>','Atienden a cada interesado, califican lo que busca y agendan la visita con un asesor.','Inmobiliarias'),
+ ('tiendas','Agentes de IA para tiendas: pedidos por WhatsApp en Colombia','Agentes de IA que toman pedidos por WhatsApp, revisan el inventario y avisan a bodega para tiendas y comercios en Colombia.','Agentes de IA para <span class="hl">tiendas</span>','Revisan el inventario, toman el pedido por WhatsApp y le avisan a tu equipo.','Tiendas y comercios'),
+ ('procesos-internos','Agentes de IA para procesos internos de pymes','Agentes de IA que hacen trabajo interno en pymes de Colombia: inventario, compras, cartera, avisos al equipo y reportes.','Agentes de IA para <span class="hl hl-long">trabajo interno</span>','Inventario, compras, cartera, avisos y reportes: el trabajo que nadie ve y que quita horas.','Pequeñas y medianas empresas'),
 ]
 for s_ in SECTORES:
     txt=open(os.path.join(ROOT,'tools','partials','sectores',s_[0]+'.html'),encoding='utf-8').read()
