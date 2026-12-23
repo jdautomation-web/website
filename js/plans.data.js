@@ -19,23 +19,27 @@ window.JD_PLANS = [
     name: "Entrada",
     subtitle: "Recepción por WhatsApp",
     who: "Consultorios y clínicas de agenda en Colombia",
-    price: { setup: 200, monthly: 59 },
+    price: { setup: 99, monthly: 39 },
     list: { setup: 250, monthly: 99 },
     status: "approved",
     featured: false,
     specs: [
       ["Agentes", "1 agente dedicado"],
       ["Canales", "WhatsApp"],
-      ["Automatizaciones", "1: recordatorio o seguimiento"],
-      ["Integraciones", "Tabla interna"],
+      ["Automatizaciones", "3 listas: recordatorio, seguimiento y aviso al equipo"],
+      ["Agenda y clientes", "Panel en vivo incluido, hasta 3 especialistas"],
       ["Soporte", "Básico"]
     ],
     includes: [
-      "Agente en WhatsApp entrenado con la información de tu negocio",
-      "Responde preguntas frecuentes y califica a quien pregunta",
-      "Agenda citas o registra solicitudes",
+      "Atiende tu WhatsApp a toda hora con la información de tu negocio",
+      "Agenda, cambia y cancela citas según los cupos libres",
+      "Confirma cada cita por correo y la recuerda antes",
+      "Hace seguimiento a quien preguntó y no agendó",
+      "Avisa a tu equipo cuando entra, cambia o se cancela una cita",
+      "Panel en vivo con tu agenda y tu lista de clientes",
+      "Resumen del día en tu correo",
       "Pasa a una persona lo que no puede resolver",
-      "Recordatorio automático de la cita o seguimiento"
+      "Hasta 2 cambios al mes en precios, horarios o respuestas"
     ],
     excludes: [
       "segundo canal o segundo agente",
@@ -56,14 +60,15 @@ window.JD_PLANS = [
     specs: [
       ["Agentes", "1 intermedio o hasta 2 simples"],
       ["Canales", "Hasta 2, por ejemplo WhatsApp y chat web"],
-      ["Automatizaciones", "Hasta 2"],
+      ["Automatizaciones", "Las de Entrada y 2 a tu medida"],
       ["Integraciones", "1 externa: calendario, hojas o tu CRM"],
       ["Soporte", "Básico"]
     ],
     includes: [
       "Todo lo de Entrada, en hasta dos canales",
       "Atiende, califica, agenda o toma pedidos",
-      "Por ejemplo: recordatorio de cita y aviso al equipo, o seguimiento a clientes que no respondieron"
+      "Se conecta con una herramienta que ya usas",
+      "Dos automatizaciones a tu medida, por ejemplo reactivar clientes o avisar a bodega"
     ],
     excludes: [
       "procesos internos de varios pasos",
@@ -83,7 +88,7 @@ window.JD_PLANS = [
     specs: [
       ["Agentes", "Hasta 2, uno especializado"],
       ["Canales", "Hasta 3: WhatsApp, Instagram, chat web o correo"],
-      ["Automatizaciones", "Hasta 4"],
+      ["Automatizaciones", "Las de Entrada y 4 a tu medida"],
       ["Integraciones", "Hasta 2 externas: CRM, calendario, tienda o ERP"],
       ["Soporte", "Estándar"]
     ],
@@ -127,15 +132,16 @@ window.JD_PLANS = [
   }
 ];
 
-/* Franja de lanzamiento: oferta temporal para los primeros pilotos. Sin cifras. Para quitarla, pon null. */
+/* Franja de lanzamiento: fecha final de los precios de lanzamiento (until: AAAA-MM-DD). Para quitarla, pon null. */
 window.JD_PLAN_LAUNCH = {
   tag: "Lanzamiento",
-  text: "Cupos especiales para los primeros pilotos: un agente en WhatsApp con condiciones de lanzamiento.",
-  cta: "Pregunta por un cupo"
+  until: "2027-03-31",
+  text: "Precios de lanzamiento hasta el 31 de marzo de 2027. Después aplica el precio de lista.",
+  cta: "Hablar con el agente"
 };
 
 window.JD_PLAN_NOTES = [
-  "Precios de lanzamiento en dólares (USD): implementación una sola vez y luego mensualidad. Tachado, el precio de lista.",
+  "Precios en dólares (USD): implementación una sola vez y luego mensualidad. Tachado, el precio de lista.",
   "Descuento por pago anual.",
   "Sin permanencia; 30 días de aviso. Costos de terceros (uso de IA, mensajes de WhatsApp) a nombre del cliente."
 ];
