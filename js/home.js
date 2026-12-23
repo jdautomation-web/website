@@ -2,6 +2,8 @@
    pestañas de soluciones, chat en vivo del hero, demos y planes.
    Los efectos de cursor escriben variables CSS una sola vez por cuadro y solo en su elemento. */
 (function () {
+  /* Textos: en las páginas en inglés, js/i18n.en.js define JD_T */
+  var T = window.JD_T || function (s) { return s; };
   var root = document.documentElement;
   var rm = window.matchMedia('(prefers-reduced-motion: reduce)');
   var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
@@ -40,7 +42,7 @@
   function paintTheme() {
     var dark = root.getAttribute('data-theme') !== 'light';
     themeBtn.setAttribute('aria-pressed', String(dark));
-    themeBtn.setAttribute('aria-label', dark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
+    themeBtn.setAttribute('aria-label', T(dark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'));
     if (themeMeta) {
       // La barra del navegador toma el fondo del modo activo (variable --bg de css/home.css)
       var probe = document.createElement('span'); probe.style.color = 'var(--bg)'; probe.hidden = true;
@@ -55,6 +57,11 @@
   });
   paintTheme();
 
+  /* ---- Selector de idioma: conserva la sección en la que está la persona ---- */
+  document.querySelectorAll('.lang a').forEach(function (a) {
+    a.addEventListener('click', function () { if (location.hash) a.href = a.href.split('#')[0] + location.hash; });
+  });
+
   /* ---- Menú en pantallas pequeñas ---- */
   var menuBtn = document.querySelector('.menu-btn');
   var menu = document.getElementById('menu');
@@ -62,7 +69,7 @@
     menu.classList.toggle('open', open);
     nav.classList.toggle('menu-open', open);
     menuBtn.setAttribute('aria-expanded', String(open));
-    menuBtn.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    menuBtn.setAttribute('aria-label', T(open ? 'Cerrar menú' : 'Abrir menú'));
   }
   menuBtn.addEventListener('click', function () { setMenu(!menu.classList.contains('open')); });
   menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
@@ -318,19 +325,19 @@
     if (grid.hasAttribute('data-open')) grid.classList.add('is-open', 'no-fold');
     if (!grid.querySelector('.plan')) window.JD_PLANS.forEach(function (p) {
       var card = el('article', 'card plan lift glow' + (p.featured ? ' feat' : ''));
-      if (p.featured) card.appendChild(el('span', 'badge', 'Recomendado'));
+      if (p.featured) card.appendChild(el('span', 'badge', T('Recomendado')));
       card.appendChild(el('h3', '', p.name));
       card.appendChild(el('p', 'who', p.subtitle));
       card.appendChild(el('p', '', p.who));
       var usd = function (n) { return 'USD ' + String(n).replace(/\B(?=(\d{3})+$)/g, '.'); };
-      var pr = el('div', 'plan-price'), big = el('b'), old = function (k) { var l = p.list; if (!l || l[k] === p.price[k]) return null; var s = el('s'); s.appendChild(el('span', 'sr', 'Antes ')); s.appendChild(document.createTextNode(usd(l[k]))); return s; };
+      var pr = el('div', 'plan-price'), big = el('b'), old = function (k) { var l = p.list; if (!l || l[k] === p.price[k]) return null; var s = el('s'); s.appendChild(el('span', 'sr', T('Antes '))); s.appendChild(document.createTextNode(usd(l[k]))); return s; };
       var put = function (box, k, pre) { box.appendChild(document.createTextNode(pre)); var o = old(k); if (o) { box.appendChild(o); box.appendChild(document.createTextNode(' ')); } box.appendChild(document.createTextNode(usd(p.price[k]))); };
-      if (p.price && p.list) pr.appendChild(el('i', 'plan-tag', 'Precio de lanzamiento'));
-      if (p.price) put(big, 'monthly', ''); else big.textContent = 'A la medida';
-      if (p.price) big.appendChild(el('small', '', '/mes'));
+      if (p.price && p.list) pr.appendChild(el('i', 'plan-tag', T('Precio de lanzamiento')));
+      if (p.price) put(big, 'monthly', ''); else big.textContent = T('A la medida');
+      if (p.price) big.appendChild(el('small', '', T('/mes')));
       pr.appendChild(big);
       var sub = el('span');
-      if (p.price) { put(sub, 'setup', '+ '); sub.appendChild(document.createTextNode(' de implementación, una sola vez')); } else sub.textContent = 'Se cotiza según tu operación';
+      if (p.price) { put(sub, 'setup', '+ '); sub.appendChild(document.createTextNode(T(' de implementación, una sola vez'))); } else sub.textContent = T('Se cotiza según tu operación');
       pr.appendChild(sub);
       card.appendChild(pr);
       if (p.specs && p.specs.length) {
@@ -344,15 +351,15 @@
       var ul = el('ul');
       p.includes.forEach(function (t) { var li = el('li'); li.appendChild(icon('i-check')); li.appendChild(el('span', '', t)); ul.appendChild(li); });
       more.appendChild(ul);
-      if (p.excludes && p.excludes.length) more.appendChild(el('p', 'ex', 'No incluye: ' + p.excludes.join(', ') + '.'));
+      if (p.excludes && p.excludes.length) more.appendChild(el('p', 'ex', T('No incluye: ') + p.excludes.join(', ') + '.'));
       var inner = el('div', 'plan-more-in'); inner.appendChild(more);
       var wrapMore = el('div', 'plan-fold'); wrapMore.appendChild(inner);
       card.appendChild(wrapMore);
-      var tog = el('button', 'plan-toggle', 'Ver qué incluye');
+      var tog = el('button', 'plan-toggle', T('Ver qué incluye'));
       tog.type = 'button'; tog.setAttribute('aria-expanded', 'false'); tog.appendChild(icon('i-arrow'));
       card.appendChild(tog);
-      var a = el('a', 'btn' + (p.featured ? ' btn-dark' : ' ghost'), p.price ? 'Quiero ' + p.name : 'Contactar con ventas');
-      a.href = p.price ? '#cotizar' : 'https://wa.me/573000924043?text=Hola%2C%20quiero%20cotizar%20el%20plan%20Escala%20de%20JD%20Agents';
+      var a = el('a', 'btn' + (p.featured ? ' btn-dark' : ' ghost'), p.price ? T('Quiero ') + p.name : T('Contactar con ventas'));
+      a.href = p.price ? '#cotizar' : 'https://wa.me/573000924043?text=' + encodeURIComponent(T('Hola, quiero cotizar el plan Escala de JD Agents'));
       card.appendChild(a);
       grid.appendChild(card);
     });
@@ -363,7 +370,7 @@
         var open = !grid.classList.contains('is-open');
         grid.classList.toggle('is-open', open);
         grid.querySelectorAll('.plan-toggle').forEach(function (b) {
-          b.setAttribute('aria-expanded', String(open)); b.firstChild.nodeValue = open ? 'Ver menos' : 'Ver qué incluye';
+          b.setAttribute('aria-expanded', String(open)); b.firstChild.nodeValue = T(open ? 'Ver menos' : 'Ver qué incluye');
         });
       });
       var a = card.querySelector('a.btn');

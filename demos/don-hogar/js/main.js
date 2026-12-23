@@ -1,5 +1,6 @@
 (function () {
   "use strict";
+  var T = window.JD_T || function (s) { return s; };
 
   var CFG = window.DON_HOGAR || {};
   var $ = function (sel, root) {
@@ -36,7 +37,7 @@
     }
     if (error) error.classList.remove("is-visible");
     host.textContent = "";
-    var iframe = satia.makeIframe(url, "Chat con Camila · Don Hogar", CFG);
+    var iframe = satia.makeIframe(url, T("Chat con Camila · Don Hogar"), CFG);
     iframe.setAttribute("loading", "eager");
     host.appendChild(iframe);
     loaded = true;
@@ -46,7 +47,7 @@
   var label = launcher && launcher.querySelector(".launcher-label");
   var labelText = label ? label.textContent : "";
   function setLabel(isOpen) {
-    if (label) label.textContent = isOpen ? "Cerrar chat" : labelText;
+    if (label) label.textContent = isOpen ? T("Cerrar chat") : labelText;
   }
 
   function openChat() {
@@ -84,7 +85,7 @@
     var dow = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 }[get("weekday")];
     var mins = (parseInt(get("hour"), 10) % 24) * 60 + parseInt(get("minute"), 10);
     var isOpen = dow === 0 ? mins >= 600 && mins < 840 : dow >= 1 && dow <= 6 && mins >= 540 && mins < 1140;
-    label.textContent = isOpen ? "Tienda abierta ahora" : "Tienda cerrada ahora";
+    label.textContent = T(isOpen ? "Tienda abierta ahora" : "Tienda cerrada ahora");
   }
 
   function boot() {

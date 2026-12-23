@@ -140,3 +140,12 @@ Vanilla. Respeta `prefers-reduced-motion`. Los hovers y el borde vivo siguen el 
 4. Gate de demos → servidor primero, luego `js/access.js`.
 5. Texto o secciones de una subpágina → `tools/build-pages.py`, y luego correrlo.
 6. Piel de una demo → CSS/HTML de esa carpeta, no una plantilla compartida.
+
+## Versión en inglés (/en/)
+
+`python3 tools/build-pages.py` genera el español y al final `/en/` (necesita node y `pip install beautifulsoup4`). No edites `en/` a mano.
+
+- Traducciones: `tools/i18n/en.json`. Si cambias un texto en español, agrega su traducción; si falta alguna, el generador se detiene y la lista. Los precios se copian solos.
+- Direcciones en inglés: `tools/i18n/routes.py`. Textos que escribe el JavaScript: `js/i18n.en.js`.
+- Demos: se editan en `demos/<nombre>/`, y después se corre el generador.
+- Agentes de Satia en inglés: `JD_DEMOS.en` en `js/demos.config.js` y `chatEmbedUrlEn` en `js/agent.config.js`.

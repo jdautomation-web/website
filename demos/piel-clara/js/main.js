@@ -1,5 +1,8 @@
 (function () {
   'use strict';
+  const T = window.JD_T || ((s) => s);
+  const EN = document.documentElement.lang.startsWith('en');
+  const LOCALE = EN ? 'en-US' : 'es-CO';
 
   const CONFIG = window.PIEL_CLARA_CONFIG || {};
   const DATA = window.PIEL_CLARA_DATA || {};
@@ -22,7 +25,7 @@
     );
 
   const money = (n) =>
-    new Intl.NumberFormat('es-CO', {
+    new Intl.NumberFormat(LOCALE, {
       style: 'currency',
       currency: 'USD',
       maximumFractionDigits: 0,
@@ -55,29 +58,29 @@
       if (open) {
         note =
           mins >= 780 && mins < 840
-            ? 'En pausa de almuerzo hasta las 2:00 p. m.'
-            : 'Atendemos hasta las 6:00 p. m.';
+            ? T('En pausa de almuerzo hasta las 2:00 p. m.')
+            : T('Atendemos hasta las 6:00 p. m.');
       } else if (mins < 480) {
-        note = 'Abrimos hoy a las 8:00 a. m.';
+        note = T('Abrimos hoy a las 8:00 a. m.');
       } else {
-        note = dow === 5 ? 'Abrimos el sábado a las 8:00 a. m.' : 'Abrimos mañana a las 8:00 a. m.';
+        note = dow === 5 ? T('Abrimos el sábado a las 8:00 a. m.') : T('Abrimos mañana a las 8:00 a. m.');
       }
     } else if (dow === 6) {
       open = mins >= 480 && mins < 780;
       note = open
-        ? 'Atendemos hasta la 1:00 p. m.'
+        ? T('Atendemos hasta la 1:00 p. m.')
         : mins < 480
-          ? 'Abrimos hoy a las 8:00 a. m.'
-          : 'Abrimos el lunes a las 8:00 a. m.';
+          ? T('Abrimos hoy a las 8:00 a. m.')
+          : T('Abrimos el lunes a las 8:00 a. m.');
     } else {
-      note = 'Abrimos el lunes a las 8:00 a. m.';
+      note = T('Abrimos el lunes a las 8:00 a. m.');
     }
 
     const label = $('#pc-open-label');
     const noteEl = $('#pc-open-note');
     const dot = $('#pc-open-dot');
-    if (label) label.textContent = open ? 'Consultorio abierto ahora' : 'Consultorio cerrado ahora';
-    if (noteEl) noteEl.textContent = note + ' Puedes agendar con Laura a cualquier hora.';
+    if (label) label.textContent = T(open ? 'Consultorio abierto ahora' : 'Consultorio cerrado ahora');
+    if (noteEl) noteEl.textContent = note + T(' Puedes agendar con Laura a cualquier hora.');
     if (dot) {
       dot.classList.toggle('is-open', open);
       dot.classList.toggle('is-closed', !open);
@@ -89,10 +92,10 @@
       tr.classList.toggle('is-today', today);
       const th = tr.querySelector('th');
       if (!th) return;
-      const base = th.dataset.label || th.textContent.replace(/\s*hoy\s*$/i, '').trim();
+      const base = th.dataset.label || th.textContent.replace(/\s*(hoy|today)\s*$/i, '').trim();
       th.dataset.label = base;
       th.innerHTML =
-        esc(base) + (today ? ' <span class="today-badge">hoy</span>' : '');
+        esc(base) + (today ? ` <span class="today-badge">${T('hoy')}</span>` : '');
     });
   }
 
@@ -148,7 +151,7 @@
     chatHost.textContent = '';
     const iframe = satia.makeIframe(
       url,
-      'Chat con Laura, asistente de agenda de Piel Clara',
+      T('Chat con Laura, asistente de agenda de Piel Clara'),
       CONFIG
     );
     iframe.setAttribute('loading', 'eager');
@@ -175,7 +178,7 @@
     if (slotSummary) slotSummary.textContent = '';
     if (slotCopyBtn) {
       slotCopyBtn.classList.remove('is-copied');
-      slotCopyBtn.textContent = 'Copiar mensaje';
+      slotCopyBtn.textContent = T('Copiar mensaje');
     }
   }
 
@@ -184,19 +187,19 @@
     const lines = [];
     if (slot.fecha) lines.push(slot.fecha);
     if (slot.hora) lines.push(slot.hora);
-    if (slot.especialista) lines.push(slot.especialista);
-    if (slot.servicio) lines.push(slot.servicio);
+    if (slot.especialista) lines.push(T(slot.especialista));
+    if (slot.servicio) lines.push(T(slot.servicio));
     slotSummary.textContent = lines.length
       ? lines.join(' · ')
-      : slot.mensaje || 'Horario seleccionado en disponibilidad.';
+      : (!EN && slot.mensaje) || T('Horario seleccionado en disponibilidad.');
     pendingSlotMessage =
-      slot.mensaje ||
+      (!EN && slot.mensaje) ||
       [
-        'Quiero agendar',
-        slot.servicio ? `el servicio ${slot.servicio}` : null,
-        slot.especialista ? `con ${slot.especialista}` : null,
+        T('Quiero agendar'),
+        slot.servicio ? `${T('el servicio')} ${T(slot.servicio)}` : null,
+        slot.especialista ? `${T('con')} ${T(slot.especialista)}` : null,
         slot.fecha || slot.hora
-          ? `para el ${[slot.fecha, slot.hora].filter(Boolean).join(' a las ')}`
+          ? `${T('para el')} ${[slot.fecha, slot.hora].filter(Boolean).join(T(' a las '))}`
           : null,
       ]
         .filter(Boolean)
@@ -205,7 +208,7 @@
     slotToast.hidden = false;
     if (slotCopyBtn) {
       slotCopyBtn.classList.remove('is-copied');
-      slotCopyBtn.textContent = 'Copiar mensaje';
+      slotCopyBtn.textContent = T('Copiar mensaje');
     }
   }
 
@@ -218,7 +221,7 @@
     panel.classList.remove('pc-closed');
     launcher.setAttribute('aria-expanded', 'true');
     const label = $('#pc-launcher-label');
-    if (label) label.textContent = 'Cerrar chat';
+    if (label) label.textContent = T('Cerrar chat');
     // En celular el botón flotante sigue visible debajo de la ventana: es el que dice «Cerrar chat»
     if (window.matchMedia('(max-width: 639px)').matches) {
       document.body.style.overflow = 'hidden';
@@ -240,7 +243,7 @@
     launcher.classList.remove('is-hidden');
     launcher.setAttribute('aria-expanded', 'false');
     const label = $('#pc-launcher-label');
-    if (label) label.textContent = 'Agenda con Laura';
+    if (label) label.textContent = T('Agenda con Laura');
     document.body.style.overflow = '';
     hideSlotToast();
     if (lastFocus && lastFocus.focus) {
@@ -265,15 +268,15 @@
       await navigator.clipboard.writeText(pendingSlotMessage);
       if (slotCopyBtn) {
         slotCopyBtn.classList.add('is-copied');
-        slotCopyBtn.textContent = 'Copiado';
+        slotCopyBtn.textContent = T('Copiado');
         setTimeout(() => {
           if (!slotCopyBtn) return;
           slotCopyBtn.classList.remove('is-copied');
-          slotCopyBtn.textContent = 'Copiar mensaje';
+          slotCopyBtn.textContent = T('Copiar mensaje');
         }, 2000);
       }
     } catch (e) {
-      if (slotCopyBtn) slotCopyBtn.textContent = 'No se pudo copiar';
+      if (slotCopyBtn) slotCopyBtn.textContent = T('No se pudo copiar');
     }
   }
 
@@ -284,7 +287,7 @@
     const rows = (DATA.services || []).slice();
     if (!rows.length) {
       el.innerHTML =
-        '<p class="muted-note">Pregúntale a Laura por nuestros servicios.</p>';
+        `<p class="muted-note">${T('Pregúntale a Laura por nuestros servicios.')}</p>`;
       return;
     }
 
@@ -296,10 +299,10 @@
       const durationHtml =
         s.durationMin != null
           ? `${esc(Math.round(Number(s.durationMin)))} <span>min</span>`
-          : '<span class="duration-fallback">Laura confirma</span>';
+          : `<span class="duration-fallback">${T('Laura confirma')}</span>`;
 
       el.innerHTML = `
-        <div class="service-tabs" role="tablist" aria-label="Servicios" aria-orientation="vertical">
+        <div class="service-tabs" role="tablist" aria-label="${T('Servicios')}" aria-orientation="vertical">
           ${rows
             .map(
               (r, i) => `
@@ -315,25 +318,25 @@
           ${s.description ? `<p class="service-desc">${esc(s.description)}</p>` : ''}
           <dl class="service-stats">
             <div>
-              <dt>${ICON_CLOCK}Duración</dt>
+              <dt>${ICON_CLOCK}${T('Duración')}</dt>
               <dd>${durationHtml}</dd>
             </div>
             <div>
-              <dt>Tarifa</dt>
+              <dt>${T('Tarifa')}</dt>
               <dd>${esc(money(s.priceUsd))}</dd>
             </div>
           </dl>
           ${
             prep.length
-              ? `<div class="prep-block"><h4>Antes de tu cita</h4><ul class="prep-list">${prep
+              ? `<div class="prep-block"><h4>${T('Antes de tu cita')}</h4><ul class="prep-list">${prep
                   .map((p) => `<li><span>${esc(p)}</span></li>`)
                   .join(
                     ''
-                  )}</ul><p class="prep-note">Son indicaciones generales y no sustituyen las de un profesional.</p></div>`
+                  )}</ul><p class="prep-note">${T('Son indicaciones generales y no sustituyen las de un profesional.')}</p></div>`
               : ''
           }
           <p class="mt-cta">
-            <button type="button" class="btn btn-primary" data-open-chat data-prompt="${esc('Quiero agendar: ' + s.name)}">Agendar ${esc(s.name)}</button>
+            <button type="button" class="btn btn-primary" data-open-chat data-prompt="${esc(T('Quiero agendar: ') + s.name)}">${T('Agendar')} ${esc(s.name)}</button>
           </p>
         </div>`;
 
@@ -381,7 +384,7 @@
     const rows = (DATA.specialists || []).filter((r) => r.active !== false);
     if (!rows.length) {
       el.innerHTML =
-        '<p class="muted-note">Pregúntale a Laura por la disponibilidad de nuestras especialistas.</p>';
+        `<p class="muted-note">${T('Pregúntale a Laura por la disponibilidad de nuestras especialistas.')}</p>`;
       return;
     }
 
@@ -396,7 +399,7 @@
           ${r.notes ? `<p class="specialist-notes">${esc(r.notes)}</p>` : ''}
         </div>
         <div class="specialist-action">
-          <button type="button" class="btn btn-secondary" data-open-chat data-prompt="${esc('Quiero agendar con ' + r.name)}">Agendar con ${esc(shortName(r.name))}</button>
+          <button type="button" class="btn btn-secondary" data-open-chat data-prompt="${esc(T('Quiero agendar con ') + r.name)}">${T('Agendar con')} ${esc(shortName(r.name))}</button>
         </div>
       </article>`
       )
@@ -444,7 +447,7 @@
     const n = Number(ms);
     if (!Number.isFinite(n)) return '';
     try {
-      return new Intl.DateTimeFormat('es-CO', {
+      return new Intl.DateTimeFormat(LOCALE, {
         timeZone: TZ,
         hour: 'numeric',
         minute: '2-digit',
@@ -478,7 +481,7 @@
       const d = new Date(Date.UTC(y, m - 1, day, 12, 0, 0));
       if (Number.isNaN(d.getTime())) return String(value);
       try {
-        return new Intl.DateTimeFormat('es-CO', {
+        return new Intl.DateTimeFormat(LOCALE, {
           timeZone: 'UTC',
           weekday: 'long',
           day: 'numeric',
@@ -492,7 +495,7 @@
     const d = value instanceof Date ? value : new Date(value);
     if (Number.isNaN(d.getTime())) return String(value);
     try {
-      return new Intl.DateTimeFormat('es-CO', {
+      return new Intl.DateTimeFormat(LOCALE, {
         timeZone: TZ,
         weekday: 'long',
         day: 'numeric',
@@ -602,17 +605,17 @@
             <circle cx="16" cy="16" r="15" fill="#E4ECE8"/>
             <path d="M16 6c4.6 4.2 7 7.9 7 11.2A7 7 0 0 1 16 24a7 7 0 0 1-7-6.8C9 13.9 11.4 10.2 16 6Z" fill="#2F5D50"/>
           </svg>
-          <h3>Consulta la disponibilidad</h3>
-          <p>Escríbele a Laura y ella te muestra los horarios reales.</p>
+          <h3>${T('Consulta la disponibilidad')}</h3>
+          <p>${T('Escríbele a Laura y ella te muestra los horarios reales.')}</p>
           <p class="mt-block">
-            <button type="button" class="btn btn-primary" data-open-chat>Agenda con Laura</button>
+            <button type="button" class="btn btn-primary" data-open-chat>${T('Agenda con Laura')}</button>
           </p>
         </div>`;
       return;
     }
 
     el.textContent = '';
-    const iframe = satia.makeIframe(url, 'Disponibilidad pública de Piel Clara', CONFIG);
+    const iframe = satia.makeIframe(url, T('Disponibilidad pública de Piel Clara'), CONFIG);
     iframe.id = 'pc-agenda-iframe';
     el.appendChild(iframe);
   }

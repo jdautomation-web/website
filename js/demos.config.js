@@ -105,3 +105,17 @@ window.JD_DEMOS = {
     }
   }
 };
+
+/* Agentes y paneles en inglés (páginas de /en/). Pega aquí las vistas de Satia en inglés cuando existan:
+   { chatEmbedUrl: "", availabilityEmbedUrl: "", views: { panel: "", clientes: "" } }
+   Mientras estén vacías, las páginas en inglés usan las mismas vistas que las de español. */
+window.JD_DEMOS.en = {
+  "piel-clara": {},
+  "don-hogar": {},
+  "casa-norte": {}
+};
+if (document.documentElement.lang === "en") Object.keys(window.JD_DEMOS.en).forEach(function (id) {
+  var from = window.JD_DEMOS.en[id], to = window.JD_DEMOS.demos[id];
+  ["chatEmbedUrl", "availabilityEmbedUrl"].forEach(function (k) { if (from[k]) to[k] = from[k]; });
+  Object.keys(from.views || {}).forEach(function (k) { if (from.views[k]) to.views[k] = from.views[k]; });
+});

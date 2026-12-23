@@ -1,7 +1,7 @@
 # Genera las subpáginas (soluciones, casos, demos, automatizaciones, planes, nosotros)
 # a partir de index.html: misma cabecera, menú, agente y pie, y las piezas de la home.
 # Uso, desde la raíz del repo:  python3 tools/build-pages.py
-import os, re
+import os, re, sys
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 src=open(os.path.join(ROOT,'index.html')).read()
 
@@ -70,6 +70,15 @@ home=fill(fill(fill(fill(src,'precio-faq',precio_faq()),'planes',plans_html()),'
 if home!=src:
     src=home; open(os.path.join(ROOT,'index.html'),'w').write(src)
 
+# ---------- Idiomas ----------
+# Cada página en español tiene su par en /en/ (lo genera tools/build-en.py). Aquí solo se escriben las
+# etiquetas hreflang y el enlace del selector.
+from i18n.routes import en_slug
+def alternates(slug):
+    es=f'https://jdagents.online/{slug}/' if slug else 'https://jdagents.online/'
+    en=f'https://jdagents.online/en/{en_slug(slug)}/' if slug else 'https://jdagents.online/en/'
+    return es,en
+
 # ---------- Preguntas frecuentes para buscadores ----------
 # El JSON-LD se arma con las preguntas que se ven en la página, para que nunca digan cosas distintas.
 def faq_ld(html):
@@ -132,15 +141,19 @@ def page(slug,title,desc,eyebrow,h1,lede,body,cy='0.8',robots=None,outfile=None,
     if not with_agent: h=re.sub(r'<link rel="preconnect"[^>]*>\n?','',h)
     url=f'https://jdagents.online/{slug}/' if slug else 'https://jdagents.online/'
     h=h.replace('<link rel="canonical" href="https://jdagents.online/">',f'<link rel="canonical" href="{url}">')
+    es_,en_=alternates(slug)
+    h=re.sub(r'(<link rel="alternate" hreflang="es" href=")[^"]*',lambda m: m.group(1)+es_,h)
+    h=re.sub(r'(<link rel="alternate" hreflang="(?:en|x-default)" href=")[^"]*',lambda m: m.group(1)+en_,h)
     h=h.replace('<meta property="og:url" content="https://jdagents.online/">',f'<meta property="og:url" content="{url}">')
     h=re.sub(r'<meta property="og:description" content="[^"]*">',f'<meta property="og:description" content="{desc}">',h)
     if slug and not outfile:
         trail=[("Inicio","https://jdagents.online/")]+([("Guías","https://jdagents.online/guias/")] if slug.startswith("guias/") else [("Soluciones","https://jdagents.online/soluciones/")] if slug.startswith("soluciones/") else [])+[(title,url)]
         g=[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i,"name":a,"item":b} for i,(a,b) in enumerate(trail,1)]}]+LD.get(slug,[])
         h=h.replace('</head>','<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@graph":g},ensure_ascii=False)+'</script>\n</head>')
-    if outfile: h=re.sub(r'<link rel="canonical"[^>]*>\n?','',h); h=re.sub(r'<meta property="og:url"[^>]*>\n?','',h)
+    if outfile: h=re.sub(r'<link rel="alternate"[^>]*>\n?','',h); h=h.replace('<link rel="icon"','<script src="js/404.js"></script>\n<link rel="icon"',1); h=re.sub(r'<link rel="canonical"[^>]*>\n?','',h); h=re.sub(r'<meta property="og:url"[^>]*>\n?','',h)
     if robots: h=h.replace('<meta name="referrer"',f'<meta name="robots" content="{robots}">\n<meta name="referrer"',1)
     n=nav.replace('href="#inicio"','href="./"').replace('href="#cotizar"','href="#cotizar"')
+    if slug: n=n.replace('href="en/" hreflang',f'href="en/{en_slug(slug)}/" hreflang')
     n=n.replace(f'href="{slug}/">',f'href="{slug}/" aria-current="page">')
     agent_html=fix(agent,depth) if with_agent else ''
     hero_html=fix(hero,depth) if hero else f'''<header class="page-hero" data-gl-host>
@@ -368,8 +381,8 @@ page('','Página no encontrada','Esta página no existe o cambió de dirección.
 # ---------- sitemap.xml, robots.txt y llms.txt ----------
 SITE='https://jdagents.online/'
 urls=['','soluciones/']+[f'soluciones/{x[0]}/' for x in SECTORES]+['casos/','automatizaciones/','demos/','planes/','nosotros/','guias/']+[f'guias/{g[0]}/' for g in GUIAS]+['privacidad/']
-open(os.path.join(ROOT,'sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-  +''.join(f'  <url><loc>{SITE}{u}</loc><lastmod>2026-12-22</lastmod></url>\n' for u in urls)+'</urlset>\n')
+open(os.path.join(ROOT,'sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+  +''.join(f'  <url><loc>{loc}</loc><lastmod>2026-12-22</lastmod><xhtml:link rel="alternate" hreflang="es" href="{es_}"/><xhtml:link rel="alternate" hreflang="en" href="{en_}"/><xhtml:link rel="alternate" hreflang="x-default" href="{en_}"/></url>\n' for k in (0,1) for u in urls for es_,en_ in [alternates(u.rstrip('/'))] for loc in [(es_,en_)[k]])+'</urlset>\n')
 DISALLOW="Disallow: /emails/\nDisallow: /pr-preview/\n"
 open(os.path.join(ROOT,'robots.txt'),'w').write(f'''# JD Agents: todo el sitio se puede rastrear, menos las plantillas de correo (/emails/) y las vistas
 # previas de los PR (/pr-preview/). Las demos (negocios ficticios) no se bloquean aquí: llevan
@@ -405,9 +418,16 @@ open(os.path.join(ROOT,'llms.txt'),'w').write(f'''# JD Agents
 - [Guías]({SITE}guias/): guías prácticas para pymes
 {''.join(f'- [{g[1]}]({SITE}guias/{g[0]}/): {g[2]}'+chr(10) for g in GUIAS)}- [Privacidad]({SITE}privacidad/): tratamiento de datos
 
+## English
+
+- [JD Agents in English]({SITE}en/): AI agents, automations and reports for small and mid-sized businesses. Every page is also available in English under /en/.
+
 ## Notas
 
 - Piel Clara, Don Hogar y Casa Norte son negocios ficticios de demostración, no clientes.
 - Precios de lanzamiento en dólares, vigentes hasta el 31 de marzo de 2027. No incluyen costos de terceros (mensajes de WhatsApp, uso de IA). Sin permanencia; 30 días de aviso.
 ''')
 print('ok')
+
+# ---------- Versión en inglés ----------
+subprocess.run([sys.executable,os.path.join(ROOT,'tools','build-en.py')],check=True)
