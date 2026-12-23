@@ -44,6 +44,15 @@ home=fill(fill(fill(src,'planes',plans_html()),'lanzamiento',launch_html()),'not
 if home!=src:
     src=home; open(os.path.join(ROOT,'index.html'),'w').write(src)
 
+# ---------- Preguntas frecuentes para buscadores ----------
+# El JSON-LD se arma con las preguntas que se ven en la página, para que nunca digan cosas distintas.
+def faq_ld(html):
+    qs=re.findall(r'<details class="qa"><summary><span>(.*?)</span>.*?<p>(.*?)</p></details>',html,re.S)
+    return {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":re.sub(r'<[^>]+>','',a)}} for q,a in qs]}
+home=re.sub(r'<script type="application/ld\+json">\{"@context": "https://schema.org", "@type": "FAQPage".*?</script>',lambda m:'<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org",**faq_ld(src)},ensure_ascii=False)+'</script>',src,flags=re.S)
+if home!=src:
+    src=home; open(os.path.join(ROOT,'index.html'),'w').write(src)
+
 def between(a,b,inc=True):
     i=src.index(a); j=src.index(b,i)
     return src[i:j]
@@ -81,7 +90,7 @@ def fix(html,depth='../'):
 ORG={"@id":"https://jdagents.online/#org"}
 svc=lambda n,d,a: {"@type":"Service","name":n,"description":d,"provider":ORG,"areaServed":"Latinoamérica","url":"https://jdagents.online/soluciones/#"+a}
 LD={
- 'soluciones':[svc('Agentes de IA','Agentes que atienden, agendan, venden y resuelven con la información real del negocio: deciden y ejecutan, y pasan a una persona lo que no pueden resolver.','agentes'),
+ 'soluciones':[svc('Agentes de IA','Agentes que atienden clientes y hacen trabajo interno con la información real del negocio: deciden, ejecutan y pasan a una persona lo que no pueden resolver.','agentes'),
    svc('Automatizaciones','Lo que hoy se copia a mano o depende de que alguien se acuerde, pasa solo y a tiempo.','auto'),
    svc('Reportes','Los números de la operación llegan listos, sin que nadie arme el informe.','reportes'),
    svc('Procesos','Entender cómo trabaja el negocio y elegir qué conviene automatizar primero.','procesos')],
@@ -100,7 +109,7 @@ def page(slug,title,desc,eyebrow,h1,lede,body,cy='0.8',robots=None,outfile=None,
     h=h.replace('<meta property="og:url" content="https://jdagents.online/">',f'<meta property="og:url" content="{url}">')
     h=re.sub(r'<meta property="og:description" content="[^"]*">',f'<meta property="og:description" content="{desc}">',h)
     if slug and not outfile:
-        trail=[("Inicio","https://jdagents.online/")]+([("Guías","https://jdagents.online/guias/")] if slug.startswith("guias/") else [])+[(title,url)]
+        trail=[("Inicio","https://jdagents.online/")]+([("Guías","https://jdagents.online/guias/")] if slug.startswith("guias/") else [("Soluciones","https://jdagents.online/soluciones/")] if slug.startswith("soluciones/") else [])+[(title,url)]
         g=[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i,"name":a,"item":b} for i,(a,b) in enumerate(trail,1)]}]+LD.get(slug,[])
         h=h.replace('</head>','<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@graph":g},ensure_ascii=False)+'</script>\n</head>')
     if outfile: h=re.sub(r'<link rel="canonical"[^>]*>\n?','',h); h=re.sub(r'<meta property="og:url"[^>]*>\n?','',h)
@@ -143,7 +152,7 @@ def split_panels(html):
             if depth==0: out.append((m.group(1), html[i:i+t.start()])); break
     return out
 cats=split_panels(panels)
-titles={'agentes':('01','Agentes de IA','Atienden, agendan, venden y resuelven con la información real de tu negocio, y pasan a una persona lo que no pueden resolver. No es un chatbot que contesta: es un agente que decide y ejecuta.'),
+titles={'agentes':('01','Agentes de IA','Atienden a tus clientes y también hacen trabajo interno: avisan, revisan, hacen seguimiento y reportan con la información real de tu negocio. Lo que no pueden resolver, se lo pasan a una persona. No es un chatbot que contesta: es un agente que decide y ejecuta.'),
         'auto':('02','Automatizaciones','Lo que hoy se copia a mano o depende de que alguien se acuerde, pasa solo y a tiempo.'),
         'reportes':('03','Reportes','Los números de tu operación llegan listos, sin que nadie arme el informe.'),
         'procesos':('04','Procesos','Antes de automatizar, entendemos cómo trabajas y elegimos qué conviene montar primero.')}
@@ -159,7 +168,7 @@ for i,(k,cards) in enumerate(cats):
   </div>
 </section>
 '''
-body+=jump(J_PROCESO,J_DEMOS)
+body+=jump(('Por sector','Agentes de IA para consultorios y clínicas: citas, recordatorios y trabajo interno.','Ver consultorios','soluciones/consultorios/'),J_PROCESO,J_DEMOS)
 page('soluciones','Soluciones','Agentes de IA, automatizaciones, reportes y diseño de procesos para pymes de Latinoamérica.','Soluciones','Cuatro formas de <span class="hl hl-long">quitarte trabajo</span> de encima','Agentes que atienden, automatizaciones que mueven el trabajo, reportes que llegan solos y procesos pensados contigo. Pasa el cursor por cada tarjeta para ver el detalle.',body)
 
 # ---------- Casos de uso ----------
@@ -268,6 +277,17 @@ body=f'''<section class="sec legal-sec">
 '''
 page('privacidad','Privacidad y tratamiento de datos','Cómo JD Agents recoge, usa y protege los datos que compartes con nuestro agente, y cómo ejercer tus derechos según la Ley 1581 de 2012.','Privacidad','Tus datos, <span class="hl">claros</span>','Qué datos recogemos cuando le escribes a nuestro agente, para qué los usamos y cómo pedir que los corrijamos o los borremos.',body,'0.84')
 
+# ---------- Páginas por sector ----------
+# El texto vive en tools/partials/sectores/<nombre>.html. Solo se crea una si hay algo propio que decir de ese sector.
+# (nombre, título, descripción, título en pantalla, entrada, tipo de cliente)
+SECTORES=[
+ ('consultorios','Agentes de IA para consultorios y clínicas en Colombia','Agentes de IA que agendan, confirman y recuerdan citas por WhatsApp y ayudan con el trabajo interno de consultorios y clínicas en Colombia.','Agentes de IA para <span class="hl hl-long">consultorios</span>','Agendan, confirman y recuerdan citas por WhatsApp, y le quitan trabajo repetido a tu equipo.','Consultorios y clínicas'),
+]
+for s_ in SECTORES:
+    txt=open(os.path.join(ROOT,'tools','partials','sectores',s_[0]+'.html'),encoding='utf-8').read()
+    LD['soluciones/'+s_[0]]=[{"@type":"Service","name":s_[1],"description":s_[2],"serviceType":"Implementación de agentes de IA","provider":ORG,"areaServed":{"@type":"Country","name":"Colombia"},"audience":{"@type":"BusinessAudience","audienceType":s_[5]},"url":f"https://jdagents.online/soluciones/{s_[0]}/"},faq_ld(txt)]
+    page('soluciones/'+s_[0],s_[1],s_[2],'Soluciones',s_[3],s_[4],f'<article class="sec guide-sec"><div class="wrap guide">\n{txt}</div></article>\n'+jump(J_DEMOS,J_PLANES),'0.84',depth='../../')
+
 # ---------- Guías ----------
 # El texto de cada guía vive en tools/partials/guias/<nombre>.html (enlaces desde la raíz del sitio).
 # (nombre, título, descripción, título en pantalla, entrada, publicada, actualizada)
@@ -314,7 +334,7 @@ page('','Página no encontrada','Esta página no existe o cambió de dirección.
 
 # ---------- sitemap.xml, robots.txt y llms.txt ----------
 SITE='https://jdagents.online/'
-urls=['','soluciones/','casos/','automatizaciones/','demos/','planes/','nosotros/','guias/']+[f'guias/{g[0]}/' for g in GUIAS]+['privacidad/']
+urls=['','soluciones/']+[f'soluciones/{x[0]}/' for x in SECTORES]+['casos/','automatizaciones/','demos/','planes/','nosotros/','guias/']+[f'guias/{g[0]}/' for g in GUIAS]+['privacidad/']
 open(os.path.join(ROOT,'sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
   +''.join(f'  <url><loc>{SITE}{u}</loc><lastmod>2026-12-22</lastmod></url>\n' for u in urls)+'</urlset>\n')
 DISALLOW="Disallow: /emails/\nDisallow: /pr-preview/\n"
@@ -338,13 +358,13 @@ Sitemap: {SITE}sitemap.xml
 ''')
 open(os.path.join(ROOT,'llms.txt'),'w').write(f'''# JD Agents
 
-> Agentes de IA, automatizaciones y reportes para pymes de Latinoamérica. Atienden a los clientes por WhatsApp, Instagram, web y otros canales, agendan, toman pedidos, cobran y dejan el trabajo hecho en las herramientas del negocio. Base en Bogotá, Colombia.
+> JD Agents implementa agentes de IA, automatizaciones y reportes para pymes de Latinoamérica. Los agentes atienden clientes por WhatsApp, Instagram, web y otros canales (agendan, toman pedidos) y también hacen trabajo interno: inventario, avisos al equipo, recordatorios de pago, seguimiento a proveedores y reportes. Base en Bogotá, Colombia.
 
 ## Páginas
 
 - [Inicio]({SITE}): qué hacemos y cómo funciona
 - [Soluciones]({SITE}soluciones/): agentes de IA, automatizaciones, reportes y procesos
-- [Casos de uso]({SITE}casos/): ventas, reservas, soporte, cobranza, operación interna y compras
+{''.join(f'- [{x[1]}]({SITE}soluciones/{x[0]}/): {x[2]}'+chr(10) for x in SECTORES)}- [Casos de uso]({SITE}casos/): ventas, reservas, soporte, cobranza, operación interna y compras
 - [Automatizaciones]({SITE}automatizaciones/): cómo un mensaje se vuelve cita, pedido o visita
 - [Planes]({SITE}planes/): Entrada, Inicia, Crece y Escala (precio en la llamada)
 - [Demos]({SITE}demos/): tres negocios ficticios con su agente funcionando
