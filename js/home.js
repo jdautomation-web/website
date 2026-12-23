@@ -15,6 +15,19 @@
     var w = logo.offsetWidth + menu.scrollWidth + act.offsetWidth + 28 * 2 + 30;
     navIn.style.setProperty('--pill', Math.min(w, window.innerWidth - 32) + 'px');
   }
+  /* Saltos largos dentro de la página (del inicio al chat hay unas 15 pantallas en celular): van directo.
+     Los cortos siguen animados. */
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    var id = a && a.getAttribute('href').slice(1), to = id && document.getElementById(id);
+    if (!to || Math.abs(to.getBoundingClientRect().top) < window.innerHeight * 3) return;
+    e.preventDefault();
+    history.pushState(null, '', '#' + id);
+    to.scrollIntoView({ behavior: 'instant', block: 'start' });
+    if (!to.hasAttribute('tabindex')) to.setAttribute('tabindex', '-1');
+    to.focus({ preventScroll: true });
+  });
   var onScroll = raf(function () { nav.classList.toggle('scrolled', window.scrollY > 20); });
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', raf(measurePill));
