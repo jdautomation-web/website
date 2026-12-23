@@ -920,6 +920,13 @@ h2 { font-family: var(--f-display); font-size: clamp(34px, 4.6vw, 60px); line-he
   .agent-hello { left: 16px; right: 16px; }
   .agent-hello-sub { font-size: 14px; }
 }
+/* Celulares bajitos: saludo más compacto para que no toque las sugerencias */
+@media (max-width: 760px) and (max-height: 740px) {
+  .agent-hello { top: 12px; gap: 6px; padding-bottom: 14px; }
+  .agent-hello-mark { width: 40px; height: 40px; border-radius: 13px; }
+  .agent-hello-mark img { width: 25px; }
+  .agent-hello-title { font-size: 20px; }
+}
 @media (prefers-reduced-motion: reduce) { .agent-hello { animation: none; transition: none; } }
 
 /* ---------- Atajos a bloques que viven completos en otra página (dic 2026) ----------
@@ -1049,3 +1056,4 @@ h2 { font-family: var(--f-display); font-size: clamp(34px, 4.6vw, 60px); line-he
 
 /* El botón del hero lleva directo a la ventana del chat; deja espacio para el menú */
 #agent { scroll-margin-top: 104px; }
+[tabindex="-1"]:focus { outline: none; }
