@@ -1,6 +1,8 @@
 /**
  * Planes públicos — edita alcance y CTAs aquí.
- * No publiques precios. Las cifras viven solo en Notion interno.
+ * Solo precios de lista. Este repositorio es público: aquí no van descuentos, condiciones de pilotos ni costos.
+ *
+ *   price     — precio de lista en dólares { setup: implementación, monthly: mensualidad }; null = se cotiza con ventas
  *
  * Cada plan:
  *   specs     — filas cortas de la tarjeta (agentes, canales, automatizaciones, integraciones, soporte)
@@ -16,6 +18,7 @@ window.JD_PLANS = [
     name: "Entrada",
     subtitle: "Recepción por WhatsApp",
     who: "Consultorios y clínicas de agenda en Colombia",
+    price: { setup: 250, monthly: 99 },
     status: "approved",
     featured: false,
     specs: [
@@ -44,6 +47,7 @@ window.JD_PLANS = [
     name: "Inicia",
     subtitle: "Hasta dos canales",
     who: "Emprendedores y equipos de 1 a 5 personas",
+    price: { setup: 300, monthly: 149 },
     status: "approved",
     featured: false,
     specs: [
@@ -69,6 +73,7 @@ window.JD_PLANS = [
     name: "Crece",
     subtitle: "Operación con más canales",
     who: "Pymes que ya tienen un canal atendido y quieren crecer",
+    price: { setup: 900, monthly: 399 },
     status: "approved",
     featured: true,
     specs: [
@@ -95,6 +100,7 @@ window.JD_PLANS = [
     name: "Escala",
     subtitle: "A la medida del equipo",
     who: "Empresas que necesitan agentes conectados a sus sistemas",
+    price: null,
     status: "approved",
     featured: false,
     specs: [
@@ -117,7 +123,7 @@ window.JD_PLANS = [
   }
 ];
 
-/* Franja de lanzamiento: oferta temporal para los primeros pilotos. Sin precios. Para quitarla, pon null. */
+/* Franja de lanzamiento: oferta temporal para los primeros pilotos. Sin cifras. Para quitarla, pon null. */
 window.JD_PLAN_LAUNCH = {
   tag: "Lanzamiento",
   text: "Cupos especiales para los primeros pilotos: un agente en WhatsApp con condiciones de lanzamiento.",
@@ -125,7 +131,7 @@ window.JD_PLAN_LAUNCH = {
 };
 
 window.JD_PLAN_NOTES = [
-  "Implementación al inicio y luego mensualidad. El detalle se da en la llamada.",
+  "Precios en dólares (USD): implementación una sola vez y luego mensualidad.",
   "Descuento por pago anual.",
   "Sin permanencia; 30 días de aviso. Costos de terceros (IA de Satia, mensajes de WhatsApp) a nombre del cliente."
 ];
