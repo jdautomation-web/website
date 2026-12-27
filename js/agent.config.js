@@ -13,7 +13,7 @@
  * No pongas tokens, correos ni datos de clientes aquí.
  */
 window.JD_AGENT = {
-  chatEmbedUrl: "https://www.satia.so/shared/view/e9aab59a9df45bc2fb0a638f?embed=1&layout=fill",
+  chatEmbedUrl: "https://www.satia.so/shared/view/22ec9ca23b2fefc95f788ea3?embed=1&layout=fill",
   name: "Agente de JD Agents"
 };
 /* En /en/, la misma vista con &lang=en (ver js/satia-i18n.js) */
