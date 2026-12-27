@@ -1,0 +1,25 @@
+/* =====================================================================
+   COLORES DE MARCA
+   Cambia un valor aquí y se actualiza todo el sitio de JD Agents, en
+   modo claro y oscuro: páginas (css/home.css), fondo animado
+   (js/ribbons.js), barra del navegador y la franja de JD en las demos
+   (css/jd-ribbon.css). Ningún otro archivo de JD define colores propios.
+   Las tres demos (Piel Clara, Don Hogar, Casa Norte) son marcas
+   ficticias con su propia paleta en demos/<demo>/css/styles.css.
+   ===================================================================== */
+:root {
+  --c-ink: #0E1613;          /* Deep Forest Black · fondo en oscuro, texto en claro */
+  --c-charcoal: #1B2A24;     /* Forest Charcoal · superficies en oscuro */
+  --c-sage: #52796F;         /* Muted Sage · acento profundo */
+  --c-mint: #84A98C;         /* Sage Mint · acento principal y botones */
+  --c-mist: #F1F5F2;         /* Mist White · fondo en claro, texto en oscuro */
+  --c-glint: #C9F0D4;        /* brillo de bordes vivos y destellos */
+  --c-white: #FFFFFF;
+  --c-black: #000000;        /* base de las sombras */
+  --c-warm: #E0B676;         /* ámbar · "vence hoy" y destellos cálidos del fondo */
+  --c-warm-strong: #B9883E;
+  --c-alert: #C8644C;        /* "vencida" */
+  --c-fx-1: #FFC48C;         /* tintes del fondo animado del inicio en modo claro */
+  --c-fx-2: #99C7FF;
+  --c-fx-3: #FFABD1;
+}
