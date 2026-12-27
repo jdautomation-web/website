@@ -25,8 +25,6 @@
     'Hola, quiero cotizar el plan Escala de JD Agents': 'Hi, I’d like a quote for the JD Agents Scale plan',
     /* js/agent.js */
     'Chat con el agente de JD Agents': 'Chat with the JD Agents agent',
-    'Cuéntanos qué te frena en el día a día': 'Tell us what slows you down day to day',
-    'Mensajes que se acumulan, citas que se cruzan, reportes a mano… escríbelo como se lo dirías a alguien de tu equipo.': 'Messages piling up, double-booked appointments, reports made by hand… write it the way you’d tell someone on your team.',
     'Conectando con el agente…': 'Connecting to the agent…',
     'Escribe tu respuesta': 'Type your answer',
     '¡Hola! Soy el agente de JD Agents.': 'Hi! I’m the JD Agents agent.',
