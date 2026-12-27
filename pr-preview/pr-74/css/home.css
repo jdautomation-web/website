@@ -940,40 +940,12 @@ h2 { font-family: var(--f-display); font-size: clamp(34px, 4.6vw, 60px); line-he
 @media (max-width: 1180px) { .foot-links { column-gap: 28px; } }
 @media (max-width: 480px) { .foot-links { column-gap: 12px; padding-inline: 10px; } .foot-links .foot-mail { font-size: 13.5px; } }
 
-/* ---------- WhatsApp + aviso de datos bajo el chat ---------- */
+/* ---------- WhatsApp (.btn primario) + aviso bajo el chat ---------- */
 .agent { display: flex; flex-direction: column; align-items: stretch; }
-.agent-wa {
-  align-self: center; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  margin: 14px 4px 0; padding: 9px 16px; border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--c-mint) 42%, var(--ln));
-  background: color-mix(in srgb, var(--c-mint) 12%, transparent);
-  color: color-mix(in srgb, var(--c-glint) 55%, var(--tx));
-  font: 600 14px/1.2 var(--f-body); text-decoration: none; white-space: nowrap;
-  transition: border-color .2s, background-color .2s, color .2s, box-shadow .2s;
-}
-.agent-wa .ic {
-  width: 18px; height: 18px; flex: none;
-  fill: currentColor; stroke: none; overflow: visible;
-}
-.agent-wa .ic path { fill: currentColor; stroke: none; }
-.agent-wa:hover {
-  border-color: color-mix(in srgb, var(--c-mint) 70%, var(--ln));
-  background: color-mix(in srgb, var(--c-mint) 22%, transparent);
-  color: var(--c-glint); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c-mint) 18%, transparent);
-}
-[data-theme="light"] .agent-wa {
-  border-color: color-mix(in srgb, var(--c-sage) 55%, var(--ln));
-  background: color-mix(in srgb, var(--c-mint) 22%, var(--c-white));
-  color: var(--c-ink);
-}
-[data-theme="light"] .agent-wa:hover {
-  border-color: var(--c-sage);
-  background: color-mix(in srgb, var(--c-mint) 34%, var(--c-white));
-  color: var(--c-ink); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c-mint) 22%, transparent);
-}
-@media (max-width: 760px) {
-  .agent-wa { font-size: 13.5px; padding: 8px 14px; white-space: normal; text-align: center; }
-}
+.agent > .btn { align-self: center; margin: 14px 4px 0; }
+/* El glyph oficial de WhatsApp es fill, no stroke como el resto de .ic */
+.agent > .btn .ic { fill: currentColor; stroke: none; }
+.agent > .btn .ic path { fill: currentColor; stroke: none; }
 .agent-legal { margin: 10px 4px 0; font-size: 12.5px; line-height: 1.5; color: var(--mu); }
 .agent-legal a { color: var(--tx); text-underline-offset: 3px; }
 
