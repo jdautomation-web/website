@@ -28,19 +28,8 @@
     card.classList.add('is-live');
     card.appendChild(frame);
 
-    /* Saludo en medio del chat antes de escribir, como en los asistentes de IA. Es nuestro (va
-       encima del iframe y no recibe toques) y se va en cuanto la persona entra al chat: al tocar
-       el iframe, la página pierde el foco. No vuelve en esta visita (sessionStorage): Satia borra la
-       conversación con el tiempo, así que en una visita nueva el saludo vuelve a salir. */
-    var HELLO_KEY = 'jd-agent-hello-off';
-    var hello = document.createElement('div');
-    hello.className = 'agent-hello';
-    hello.setAttribute('aria-hidden', 'true');
-    var helloLogo = card.querySelector('.av-logo img');
-    hello.innerHTML = (helloLogo ? '<span class="agent-hello-mark"><img src="' + helloLogo.getAttribute('src') + '" alt="" width="40" height="28"></span>' : '') +
-      '<p class="agent-hello-title">' + T('Cuéntanos qué te frena en el día a día') + '</p>' +
-      '<p class="agent-hello-sub">' + T('Mensajes que se acumulan, citas que se cruzan, reportes a mano… escríbelo como se lo dirías a alguien de tu equipo.') + '</p>';
-    frame.appendChild(hello);
+    /* Sin saludo propio encima del iframe: Satia ya muestra lead_gate centrado al cargar
+       («Antes de comenzar…»), y un overlay nuestro lo tapaba. */
     /* Mientras Satia carga, donde irá la caja de texto se ve «Conectando con el agente…».
        Se va cuando la página de Satia ya creó el marco interno del chat (contentWindow.length se
        puede leer aunque sea otro dominio), o a los 12 s pase lo que pase. No recibe toques. */
@@ -58,14 +47,6 @@
       setTimeout(function () { wait.classList.add('is-off'); setTimeout(function () { wait.remove(); }, 400); }, n ? 600 : 0);
     }, 150);
 
-    function helloOff() {
-      hello.classList.add('is-off');
-      try { sessionStorage.setItem(HELLO_KEY, '1'); } catch (e) {}
-    }
-    try { localStorage.removeItem(HELLO_KEY); if (sessionStorage.getItem(HELLO_KEY) === '1') hello.classList.add('is-off'); } catch (e) {}
-    window.addEventListener('blur', function () {
-      setTimeout(function () { if (document.activeElement === iframe) helloOff(); }, 0);
-    });
     /* Empezar de nuevo: el iframe de Satia guarda otro iframe srcdoc con el chat.
        Recargar solo la URL de fuera no basta: Satia recupera la conversación.
        Se pide el reinicio al iframe interno y, por si esa vista aún no escucha,
@@ -83,8 +64,6 @@
     }
     if (resetBtn) resetBtn.addEventListener('click', function () {
       if (resetLock) return;
-      hello.classList.remove('is-off');
-      try { sessionStorage.removeItem(HELLO_KEY); } catch (e) {}
       resetLock = 1;
       var sent = false;
       try {
